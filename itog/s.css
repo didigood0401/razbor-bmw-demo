@@ -642,3 +642,4 @@ form.cb.rev .mdl,form.cb.rev .vi,form.cb.rev .ph{display:none!important}
 .rnote{font-size:13px;color:var(--mute);text-transform:none;letter-spacing:0}
 .hint a.btn{margin-top:10px;border:0;color:#fff}
 @media (prefers-reduced-motion:reduce){.gi .g1,.gi .g2,.gi .pk,.dots .pis::after{animation:none!important}}
+.hero2 .hp{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-size:15px;color:var(--ink2)}.hero2 .hp span{font-weight:500;color:var(--ink)}.hero2 .hp a{font-weight:500;color:var(--ink);border-bottom:2px solid var(--signal)}
