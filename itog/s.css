@@ -662,3 +662,18 @@ a.mb:hover{transform:translateY(-3px) scale(1.07);filter:brightness(1.1);box-sha
 .via button.on[data-v=Перезвонить]::before{background:#fff}
 .done a[data-ch]{color:#fff;border-radius:999px;padding:0 24px}
 .done a[data-ch=Telegram]{background:#229ED9}.done a[data-ch=WhatsApp]{background:#25D366}.done a[data-ch=MAX]{background:linear-gradient(135deg,#2cc6ff,#7b4bff)}.done a[data-ch=Авито]{background:#00AAFF}
+/* ТЕЛЕФОН: нижняя панель связи, крупные области нажатия, поле кода не сжимается */
+@media (max-width:640px){
+ .dots{flex-direction:row!important;align-items:center;justify-content:center;left:10px!important;right:10px!important;bottom:10px!important;gap:8px;padding:8px 10px;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:999px;box-shadow:0 14px 34px -14px rgba(0,0,0,.5);width:auto}
+ .dots a.mb{width:46px;height:46px}.dots .pis{width:54px;height:54px;margin-left:4px}
+ .dots .pis .gi{width:38px;height:38px}
+ body{padding-bottom:84px}
+ .hero2 .find{flex-direction:column}.hero2 .find input{flex:none;width:100%;height:52px}
+ .hero2 .find .btn{width:100%}
+ .hd .tel{padding:12px 6px}
+ .chs button{height:42px;min-width:62px}
+ .hero2 .hp{gap:0 18px}.hero2 .hp a,.hero2 .hp span{padding:8px 0;display:inline-block}
+ .tabs button{padding:14px 6px;min-width:56px}
+ .pbub{display:none}
+}
+@media (max-width:640px){footer a{display:inline-block;padding:8px 0}footer ul{gap:2px}.lnk.bl{padding:8px 0}.sc .lk{padding:8px 0}.demo button{padding:8px 10px}}
