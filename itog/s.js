@@ -84,7 +84,7 @@ if(dlg){
   if(via==='Перезвонить'&&p.length<10){f.p.setCustomValidity('Введите номер полностью');f.p.reportValidity();f.p.oninput=()=>f.p.setCustomValidity('');return}
   const text=draft(),enc=encodeURIComponent(text);let go='';
   if(via==='WhatsApp')go=`https://wa.me/${PHONE}?text=${enc}`;else if(via==='Telegram')go=TGURL;else if(via==='MAX')go=MAXURL;else if(via==='Авито')go=AVITO;
-  d.innerHTML=`<b>${via==='Перезвонить'?'Спасибо! Перезвоним в течение 15 минут в рабочее время.':'Обращение собрано'}</b><pre></pre>`+(go?`<a class="btn btn-d" href="${go}" target="_blank" rel="noopener">Открыть ${via}</a> `:'')+`<button class="btn btn-l" type="button" data-copy>Скопировать текст</button>`;
+  d.innerHTML=`<b>${via==='Перезвонить'?'Спасибо! Перезвоним в течение 15 минут в рабочее время.':'Обращение собрано'}</b><pre></pre>`+(go?`<a class="btn btn-d" data-ch="${via}" href="${go}" target="_blank" rel="noopener">Открыть ${via}</a> `:'')+`<button class="btn btn-l" type="button" data-copy>Скопировать текст</button>`;
   $('pre',d).textContent=text;d.style.display='block';f.style.display='none';
   document.dispatchEvent(new CustomEvent('bmw:goal',{detail:{goal:'request_prepared',via}}))});
  document.addEventListener('click',e=>{const a=e.target.closest('[data-ask]');if(a){e.preventDefault();ask(a.dataset.ask,a.dataset.model)}});
