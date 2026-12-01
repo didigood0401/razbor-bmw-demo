@@ -5,7 +5,7 @@
 <title>Разбор BMW - ремонт и продажа двигателей BMW</title>
 <meta name="description" content="Ремонт и продажа двигателей BMW с 2009 года. Гарантия до 180 дней или 10 000 км. Контрактные и восстановленные ДВС, запчасти, выкуп. Приём и отправка по всей России.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="../final/workshop.webp" fetchpriority="high">
+<link rel="preload" as="image" href="../final/engine.webp" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="s.css">
 </head><body>
@@ -43,7 +43,7 @@
   <div class="chs" id="chs" aria-label="Популярные двигатели"></div>
   <p class="hp"><span>Ремонт от 60 000 ₽</span><span>Контрактные ДВС от 160 000 ₽</span><a href="vykup.html">Выкуп за 15 минут</a><a href="#" data-ask="Приём двигателя от СТО">Приём от СТО</a></p>
  </div>
- <div class="ph2" role="img" aria-label="Мастерская по ремонту двигателей BMW">
+ <div class="ph2">
   <form class="reqf" id="rq" novalidate><h2>Оставить заявку</h2>
    <input name="m" maxlength="80" placeholder="Двигатель или модель (например, N55)" aria-label="Двигатель или модель">
    <input name="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" aria-label="Телефон">
@@ -64,6 +64,7 @@
  <div class="tabs rv" id="etabs" role="group" aria-label="Тип двигателя"><button class="on" data-t="all">Все</button><button data-t="b">Бензин</button><button data-t="d">Дизель</button><button data-t="m">M</button></div>
  <div class="erow" id="etrack"></div>
  <div class="sl-ctrl"><div class="sl-prog"><i id="eprog"></i></div><div class="arr"><button id="epv" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 6l-6 6 6 6"/></svg></button><button id="enx" aria-label="Вперёд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+ <div class="ed" id="edetail" hidden></div>
  <div class="eng-note rv"><span>Цены - от, за двигатель в сборе. Точная стоимость - по VIN.</span><a class="lnk bl" href="#" data-ask="Подбор двигателя по VIN">Подобрать по VIN <svg class="ic"><use href="#ar"/></svg></a></div>
 </div></section>
 

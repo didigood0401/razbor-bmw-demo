@@ -365,9 +365,9 @@ header.solid .hd .ask:hover{background:var(--signal);color:#111;border-color:var
 .steps::before,.steps::after{content:"";position:absolute;left:22px;right:22px;top:21px;height:2px;background:#2b2e33}
 .steps::after{background:var(--signal);transform:scaleX(var(--p));transform-origin:0 50%;transition:transform .8s var(--ease);box-shadow:0 0 14px rgba(255,206,56,.55)}
 .stp{position:relative;padding:0 22px 0 0;border:0;opacity:.45;transition:opacity .5s var(--ease)}
-.stp.on,.stp.done{opacity:1}
+.stp.on,.stp.passed{opacity:1}
 .stp .nm{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--dk);border:2px solid #3a3d42;font-size:15px;font-weight:500;letter-spacing:.02em;transition:background .4s,color .4s,border-color .4s,transform .4s var(--out)}
-.stp.done .nm{border-color:var(--signal);color:var(--signal)}
+.stp.passed .nm{border-color:var(--signal);color:var(--signal)}
 .stp.on .nm{background:var(--signal);border-color:var(--signal);color:#111;transform:scale(1.12)}
 .stp h3{font-size:21px;margin:22px 0 10px;line-height:1.2}
 .stp p{font-size:14.5px;color:#b5b5b5;max-width:240px}
@@ -489,7 +489,7 @@ button.rc{text-align:left;font:inherit;cursor:pointer}a.rc,button.rc{display:blo
 .btn-d:hover,.btn-w:hover,.btn-l:hover,.btn-o:hover{color:#fff}
 header.solid .hd .ask:hover,.chs button:hover,.ea button:hover,.ea a:hover,.arr button:hover,.fl button:hover,.dots a:hover,.fab:hover,.dlg .x:hover,.soc a:hover,.rsrc span:hover{color:#fff}
 .eng .ty i,.of .im span,.stp.on .nm,.pl[open] summary i{color:#fff}
-.stp.done .nm{color:var(--signal-lt);border-color:var(--signal-lt)}
+.stp.passed .nm{color:var(--signal-lt);border-color:var(--signal-lt)}
 .steps::after{background:var(--signal-lt)}
 .pp1 em{color:var(--signal-lt)}.hero .scr i::after{background:var(--signal-lt)}
 .dr .n{color:#cfe3ff}.dr.txt .n{color:var(--ink)}
@@ -677,3 +677,71 @@ a.mb:hover{transform:translateY(-3px) scale(1.07);filter:brightness(1.1);box-sha
  .pbub{display:none}
 }
 @media (max-width:640px){footer a{display:inline-block;padding:8px 0}footer ul{gap:2px}.lnk.bl{padding:8px 0}.sc .lk{padding:8px 0}.demo button{padding:8px 10px}}
+
+/* ЭТАПЫ РЕМОНТА: плавное движение в обе стороны */
+.steps::before,.steps::after{left:22px;right:auto;width:calc(100% / 6 * 5)}
+.steps::after{transition:none;transform:scaleX(var(--p,0));box-shadow:none;background:var(--signal-lt)}
+.stp{opacity:calc(.42 + .58 * var(--a,0));transition:none;cursor:pointer;outline-offset:6px}
+.stp .nm{transition:none;transform:scale(calc(1 + .14 * var(--a,0)));background:color-mix(in srgb,var(--signal-lt) calc(var(--a,0) * 100%),var(--dk));color:color-mix(in srgb,#0b0b0c calc(var(--a,0) * 100%),#9fc9ff);border-color:color-mix(in srgb,var(--signal-lt) calc(30% + var(--a,0) * 70%),#3a3d42)}
+.stp.passed .nm{border-color:var(--signal-lt)}
+.stp.on .nm{background:color-mix(in srgb,var(--signal-lt) calc(var(--a,0) * 100%),var(--dk))}
+.stp h3{transform:translateY(calc((1 - var(--a,0)) * 5px))}
+.steps .tr{position:absolute;left:0;top:16px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(111,177,255,.38);will-change:transform;pointer-events:none;z-index:0}
+.stc{justify-content:flex-end;margin-top:26px}
+.proc .arr button{border-color:#3a3d42;color:#fff}.proc .arr button:hover{background:var(--signal);border-color:var(--signal)}
+@media (max-width:1100px){
+ .steps{scroll-snap-type:none}
+ .steps::before,.steps::after{width:calc(5 * min(260px,72%))}
+}
+@media (prefers-reduced-motion:reduce){.steps .tr{display:none}}
+/* карточка двигателя: вкладки Ремонт / Двигатели / Объявления */
+.ed[hidden]{display:none}
+.ed{margin-top:20px;border:1px solid var(--line);border-radius:3px;background:#fff;padding:26px 28px 30px;box-shadow:0 22px 44px -30px rgba(0,0,0,.45);animation:cin .4s var(--out)}
+.ed-h{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:6px}
+.ed-h b{font-size:40px;font-weight:300;letter-spacing:-.02em;margin-right:14px}
+.ed-h span{color:var(--ink2);font-size:15px}
+.ed-x{width:44px;height:44px;border-radius:50%;background:var(--soft);font-size:24px;font-weight:300;flex:none;transition:background .2s,color .2s,transform .2s}
+.ed-x:hover{background:var(--signal);color:#fff;transform:rotate(90deg)}
+.ed-t{margin:14px 0 24px}
+.ed-t button small{font-size:12px;color:var(--mute);margin-left:4px}
+.ed-b.sw{animation:cin .35s var(--out)}
+.ed-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.ed .cap{margin-bottom:10px}
+.edp{font-size:clamp(34px,4vw,50px);font-weight:300;letter-spacing:-.02em;line-height:1.05;margin-bottom:10px}
+.ed p{color:var(--ink2);max-width:520px}.ed small{display:block;margin-top:12px;color:var(--mute);font-size:13px}
+.ed-st{list-style:none;counter-reset:s;display:grid;gap:8px;margin-bottom:20px}
+.ed-st li{counter-increment:s;display:flex;gap:12px;align-items:center;font-size:15px}
+.ed-st li::before{content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:500;flex:none}
+.ed-st li:last-child::before{background:var(--signal)}
+.ed-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.ed-ads{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:18px}
+.edad{display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid var(--line);border-radius:3px;transition:border-color .25s,box-shadow .25s,transform .25s}
+.edad:hover{border-color:var(--signal);box-shadow:inset 0 -3px 0 var(--signal);transform:translateY(-2px)}
+.edad .t{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.edad b{font-size:17px;font-weight:500}.edad .pr{font-size:20px;font-weight:700}.edad .sm{font-size:13px;color:var(--mute)}
+.eng.hl{box-shadow:0 0 0 2px var(--signal)}
+@media (max-width:760px){.ed{padding:20px 18px 24px}.ed-grid{grid-template-columns:1fr;gap:22px}.ed-h b{font-size:32px;display:block}.ed-t button{padding:14px 4px}}
+/* ПЕРВЫЙ ЭКРАН: внутренности двигателя, жёстко и тяжело */
+.hero2{position:relative;isolation:isolate;color:#fff;background:#0b0b0c;overflow:hidden}
+.hero2::before{content:"";position:absolute;inset:0;z-index:-2;background:url(../final/engine.webp) center/cover no-repeat;filter:grayscale(.55) contrast(1.22) brightness(.78);transform:scale(1.03)}
+.hero2::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,8,9,.93) 0%,rgba(8,8,9,.8) 42%,rgba(8,8,9,.38) 100%)}
+.hero2 h1,.hero2 .lead{color:#fff}.hero2 .lead{color:#d6d6d6}
+.hero2 .yr2{background:rgba(0,0,0,.5);border-color:rgba(255,255,255,.28);color:#fff}
+.hero2 .yr2:hover{border-color:var(--signal-lt)}
+.hero2 .btn-d{background-color:#fff;color:#111}
+.hero2 .btn-d:hover{background-color:#fff;color:#fff}
+.hero2 .btn-l{border-color:rgba(255,255,255,.7);color:#fff}
+.hero2 .btn-l:hover{color:#fff;border-color:var(--signal)}
+.hero2 .find input{background:rgba(0,0,0,.55);border-color:rgba(255,255,255,.32);color:#fff}
+.hero2 .find input::placeholder{color:#b9b9b9}
+.hero2 .find input:focus{border-color:var(--signal-lt);box-shadow:0 0 0 3px rgba(111,177,255,.3)}
+.hero2 .chs button{background:rgba(0,0,0,.5);border-color:rgba(255,255,255,.3);color:#fff}
+.hero2 .chs button:hover{background:var(--signal);border-color:var(--signal)}
+.hero2 .hp{color:#cfcfcf}.hero2 .hp span{color:#fff}.hero2 .hp a{color:#fff;border-bottom-color:var(--signal-lt)}
+.ph2{min-height:0;background:none;display:flex;align-items:center;justify-content:flex-end}
+.ph2::after{display:none}
+.reqf{position:static;width:100%;max-width:440px;box-shadow:0 30px 60px -28px rgba(0,0,0,.85)}
+@media (max-width:900px){
+ .hero2::after{background:linear-gradient(180deg,rgba(8,8,9,.82),rgba(8,8,9,.78))}
+ .ph2{justify-content:stretch}.reqf{max-width:none}
+}

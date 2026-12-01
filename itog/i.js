@@ -20,7 +20,7 @@ const LAB={b:'Бензин',d:'Дизель',m:'M'};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const smooth=reduced?'auto':'smooth';
 /* кнопка «Купить ДВС» только если двигатель есть; иначе - запрос на подбор */
-const card=(e,i)=>`<article class="eng" data-code="${e[0]}" style="--i:${i}"><div class="ty"><span>${LAB[e[2]]}</span>${e[2]==='m'?'<i>M</i>':''}</div><b>${e[0]}</b><div class="full">${e[1]} · ${e[3]}</div><div class="md">${e[4]}</div><div class="pp"><span>Ремонт: <b>${rub(e[5])}</b></span><span>${e[6]?'ДВС: <b>'+rub(e[6])+'</b>':'ДВС: <b>под заказ</b>'}</span></div><div class="ea"><button data-ask="${e[1]}: ремонт" data-model="${e[1]}">Ремонт</button>${e[6]?`<button data-ask="${e[1]}: купить ДВС" data-model="${e[1]}">Купить ДВС</button>`:`<button class="rq" data-ask="${e[1]}: запрос на подбор ДВС" data-model="${e[1]}">Запросить</button>`}<button data-q="${e[0]}">Запчасти</button></div></article>`;
+const card=(e,i)=>`<article class="eng" data-code="${e[0]}" style="--i:${i}"><div class="ty"><span>${LAB[e[2]]}</span>${e[2]==='m'?'<i>M</i>':''}</div><b>${e[0]}</b><div class="full">${e[1]} · ${e[3]}</div><div class="md">${e[4]}</div><div class="pp"><span>Ремонт: <b>${rub(e[5])}</b></span><span>${e[6]?'ДВС: <b>'+rub(e[6])+'</b>':'ДВС: <b>под заказ</b>'}</span></div><div class="ea"><button data-open="${e[0]}" data-tab="repair">Ремонт</button><button${e[6]?'':' class="rq"'} data-open="${e[0]}" data-tab="engines">${e[6]?'Купить ДВС':'Запросить'}</button><button data-open="${e[0]}" data-tab="ads">Объявления</button></div></article>`;
 const et=$('#etrack');
 function eprog(){const m=et.scrollWidth-et.clientWidth,w=et.scrollWidth?et.clientWidth/et.scrollWidth*100:100;$('#eprog').style.width=Math.min(100,w)+'%';$('#eprog').style.left=(m>0?et.scrollLeft/m*(100-w):0)+'%'}
 function dropNF(){const n=$('#nf');if(n)n.parentNode.removeChild(n)}
@@ -31,12 +31,12 @@ function pick(code){const c=String(code||'').trim().toUpperCase();if(!c)return;d
  $('#engines').scrollIntoView({behavior:smooth});
  if(!hit.length){et.insertAdjacentHTML('beforebegin','<p class="eng-empty" id="nf">Кода «'+esc(c)+'» пока нет в списке - <a class="lnk bl" href="#" data-ask="Двигатель '+esc(c)+'">спросите нас</a>, подберём.</p>');return}
  const el=$('.eng[data-code="'+hit[0][0]+'"]',et);el.classList.add('hl');
- setTimeout(()=>et.scrollTo({left:el.offsetLeft-et.offsetLeft-8,behavior:smooth}),reduced?0:450);setTimeout(()=>el.classList.remove('hl'),3500);
- $('#pe').value=hit[0][0];price()}
+ setTimeout(()=>et.scrollTo({left:el.offsetLeft-et.offsetLeft-8,behavior:smooth}),reduced?0:450);
+ openEngine(hit[0][0],'repair',{scroll:false})}
 et.addEventListener('scroll',eprog,{passive:true});addEventListener('resize',eprog);
 $('#etabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;dropNF();$$('#etabs button').forEach(x=>x.classList.toggle('on',x===b));engines(b.dataset.t)};
 function toCatalog(q){$('#oq').value=q;OA='all';$$('#oacc button').forEach(x=>x.classList.toggle('on',x.dataset.a==='all'));offers();$('#offers').scrollIntoView({behavior:smooth})}
-et.onclick=e=>{const q=e.target.closest('[data-q]');if(q)toCatalog(q.dataset.q)};
+et.onclick=e=>{const b=e.target.closest('[data-open]');if(b){openEngine(b.dataset.open,b.dataset.tab);return}const c=e.target.closest('.eng');if(c)openEngine(c.dataset.code,'repair')};
 const epx=()=>(et.firstElementChild?et.firstElementChild.offsetWidth+16:300);
 $('#enx').onclick=()=>et.scrollBy({left:epx(),behavior:'smooth'});$('#epv').onclick=()=>et.scrollBy({left:-epx(),behavior:'smooth'});
 engines('all');
@@ -77,13 +77,58 @@ let qt;$('#oq').oninput=()=>{clearTimeout(qt);qt=setTimeout(offers,120)};
 const ost=()=>(ot.firstElementChild?ot.firstElementChild.offsetWidth+16:300);
 $('#onx').onclick=()=>ot.scrollBy({left:ost(),behavior:'smooth'});$('#opv').onclick=()=>ot.scrollBy({left:-ost(),behavior:'smooth'});
 
-/* этапы ремонта: анимация идёт вперёд и обратно, шаги кликабельны */
-const st=$$('.stp'),sw=$('#steps'),LAST=st.length-1;let cur=0,dir=1,run=0;
-function setStep(n){cur=n;st.forEach((s,k)=>{s.classList.toggle('on',k===n);s.classList.toggle('done',k<n)});sw.style.setProperty('--p',n/LAST)}
-function play(id){if(id!==run)return;let n=cur+dir;if(n>LAST){dir=-1;n=LAST-1}if(n<0){dir=1;n=1}
- setStep(n);if(sw.scrollWidth>sw.clientWidth)sw.scrollTo({left:st[n].offsetLeft-sw.offsetLeft-12,behavior:'smooth'});
- setTimeout(()=>play(id),(n===LAST||n===0)?1500:950)}
-const watcher=new IntersectionObserver(list=>{run++;if(!list.some(x=>x.isIntersecting))return;if(!reduced)setTimeout(()=>play(run),500)},{threshold:.35});
-watcher.observe(sw);
-st.forEach((s,k)=>s.onclick=()=>{run++;dir=k>=cur?1:-1;setStep(k);setTimeout(()=>play(run),4000)});
-setStep(reduced?LAST:0);
+/* карточка двигателя: три вкладки (Ремонт, Двигатели, Объявления), у каждой свой адрес */
+const ed=$('#edetail'),TABS=[['repair','Ремонт'],['engines','Двигатели'],['ads','Объявления']];let edCode='';
+const findE=c=>E.find(e=>e[0]===c);
+const adsFor=c=>O.filter(o=>(o[1]+' '+o[3]).toUpperCase().includes(c));
+function edBody(e,tab){const full=e[1];
+ if(tab==='repair')return `<div class="ed-grid"><div><div class="cap">Ориентировочная цена ремонта</div><div class="edp">${e[5]?rub(e[5]):'По смете'}</div><p>Типичные работы: ${esc(e[7].toLowerCase())}.</p><small>Точная сумма - после дефектовки, смета фиксируется до начала работ.</small></div><div><ol class="ed-st"><li>Диагностика</li><li>Дефектовка</li><li>Смета</li><li>Ремонт</li><li>Обкатка и тест</li><li>Гарантия до 180 дней или 10 000 км</li></ol><div class="ed-act"><button class="btn btn-d" data-ask="Ремонт ${full}" data-model="${full}">Оставить заявку на ремонт</button><a class="btn btn-l" href="#process" data-price="${e[0]}">Прайс на работы</a></div></div></div>`;
+ if(tab==='engines')return `<div class="ed-grid"><div><div class="cap">Контрактный двигатель</div><div class="edp">${e[6]?rub(e[6]):'Под заказ'}</div><p>${e[6]?`${full} в сборе, проверен на стенде. Точная цена - по VIN.`:`Сейчас ${full} нет в наличии. Подберём контрактный или предложим восстановленный.`}</p></div><div><p class="ed-p">Восстановленные двигатели собираем у себя и проверяем на стенде. Установку выполняем в нашем сервисе или для вашей СТО.</p><div class="ed-act">${e[6]?`<button class="btn btn-d" data-ask="${full}: купить ДВС" data-model="${full}">Купить ДВС</button>`:`<button class="btn btn-d" data-ask="${full}: запрос на подбор ДВС" data-model="${full}">Запросить подбор</button>`}<button class="btn btn-l" data-ask="${full}: восстановленный ДВС" data-model="${full}">Восстановленный ДВС</button></div></div></div>`;
+ const L=adsFor(e[0]);
+ return L.length?`<div class="ed-ads">${L.map(o=>`<a class="edad" href="https://www.avito.ru/${o[0]==='s'?'brands/razborbmw.msk':'user/81631be4df98262c27509e972acbbbc2/profile'}" target="_blank" rel="noopener"><span class="t">${o[0]==='s'?'Услуга':'Запчасть'} · Авито</span><b>${esc(o[1])}</b><span class="pr">${o[2]}</span><span class="sm">${esc(o[3])}</span></a>`).join('')}</div><div class="ed-act"><button class="btn btn-l" data-cat="${e[0]}">Все объявления в каталоге</button></div>`:`<div class="ed-grid"><div><div class="edp">Пока нет</div><p>Объявлений по ${esc(e[0])} сейчас нет. Подберём запчасть или услугу под заказ.</p></div><div class="ed-act"><button class="btn btn-d" data-ask="${full}: запчасти" data-model="${full}">Запросить запчасть</button></div></div>`}
+function setTabs(tab){$$('.ed-t button',ed).forEach(b=>{const on=b.dataset.t===tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)})}
+function openEngine(code,tab,o){o=o||{};const e=findE(code);if(!e)return;tab=TABS.some(t=>t[0]===tab)?tab:'repair';
+ if(!ed.hidden&&edCode===code){const b=$('.ed-b',ed);b.innerHTML=edBody(e,tab);b.classList.remove('sw');void b.offsetWidth;b.classList.add('sw');setTabs(tab)}
+ else{edCode=code;ed.hidden=false;ed.innerHTML=`<div class="ed-h"><div><b>${e[0]}</b><span>${e[1]} · ${e[3]} · ${esc(e[4])}</span></div><button class="ed-x" type="button" aria-label="Закрыть">×</button></div><div class="tabs ed-t" role="tablist" aria-label="Разделы двигателя">${TABS.map(t=>`<button type="button" role="tab" data-t="${t[0]}">${t[1]}${t[0]==='ads'?' <small>'+adsFor(code).length+'</small>':''}</button>`).join('')}</div><div class="ed-b sw" role="tabpanel">${edBody(e,tab)}</div>`;setTabs(tab)}
+ ed.dataset.tab=tab;$$('.eng',et).forEach(c=>c.classList.toggle('hl',c.dataset.code===code));
+ const h='#engine/'+code+'/'+tab;if(o.push!==false&&location.hash!==h)history.pushState(null,'',h);
+ if(o.scroll!==false)$('#engines').scrollIntoView({behavior:smooth});
+ $('#pe').value=code;price()}
+function closeEngine(push){ed.hidden=true;ed.innerHTML='';$$('.eng',et).forEach(c=>c.classList.remove('hl'));if(push)history.pushState(null,'','#engines')}
+function fromHash(first){const m=/^#engine\/([A-Za-z0-9]+)\/(repair|engines|ads)$/.exec(location.hash);
+ if(m&&findE(m[1].toUpperCase())){openEngine(m[1].toUpperCase(),m[2],{push:false,scroll:first});if(first)setTimeout(()=>{ed.scrollIntoView({block:'center'})},60)}else if(!ed.hidden)closeEngine(false)}
+ed.addEventListener('click',e=>{
+ const t=e.target.closest('.ed-t button');if(t){openEngine(edCode,t.dataset.t,{scroll:false});return}
+ if(e.target.closest('.ed-x')){closeEngine(true);return}
+ const c=e.target.closest('[data-cat]');if(c){toCatalog(c.dataset.cat);return}
+ const p=e.target.closest('[data-price]');if(p){$('#pe').value=p.dataset.price;price()}});
+ed.addEventListener('keydown',e=>{const t=e.target.closest('.ed-t button');if(!t)return;const i=TABS.findIndex(x=>x[0]===t.dataset.t);
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=TABS[(i+(e.key==='ArrowRight'?1:2))%3][0];openEngine(edCode,n,{scroll:false});$('.ed-t [data-t='+n+']',ed).focus()}});
+addEventListener('popstate',()=>fromHash(false));
+fromHash(true);
+
+/* этапы ремонта: единое плавное движение вперёд и назад */
+const st=$$('.stp'),sw=$('#steps'),LAST=st.length-1;
+const tr=document.createElement('i');tr.className='tr';sw.append(tr);
+sw.insertAdjacentHTML('afterend','<div class="arr stc"><button type="button" id="spv" aria-label="Предыдущий этап"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" id="snx" aria-label="Следующий этап"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></button></div>');
+let pos=0,dir=1,leg=null,holdUntil=0,seen=false,hold=false,lastNow=0,userUntil=0,centers=[];
+const ease=t=>-(Math.cos(Math.PI*t)-1)/2;
+function measure(){centers=st.map(s=>{const n=$('.nm',s);return s.offsetLeft+n.offsetLeft+n.offsetWidth/2})}
+function render(){const i=Math.min(LAST,Math.floor(pos)),f=pos-i,x=centers[i]+(centers[Math.min(LAST,i+1)]-centers[i])*f;
+ tr.style.transform='translateX('+(x-6)+'px)';sw.style.setProperty('--p',(pos/LAST).toFixed(4));
+ st.forEach((s,k)=>{s.style.setProperty('--a',Math.max(0,1-Math.abs(pos-k)).toFixed(3));s.classList.toggle('passed',k<pos-.02)});
+ if(sw.scrollWidth>sw.clientWidth+2&&performance.now()>userUntil){sw.scrollLeft+=(x-sw.clientWidth/2-sw.scrollLeft)*.1}}
+function startLeg(to,dur,pause){leg={from:pos,to,t0:performance.now(),dur:Math.max(dur,1),pause}}
+function go(k){k=Math.max(0,Math.min(LAST,k));dir=k>=pos?1:-1;startLeg(k,Math.max(500,Math.abs(k-pos)*520),4500)}
+function frame(now){requestAnimationFrame(frame);const dt=now-lastNow;lastNow=now;if(!seen||reduced)return;
+ if(hold){if(leg)leg.t0+=dt;holdUntil+=dt;return}
+ if(leg){const t=Math.min(1,(now-leg.t0)/leg.dur);pos=leg.from+(leg.to-leg.from)*ease(t);render();if(t>=1){holdUntil=now+leg.pause;leg=null}}
+ else if(now>=holdUntil){let to=dir>0?LAST:0;if(Math.abs(pos-to)<.01){dir=-dir;to=dir>0?LAST:0}startLeg(to,Math.abs(to-pos)*1050,1300)}}
+const watcher=new IntersectionObserver(l=>{seen=l.some(x=>x.isIntersecting);if(seen)holdUntil=0},{threshold:.3});watcher.observe(sw);
+new ResizeObserver(()=>{measure();render()}).observe(sw);
+sw.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hold=true});sw.addEventListener('pointerleave',()=>{hold=false});
+sw.addEventListener('focusin',()=>{hold=true});sw.addEventListener('focusout',()=>{hold=false});
+['touchstart','wheel','pointerdown'].forEach(n=>sw.addEventListener(n,()=>{userUntil=performance.now()+3500},{passive:true}));
+st.forEach((s,k)=>{s.tabIndex=0;s.setAttribute('role','button');s.setAttribute('aria-label','Этап '+(k+1)+': '+$('h3',s).textContent);s.onclick=()=>go(k);s.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(k)}if(e.key==='ArrowRight')go(base()+1);if(e.key==='ArrowLeft')go(base()-1)}});
+const base=()=>leg?leg.to:Math.round(pos);$('#snx').onclick=()=>go(base()+1);$('#spv').onclick=()=>go(base()-1);
+measure();if(reduced){pos=LAST;render()}else{render();requestAnimationFrame(frame)}
