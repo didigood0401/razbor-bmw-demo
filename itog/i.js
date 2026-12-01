@@ -132,10 +132,14 @@ sw.addEventListener('focusin',()=>{hold=true});sw.addEventListener('focusout',()
 st.forEach((s,k)=>{s.tabIndex=0;s.setAttribute('role','button');s.setAttribute('aria-label','Этап '+(k+1)+': '+$('h3',s).textContent);s.onclick=()=>go(k);s.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(k)}if(e.key==='ArrowRight')go(base()+1);if(e.key==='ArrowLeft')go(base()-1)}});
 const base=()=>leg?leg.to:Math.round(pos);$('#snx').onclick=()=>go(base()+1);$('#spv').onclick=()=>go(base()-1);
 measure();if(reduced){pos=LAST;render()}else{render();requestAnimationFrame(frame)}
-/* двигатель на первом экране: лёгкий параллакс от мыши и прокрутки */
-const eb=$('.eng-bg'),hr=$('.hero2');
+/* первый экран: параллакс двигателя и надписи, точки-подсказки на деталях */
+const eb=$('.hz-eng'),hr=$('.hz'),hw=$('.hz-word');
 if(eb&&hr&&!reduced&&matchMedia('(pointer:fine)').matches){let tx=0,ty=0,cx=0,cy=0,sy=0;
- hr.addEventListener('pointermove',e=>{const r=hr.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*-26;ty=((e.clientY-r.top)/r.height-.5)*-18});
+ hr.addEventListener('pointermove',e=>{const r=hr.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*-30;ty=((e.clientY-r.top)/r.height-.5)*-20});
  hr.addEventListener('pointerleave',()=>{tx=0;ty=0});
- addEventListener('scroll',()=>{sy=Math.min(scrollY,700)*.08},{passive:true});
- (function loop(){cx+=(tx-cx)*.07;cy+=(ty+sy-cy)*.07;eb.style.setProperty('--mx',cx.toFixed(2)+'px');eb.style.setProperty('--my',cy.toFixed(2)+'px');requestAnimationFrame(loop)})()}
+ addEventListener('scroll',()=>{sy=Math.min(scrollY,700)*.06},{passive:true});
+ (function loop(){cx+=(tx-cx)*.07;cy+=(ty+sy-cy)*.07;eb.style.setProperty('--mx',cx.toFixed(2)+'px');eb.style.setProperty('--my',cy.toFixed(2)+'px');if(hw)hw.style.setProperty('--wx',(-cx*1.6).toFixed(2)+'px');requestAnimationFrame(loop)})()}
+$$('.hsp').forEach(b=>b.addEventListener('click',()=>toCatalog(b.dataset.cat)));
+
+/* световой блик под курсором на карточках */
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.eng,.fc,.sc,.of,.wk');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});

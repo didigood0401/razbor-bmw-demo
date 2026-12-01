@@ -14,7 +14,7 @@ let lastY=0,tick=false;
 function onScroll(){tick=false;const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
  hd.classList.toggle('hide',y>lastY+4&&y>300&&!hd.classList.contains('menu-open'));
  if(y<lastY-4||y<300)hd.classList.remove('hide');
- lastY=y;spb.style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')'}
+ hd.classList.toggle('scrolled',y>8);lastY=y;spb.style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')'}
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 
 /* появление блоков */
