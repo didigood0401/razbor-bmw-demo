@@ -93,7 +93,7 @@ function questions() {
     'Запчасти':'Название, маркировка, количество, состояние и город.',
     'Остатки разборки':'Какие агрегаты остались, примерное количество и где их можно осмотреть.'
   };
-  const item=topic.split(' — ')[1];
+  const item=topic.split(' – ')[1];
   const hint=topic.includes('гарантии')?'По какому мотору, детали или виду ремонта уточнить срок и условия?':buyoutHints[item]||routes[intent][2];
   const detailLabel=field('Что нужно мастеру знать?','details',details,hint,true);
   detailLabel.lastChild.required=true;
@@ -228,7 +228,7 @@ function renderProducts() {
     avito.onclick=()=>track('avito_click',{item:id});
     inner.append(make('small',(route==='parts'?'Запчасти':'Услуги')+' · '+engineLabel(code)),make('h3',name),make('b',price),ask);inner.append(avito);card.append(img,inner);target.append(card);
   }
-  if(!rows.length)target.append(make('p','Сообщите мастеру код двигателя и задачу — он уточнит варианты.','empty'),button('Уточнить у мастера',()=>{reset();openAssistant();intent=group==='parts'?'parts':'repair';topic=search?'Поиск: '+search:routes[intent][0];model=engineLabel(filter.value);questions();}));
+  if(!rows.length)target.append(make('p','Сообщите мастеру код двигателя и задачу – он уточнит варианты.','empty'),button('Уточнить у мастера',()=>{reset();openAssistant();intent=group==='parts'?'parts':'repair';topic=search?'Поиск: '+search:routes[intent][0];model=engineLabel(filter.value);questions();}));
 }
 function filterProducts() {visibleProducts=pageSize;renderProducts();}
 for(const b of $$('[data-group]')) {
@@ -245,7 +245,7 @@ if($('#review-body')){
   $('a[href="#avito-reviews"]').addEventListener('click',showAvitoReviews);
   $('[data-review-list]').onclick=()=>area.replaceChildren(make('p','Здесь появятся отзывы клиентов после модерации. В демонстрационной версии опубликованных отзывов нет.'));
   $('[data-review]').onclick=()=>{const f=make('form');const name=field('Ваше имя','name','','Имя');const message=field('Ваш отзыв','text','','Какая работа выполнялась?',true);name.lastChild.required=message.lastChild.required=true;
-    const submit=make('button','Предпросмотр отзыва','btn');f.append(name,message,submit);area.replaceChildren(f);f.onsubmit=e=>{e.preventDefault();area.replaceChildren(make('b',f.elements.name.value),make('p',f.elements.text.value),make('small','Предпросмотр. Публикация на рабочем сайте — после модерации.'));};};
+    const submit=make('button','Предпросмотр отзыва','btn');f.append(name,message,submit);area.replaceChildren(f);f.onsubmit=e=>{e.preventDefault();area.replaceChildren(make('b',f.elements.name.value),make('p',f.elements.text.value),make('small','Предпросмотр. Публикация на рабочем сайте – после модерации.'));};};
 }
 const maxContact = $('[data-max-contact]');
 maxContact.onclick = () => {

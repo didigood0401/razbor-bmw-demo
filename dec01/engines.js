@@ -29,12 +29,12 @@ if(codes){
  const svg=$('#esvg');let cur=null;
  Object.keys(E).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=engineLabel(k);b.dataset.code=k;b.dataset.f=E[k].f;b.onclick=()=>pick(k);codes.appendChild(b)});
  function draw(e){
-  const sp=e.n>=8?.6:e.n===6?.8:1,o=ORD[e.n];let s='';
+  const sp=e.n>=8?.6:e.n===6?.8:1,o=ORD[e.n];let s='<defs><linearGradient id="piston-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe38b"/><stop offset=".28" stop-color="#ffc629"/><stop offset="1" stop-color="#d99b09"/></linearGradient></defs>';
   const cyl=(x,y,i,w)=>{const d=(o.indexOf(i)/e.n)*sp,h=w/2;
    return `<g transform="translate(${x} ${y})"><rect x="${-h}" y="-58" width="${w}" height="76" fill="#22262b"/>
-   <rect class="fire" x="${-h+3}" y="-55" width="${w-6}" height="11" fill="#ffcc50" style="--d:-${d}s;--sp:${sp}s"/>
-   <g class="pist" style="--d:-${d}s;--sp:${sp}s;--tr:24px"><rect x="${-h+3}" y="-43" width="${w-6}" height="18" fill="#f6cb45"/><rect x="-2.5" y="-25" width="5" height="34" fill="#bc9225"/></g></g>`};
-  const base=(x,w,y)=>`<rect x="${x}" y="${y}" width="${w}" height="12" fill="#16181b"/><g transform="translate(${x} ${y+12})"><rect width="${w/3}" height="4" fill="#ffcc50"/><rect x="${w/3}" width="${w/3}" height="4" fill="#24357a"/><rect x="${2*w/3}" width="${w/3}" height="4" fill="#e1261c"/></g>`;
+   <rect class="fire" x="${-h+3}" y="-55" width="${w-6}" height="11" fill="#ffd459" style="--d:-${d}s;--sp:${sp}s"/>
+   <g class="pist" style="--d:-${d}s;--sp:${sp}s;--tr:24px"><rect x="${-h+3}" y="-43" width="${w-6}" height="18" fill="url(#piston-gold)"/><rect x="-2.5" y="-25" width="5" height="34" fill="#b9891c"/></g></g>`};
+  const base=(x,w,y)=>`<rect x="${x}" y="${y}" width="${w}" height="12" fill="#16181b"/><g class="engine-m-stripe" transform="translate(${x} ${y+12})"><rect width="${w/3}" height="6" fill="#81c4ff"/><rect x="${w/3}" width="${w/3}" height="6" fill="#16588e"/><rect x="${2*w/3}" width="${w/3}" height="6" fill="#e7222e"/></g>`;
   if(e.n<=6){const st=52,w=e.n*st,x0=(440-w)/2+st/2;for(let i=0;i<e.n;i++)s+=cyl(x0+i*st,92,i,38);s+=base(x0-st/2,w,122)}
   else{const per=e.n/2,st=e.n===12?33:46,cw=e.n===12?26:34;let a='',b='';
    for(let i=0;i<per;i++){a+=cyl(30+cw/2+i*st,96,i,cw);b+=cyl(250+cw/2+i*st,96,i+per,cw)}
@@ -52,7 +52,7 @@ if(codes){
    }
    $('#ecode').textContent=engineLabel(k);
    $('#etype').textContent=e.t.replace(/(?:R[46]|V(?:8|12))\s*·?\s*/g,'');
-   const fit=$('#engine-fit');if(fit)fit.textContent=(ENGINE_MODELS[k]?'Применение: '+ENGINE_MODELS[k]+'. ':'')+'Совместимость — по VIN.';
+   const fit=$('#engine-fit');if(fit)fit.textContent=(ENGINE_MODELS[k]?'Применение: '+ENGINE_MODELS[k]+'. ':'')+'Совместимость – по VIN.';
    $('#ebrowse').textContent='Запросить ДВС';
    $('#eparts').textContent='Запросить запчасти';
    $('#erep').textContent=e.rep || 'по запросу';
