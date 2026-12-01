@@ -4,7 +4,6 @@ const params = new URLSearchParams(location.search);
 const requestedEngine = (params.get('engine') || '').toUpperCase().replace(/^S63B44$/, 'S63');
 const engine = Object.hasOwn(E, requestedEngine) ? requestedEngine : '';
 const routes = {
-  chinese: ['Китайский двигатель', 'chinese.html', 'Марка, модель, год и задача: ремонт, покупка или выкуп.'],
   repair: ['Ремонт двигателя', 'repair.html', 'Как проявляется неисправность? Например, стук на холодную или расход масла.'],
   chains: ['Замена цепей ГРМ', 'chains.html', 'Укажите пробег и когда слышен шум.'],
   contract: ['Подбор двигателя', 'contract.html', 'Какой мотор ищете и нужна ли установка?'],
@@ -14,7 +13,8 @@ const routes = {
   partner: ['Заявка от СТО', 'partner.html', 'Снятый ДВС или автомобиль? Что уже проверено?'],
   machining: ['Мехобработка', 'machining.html', 'Какую деталь нужно обработать?'],
   install: ['Установка ДВС', 'install.html', 'Двигатель уже куплен? Уточните модель автомобиля.'],
-  gearbox: ['Ремонт и подбор АКПП', 'gearbox.html', 'Укажите маркировку коробки или модель и год автомобиля.']
+  gearbox: ['Ремонт и подбор АКПП', 'gearbox.html', 'Укажите маркировку коробки или модель и год автомобиля.'],
+  chinese: ['Китайский двигатель', 'chinese.html', 'Марка, модель, год и задача: ремонт, покупка или выкуп.']
 };
 const assistant = $('#assistant');
 const conversation = $('#conversation');
@@ -158,7 +158,7 @@ function result() {
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-help],[data-intent],[data-topic],[data-channel],a[href^="tel:"]');if(!a)return;
   if(a.matches('a[href^="tel:"]')){track('phone_click');return;}
-  reset();openAssistant();
+  a.focus({preventScroll:true});reset();openAssistant();
   if(a.dataset.channel){preferred=a.dataset.channel;topic=routes[intent][0];questions();}
   else if(a.dataset.topic){topic=a.dataset.topic;intent=a.dataset.direction||'buyout';questions();}
   else if(a.dataset.intent)selectIntent(a.dataset.intent);else start();

@@ -1,9 +1,4 @@
 'use strict';
-// Decorative progress follows the viewport in both scroll directions.
-const workflowSteps=[...document.querySelectorAll('[data-workflow]')];
-let workflowQueued=false;
-function updateWorkflow(){workflowQueued=false;const center=innerHeight*.52;let nearest=workflowSteps[0],distance=Infinity;for(const step of workflowSteps){const r=step.getBoundingClientRect();const d=Math.abs(r.top+r.height/2-center);if(d<distance){distance=d;nearest=step;}}if(!nearest)return;for(const step of workflowSteps)step.classList.toggle('active',step===nearest);document.querySelector('#workflow-index').textContent=String(Number(nearest.dataset.workflow)+1).padStart(2,'0')+' / 06';}
-if(workflowSteps.length){addEventListener('scroll',()=>{if(!workflowQueued){workflowQueued=true;requestAnimationFrame(updateWorkflow);}},{passive:true});addEventListener('resize',updateWorkflow);updateWorkflow();}
 // Keep a direct question short; preserve the selected engine and product URL.
 for(const a of document.querySelectorAll('a[href^="https://t.me/"],a[href^="https://wa.me/"]')){a.target='_blank';a.rel='noopener';}
 const scoreForm=document.querySelector('[data-review]');
