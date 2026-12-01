@@ -1,0 +1,5 @@
+'use strict';
+// Keep a direct question short; preserve the selected engine and product URL.
+for(const a of document.querySelectorAll('a[href^="https://t.me/"],a[href^="https://wa.me/"]')){a.target='_blank';a.rel='noopener';}
+const scoreForm=document.querySelector('[data-review]');
+scoreForm?.addEventListener('click',()=>{const f=document.querySelector('#review-body form');if(!f)return;const label=document.createElement('label');label.textContent='Оценка';const select=document.createElement('select');select.name='rating';select.setAttribute('aria-label','Оценка');for(let i=5;i>=1;i--)select.append(new Option(i+' из 5',String(i)));label.append(select);f.insertBefore(label,f.lastElementChild);const handler=f.onsubmit;f.onsubmit=e=>{const rating=select.value;handler(e);if(!f.checkValidity())return;const note=document.createElement('p');note.textContent='Оценка: '+rating+' из 5. Это предпросмотр: отзыв не отправлен и не опубликован.';document.querySelector('#review-body').append(note);};});

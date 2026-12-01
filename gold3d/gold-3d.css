@@ -1,0 +1,13 @@
+/* The second demo uses real, lit geometry while retaining the original layout. */
+:root{--yellow:#ffd21c;--mechanical-gold:#ffd21c}
+.benefit-delivery .detail-icon{color:#82b5ef}
+.gold-sculpture{position:relative;display:block;aspect-ratio:5/4;flex:none;line-height:0}
+.gold-canvas{display:block;width:100%;height:100%;pointer-events:none}
+.engine-sculpture{position:relative;display:block;width:100%;height:80px;margin:4px 0}
+.engine-sculpture .gold-canvas{height:74px}
+.gold-bmw-stripe{position:absolute;bottom:2px;left:34%;width:32%;height:3px;background:linear-gradient(90deg,#81c4ff 0 33.333%,#16588e 33.333% 66.666%,#e7222e 66.666%)}
+.gold-sculpture:not(.rendered),.engine-sculpture:not(.rendered){position:absolute;visibility:hidden}
+.service-mechanic .gold-sculpture{width:38px;height:38px;aspect-ratio:1}
+.service-list a:hover .gold-sculpture{transform:none}
+.gold-sculpture[hidden],.engine-sculpture[hidden]{display:none}
+@media(max-width:660px){.service-mechanic .gold-sculpture{width:32px;height:32px}}
