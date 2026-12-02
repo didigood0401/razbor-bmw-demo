@@ -21,7 +21,7 @@ function glyph(cls, icon) {
 }
 
 // shared control state, read by the 3D loop
-const ctl = { lx: 0, ly: 0, point: null, hover: false, boot: 0, pumpP: 1 };
+const ctl = { skip: null, sv: 0, lx: 0, ly: 0, point: null, hover: false, boot: 0, pumpP: 1 };
 let api = null;
 
 // ---------- 3D object ----------
@@ -147,6 +147,9 @@ async function init3d(stage) {
     rod.rotation.z = still ? 0 : Math.sin(t * .9) * .04;
     cur.lx += (ctl.lx - cur.lx) * k; cur.ly += (ctl.ly - cur.ly) * k;
     head.rotation.y = cur.lx * .6; head.rotation.x = -cur.ly * .22;
+    // scrolling: the head follows the direction of travel, the rod lags slightly
+    ctl.sv *= Math.exp(-dt * 2.5);
+    if (!still) { head.rotation.x += ctl.sv * .28; rod.rotation.z += ctl.sv * .1; bot.position.y -= ctl.sv * .05; }
     bot.rotation.y = (still ? 0 : Math.sin(t * .5) * .14) + cur.lx * .26;
     // arms: folded at rest, the pointer arm extends toward the target
     for (const [a, side] of [[armR, 1], [armL, -1]]) {
@@ -171,7 +174,7 @@ async function init3d(stage) {
   let raf = 0, last = 0, activeUntil = 0;
   function frame(now) {
     raf = 0;
-    if (document.hidden) return;
+    if (document.hidden || (ctl.skip && ctl.skip())) return;
     const idle = now > activeUntil;
     if (idle && reduce.matches) { step(.05, now / 1000); r.render(scene, cam); return; }
     const gap = idle ? 90 : 30;
@@ -209,6 +212,8 @@ const plate = $('#pb-plate', root), panel = $('#pb-panel', root);
 const titleEl = $('.pb-text b', plate), subEl = $('.pb-text small', plate);
 const actEl = $('.pb-act', plate), skipEl = $('.pb-skip', plate), muteEl = $('.pb-mute', plate);
 const sw = $('input', panel);
+root.prepend(botBtn); // keyboard order: robot first, then its panel
+$('.pb-switch', panel).insertAdjacentHTML('afterend', '<button type="button" class="pb-hide">Скрыть помощника</button>');
 
 // Replace the old gear icons with the piston mark.
 $$('.q-ask .mechanism, .assistant-art .mechanism').forEach(el => {
@@ -228,13 +233,15 @@ function hideEl(el) {
 }
 
 // ---------- docking: keep clear of buttons, links and fields ----------
-const INTERACTIVE = 'a[href],button,input,select,textarea,summary,[role="button"]';
+const INTERACTIVE = 'a[href],button,input,select,textarea,summary,[role="button"],img,video,iframe,p,h1,h2,h3,h4,li,label';
+const TEXTY = /^(P|H1|H2|H3|H4|LI|LABEL)$/;
 let dock = 'left', peek = false, dockT = 0;
 function measureBar() {
   const q = $('.quick-contact');
   let bar = 0;
   if (q) { const cs = getComputedStyle(q); if (cs.position === 'fixed' && q.offsetWidth > innerWidth * .9) bar = q.offsetHeight; }
-  root.style.setProperty('--pb-bottom', bar ? (bar + 8) + 'px' : '');
+  const v = bar ? (bar + 8) + 'px' : '';
+  root.style.setProperty('--pb-bottom', v); restore.style.setProperty('--pb-bottom', v);
 }
 function hits(rc) {
   const m = 6, L = rc.left + m, R = rc.right - m, T = rc.top + m, B = rc.bottom - m;
@@ -242,7 +249,11 @@ function hits(rc) {
     if (root.contains(el) || el.closest('.quick-contact,.mast')) continue;
     const e = el.getBoundingClientRect();
     if (e.width < 2 || e.height < 2 || e.bottom < 0 || e.top > innerHeight) continue;
-    if (e.right > L && e.left < R && e.bottom > T && e.top < B) return true;
+    if (/^(IMG|VIDEO|IFRAME)$/.test(el.tagName) && e.width > innerWidth * .8) continue; // full-bleed backdrops
+    if (!(e.right > L && e.left < R && e.bottom > T && e.top < B)) continue;
+    if (!TEXTY.test(el.tagName)) return true;
+    const rg = document.createRange(); rg.selectNodeContents(el);
+    for (const l of rg.getClientRects()) if (l.width > 1 && l.right > L && l.left < R && l.bottom > T && l.top < B) return true;
   }
   return false;
 }
@@ -262,7 +273,7 @@ function reDock() {
   for (const [s, rc] of sides) if (!hits(rc)) { applyDock(s, false); return; }
   applyDock('left', true);
 }
-const scheduleDock = (ms = 260) => { clearTimeout(dockT); dockT = setTimeout(reDock, ms); };
+const scheduleDock = (ms = 600) => { clearTimeout(dockT); dockT = setTimeout(reDock, ms); };
 
 // ---------- navigation panel ----------
 const here = (h) => (isHome ? h : 'index.html' + h);
@@ -299,7 +310,11 @@ document.addEventListener('pointerdown', e => { if (panelOpen && !root.contains(
 
 let off = local.get('pb-off') === '1';
 sw.checked = !off;
-sw.addEventListener('change', () => { off = !sw.checked; local.set('pb-off', off ? '1' : '0'); if (off) dismiss(); });
+sw.addEventListener('change', () => {
+  off = !sw.checked; local.set('pb-off', off ? '1' : '0');
+  if (off) dismiss();
+  else { for (const k in seenMap) delete seenMap[k]; local.set('pb-seen2', '{}'); sess.set('pb-n', '0'); lastEnd = performance.now(); }
+});
 muteEl.addEventListener('click', () => { off = true; sw.checked = false; local.set('pb-off', '1'); dismiss(); });
 
 // ---------- pointer beam ----------
@@ -315,6 +330,7 @@ function drawBeam() {
   rafBeam = 0;
   if (!active) return;
   const el = active.gEl;
+  if (!el) return;
   if (!visible(el)) { dismiss(); return; }
   const rc = el.getBoundingClientRect(), pad = 8;
   const L = rc.left - pad, T = rc.top - pad, R = rc.right + pad, B = rc.bottom + pad;
@@ -343,11 +359,14 @@ function drawBeam() {
 }
 const queueBeam = () => { if (active && !rafBeam) rafBeam = requestAnimationFrame(drawBeam); };
 let scrollT = 0;
+let lastY = scrollY;
 addEventListener('scroll', () => {
   lastScroll = performance.now(); queueBeam();
+  ctl.sv = clamp(ctl.sv * .5 + (scrollY - lastY) / 50, -1, 1); lastY = scrollY;
+  if (!mobileMQ.matches) api?.wake(500);
   root.classList.add('pb--scroll'); clearTimeout(scrollT);
-  scrollT = setTimeout(() => root.classList.remove('pb--scroll'), 380);
-  scheduleDock(260);
+  scrollT = setTimeout(() => { root.classList.remove('pb--scroll'); api?.wake(800); }, 380);
+  scheduleDock(600);
 }, { passive: true });
 addEventListener('resize', () => { queueBeam(); scheduleDock(150); });
 
@@ -358,6 +377,9 @@ const HINTS = [
   { id: 'dirs', trigger: '#dirs', target: '#dirs .dcard', title: 'Направления работ', sub: 'Откройте карточку нужной услуги.' },
   { id: 'steps', trigger: '#steps', target: '#steps .workflow-step', title: 'Порядок работы', sub: 'От обращения до результата.' },
   { id: 'catalog', trigger: '#catalog', target: '#catalog .item', title: 'Запчасти и услуги', sub: 'Откройте карточку для подробностей.' },
+  { id: 'reviews', trigger: '#reviews', target: '#reviews h2', title: 'Отзывы клиентов', sub: 'Оценки Авито и Яндекс Карт.' },
+  { id: 'faq', trigger: '.faq', target: '.faq h2', title: 'Частые вопросы', sub: 'Ответы на типовые вопросы.' },
+  { id: 'other', trigger: '.other-engines', target: '.other-engines h2', title: 'Китайские двигатели', sub: 'Отдельное направление работ.' },
   { id: 'works', trigger: '#works', target: '#works h2', title: 'Выполненные работы', sub: 'Видео и разбор случая.' },
   { id: 'hero', trigger: '.service-hero', target: '.service-hero .btn', dwell: 2200, title: 'Основное действие раздела' },
   { id: 'prices', trigger: '.prices-panel', target: '.prices-panel', title: 'Ориентировочные цены', sub: 'Точную сумму называет моторист после диагностики.' },
@@ -366,7 +388,10 @@ const HINTS = [
   { id: 'contacts', trigger: '#contacts', target: '.bigphone', title: 'Позвонить в цех', sub: 'Кузовлево, д. 50. Время приёмки лучше уточнить.' }
 ];
 const hints = HINTS.map(h => ({ ...h, tEl: $(h.trigger), gEl: $(h.target), since: 0 })).filter(h => h.tEl && h.gEl);
-const seen = new Set(JSON.parse(sess.get('pb-seen') || '[]'));
+const TTL = 14 * 864e5;
+const seenMap = (() => { try { return JSON.parse(local.get('pb-seen2') || '{}'); } catch (_) { return {}; } })();
+const seen = { has: id => !!seenMap[id] && Date.now() - seenMap[id] < TTL, add(id) { seenMap[id] = Date.now(); local.set('pb-seen2', JSON.stringify(seenMap)); } };
+const sessN = () => +(sess.get('pb-n') || 0);
 let shown = 0, lastEnd = performance.now() + 1500, hideT = 0, hoverPlate = false;
 
 if (hints.length && 'IntersectionObserver' in window) {
@@ -383,17 +408,19 @@ const typing = () => /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.ta
 const busy = () => panelOpen || active || typing() || $('dialog[open]') || $('.mast .menu-toggle[aria-expanded="true"]');
 
 function showHint(h) {
-  active = h; seen.add(h.id); sess.set('pb-seen', JSON.stringify([...seen])); shown++;
+  active = h; seen.add(h.id); shown++; sess.set('pb-n', String(sessN() + 1));
   titleEl.textContent = h.title; subEl.textContent = h.sub || ''; subEl.hidden = !h.sub;
   root.classList.remove('pb--peek'); measureBar();
-  const needGo = !fully(h.gEl);
-  actEl.hidden = !needGo;
-  if (needGo) { actEl.textContent = 'Показать'; actEl.href = '#'; }
-  muteEl.hidden = shown < 3;
-  beam.classList.remove('drawn'); beam.classList.add('draw');
-  void beam.getBoundingClientRect();
-  beam.classList.add('is-on');
-  setTimeout(() => beam.classList.add('drawn'), 800);
+  const needGo = !!h.gEl && !fully(h.gEl);
+  actEl.hidden = !(needGo || h.cta); actEl.href = '#';
+  actEl.textContent = h.cta ? h.cta.label : 'Показать';
+  muteEl.hidden = sessN() < 3;
+  if (h.gEl) {
+    beam.classList.remove('drawn'); beam.classList.add('draw');
+    void beam.getBoundingClientRect();
+    beam.classList.add('is-on');
+    setTimeout(() => beam.classList.add('drawn'), 800);
+  }
   showEl(plate); drawBeam(); setTimeout(queueBeam, 420); armHide();
 }
 function armHide() { clearTimeout(hideT); if (active) hideT = setTimeout(() => { if (hoverPlate) armHide(); else dismiss(); }, 8000); }
@@ -403,13 +430,27 @@ function dismiss() {
   hideEl(plate); beam.classList.remove('is-on', 'draw', 'drawn');
   ctl.point = null; ctl.lx = ctl.ly = 0; lastEnd = performance.now(); api?.wake(600); scheduleDock(500);
 }
-actEl.addEventListener('click', e => { e.preventDefault(); const el = active?.gEl; if (el) el.scrollIntoView({ block: 'center', behavior: reduce.matches ? 'auto' : 'smooth' }); actEl.hidden = true; armHide(); });
+actEl.addEventListener('click', e => {
+  e.preventDefault();
+  const h = active; if (!h) return;
+  if (h.cta) { dismiss(); h.cta.run(); return; }
+  if (h.gEl) h.gEl.scrollIntoView({ block: 'center', behavior: reduce.matches ? 'auto' : 'smooth' });
+  actEl.hidden = true; armHide();
+});
 skipEl.addEventListener('click', dismiss);
 
+let welcomed = local.get('pb-welcome') === '1';
+function welcome() {
+  welcomed = true; local.set('pb-welcome', '1');
+  root.classList.add('pb--invite'); setTimeout(() => root.classList.remove('pb--invite'), 6500);
+  showHint({ id: 'welcome', title: 'Навигатор по сайту', sub: 'Разделы, подбор по коду двигателя и заявка.', cta: { label: 'Открыть', run: openPanel } });
+}
 function tick() {
-  if (off || document.hidden) return;
+  if (off || gone || document.hidden) return;
   const now = performance.now();
-  if (active || busy() || now - lastEnd < 4500 || now - lastScroll < 700 || shown >= 6) return;
+  if (active || busy() || now - lastScroll < 700 || sessN() >= 6) return;
+  if (!welcomed && now > 3500) { welcome(); return; }
+  if (now - lastEnd < 7000) return;
   const h = hints.find(x => !seen.has(x.id) && x.since && now - x.since > (x.dwell || 1400) && visible(x.gEl));
   if (h) showHint(h);
 }
@@ -479,8 +520,26 @@ document.addEventListener('focusout', hideTip);
 document.addEventListener('pointerdown', hideTip, true);
 addEventListener('scroll', () => { if (tipFor) hideTip(); }, { passive: true });
 
+// ---------- full hide and restore ----------
+const restore = document.createElement('button');
+restore.type = 'button'; restore.className = 'pb-restore'; restore.hidden = true;
+restore.setAttribute('aria-label', 'Показать навигатор по сайту');
+restore.innerHTML = glyph('pb-restore-i', true);
+document.body.append(restore);
+let gone = local.get('pb-gone') === '1';
+ctl.skip = () => gone || (mobileMQ.matches && root.classList.contains('pb--scroll'));
+function setGone(v) {
+  gone = v; local.set('pb-gone', v ? '1' : '0');
+  if (v) { closePanel(); dismiss(); }
+  root.classList.toggle('pb--gone', v); restore.hidden = !v;
+  if (!v) { scheduleDock(100); api?.wake(800); }
+}
+$('.pb-hide', panel).addEventListener('click', () => setGone(true));
+restore.addEventListener('click', () => { setGone(false); botBtn.focus({ preventScroll: true }); });
+
 // ---------- start ----------
 measureBar();
+if (gone) setGone(true);
 setTimeout(() => { root.classList.add('pb-in'); scheduleDock(1000); }, 900);
 const start3d = () => init3d(stage).then(a => {
   if (!a) return;
