@@ -1,7 +1,8 @@
-// Piston navigator: a small golden 3D robot that guides the visitor.
-// Hints are text-only, shown rarely, once per session, and never block content.
+// Piston navigator: a golden 3D object that guides the visitor.
+// It never speaks. Hints are short text labels, shown rarely and only once per session.
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(hover:hover) and (pointer:fine)');
+const mobileMQ = matchMedia('(max-width:660px)');
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -16,14 +17,14 @@ const isHome = page === 'index.html';
 let uid = 0;
 function glyph(cls, icon) {
   const id = 'pbg' + (++uid);
-  return `<svg class="${cls}" viewBox="${icon ? '8 4 48 58' : '0 0 64 96'}" aria-hidden="true" focusable="false"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#7a4d07"/><stop offset=".28" stop-color="#ffe493"/><stop offset=".55" stop-color="#f2b81c"/><stop offset="1" stop-color="#6a4206"/></linearGradient></defs><path d="M14 50 8 62M50 50l6 12" stroke="url(#${id})" stroke-width="4" stroke-linecap="round" fill="none"/><rect x="28" y="56" width="8" height="20" rx="3" fill="url(#${id})"/><circle cx="32" cy="84" r="8" fill="none" stroke="url(#${id})" stroke-width="4"/><circle cx="32" cy="84" r="3" fill="#ffc94a"/><rect x="14" y="8" width="36" height="50" rx="7" fill="url(#${id})"/><rect x="18" y="14" width="28" height="13" rx="6" fill="#0c0a07"/><circle cx="26.5" cy="20.5" r="2.6" fill="#ffc94a"/><circle cx="37.5" cy="20.5" r="2.6" fill="#ffc94a"/><path d="M14 33h36M14 38h36M14 43h36" stroke="#4d3004" stroke-width="1.6" opacity=".8"/></svg>`;
+  return `<svg class="${cls}" viewBox="${icon ? '8 4 48 58' : '0 0 64 96'}" aria-hidden="true" focusable="false"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#7a4d07"/><stop offset=".28" stop-color="#ffe493"/><stop offset=".55" stop-color="#f2b81c"/><stop offset="1" stop-color="#6a4206"/></linearGradient></defs><path d="M14 50 8 62M50 50l6 12" stroke="url(#${id})" stroke-width="3" stroke-linecap="round" fill="none"/><rect x="28" y="56" width="8" height="20" rx="3" fill="url(#${id})"/><circle cx="32" cy="84" r="8" fill="none" stroke="url(#${id})" stroke-width="4"/><circle cx="32" cy="84" r="3" fill="#ffc94a"/><rect x="14" y="8" width="36" height="50" rx="7" fill="url(#${id})"/><rect x="18" y="14" width="28" height="13" rx="6" fill="#0c0a07"/><rect x="21" y="19.5" width="22" height="2.4" rx="1.2" fill="#ffc94a"/><path d="M14 33h36M14 38h36M14 43h36" stroke="#4d3004" stroke-width="1.6" opacity=".8"/></svg>`;
 }
 
-// ---------- shared control state (read by the 3D loop) ----------
-const ctl = { lx: 0, ly: 0, point: null, hover: false, wave: 0, pumpP: 1 };
+// shared control state, read by the 3D loop
+const ctl = { lx: 0, ly: 0, point: null, hover: false, boot: 0, pumpP: 1 };
 let api = null;
 
-// ---------- 3D robot ----------
+// ---------- 3D object ----------
 async function init3d(stage) {
   let THREE;
   try { THREE = await import('./three.module.min.js'); } catch (_) { return null; }
@@ -32,125 +33,154 @@ async function init3d(stage) {
   r.setClearColor(0x000000, 0);
   r.outputColorSpace = THREE.SRGBColorSpace;
   r.toneMapping = THREE.ACESFilmicToneMapping;
-  r.toneMappingExposure = 1.15;
+  r.toneMappingExposure = 1.12;
 
+  // Studio environment: soft boxes and strip lights for long, believable reflections.
   const studio = new THREE.Scene();
-  studio.background = new THREE.Color(0x4a4036);
-  for (const [x, y, z, w, h, c] of [[-4,3,4,3,8,0xffffff],[4,2,2,2,7,0xfff3d6],[0,5,-2,7,3,0xffe7a0],[0,0,-5,2,8,0x2a2a2a],[0,-4,3,8,2,0x7a5a22],[-5,0,-1,1,9,0xffffff],[5,-1,-2,1,9,0xffd98a],[0,.6,6,2.2,6,0xfff0c4],[-2.5,0,5,.8,7,0xffffff]]) {
+  studio.background = new THREE.Color(0x3a322a);
+  for (const [x, y, z, w, h, c] of [[-4,3,4,3,8,0xffffff],[4,2,2,2,7,0xfff3d6],[0,5,-2,7,3,0xffe7a0],[0,0,-5,2,8,0x2a2a2a],[0,-4,3,8,2,0x7a5a22],[-5,0,-1,1,9,0xffffff],[5,-1,-2,1,9,0xffd98a],[0,.6,6,2.2,6,0xfff0c4],[-2.5,0,5,.8,7,0xffffff],[2.6,1,5,.6,7,0xffe6b0]]) {
     const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide }));
     p.position.set(x, y, z); p.lookAt(0, 0, 0); studio.add(p);
   }
   const pm = new THREE.PMREMGenerator(r);
-  const env = pm.fromScene(studio, 0.04).texture;
+  const env = pm.fromScene(studio, 0.03).texture;
   pm.dispose();
   studio.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
 
-  const M = (color, metalness, roughness, extra) => new THREE.MeshPhysicalMaterial(Object.assign({ color, metalness, roughness, envMap: env, envMapIntensity: 1.6, clearcoat: .3, clearcoatRoughness: .25 }, extra));
-  const gold = M(0xf2b81c, .95, .2), edge = M(0xffdf7a, .95, .14, { envMapIntensity: 1.8 });
-  const dark = M(0x8a5a08, .9, .34, { clearcoat: 0 }), steel = M(0x59616b, .88, .26);
-  const glass = M(0x0b0906, .3, .05, { clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 2 });
-  const eyeMat = new THREE.MeshBasicMaterial({ color: 0xffc94a, toneMapped: false });
-  const glowMat = new THREE.MeshBasicMaterial({ color: 0xffb830, toneMapped: false, transparent: true, opacity: .9 });
+  // Lathe-turned finish: fine grooves run around the circumference (constant along u).
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const turned = (lo, hi) => {
+    const c = document.createElement('canvas'); c.width = 4; c.height = 512;
+    const g = c.getContext('2d');
+    if (!g) return null;
+    for (let y = 0; y < 512; y++) { const v = Math.round(lo + rnd() * (hi - lo)); g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(0, y, 4, 1); }
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4;
+    return t;
+  };
+  const bump = turned(90, 170), rough = turned(185, 255);
+  const M = (color, metalness, roughness, extra) => new THREE.MeshPhysicalMaterial(Object.assign({
+    color, metalness, roughness, envMap: env, envMapIntensity: 1.7, bumpMap: bump, bumpScale: .5, roughnessMap: rough, clearcoat: .12, clearcoatRoughness: .3
+  }, extra));
+  const gold = M(0xf0b524, 1, .24);
+  const polished = M(0xffe08a, 1, .1, { bumpScale: 0, roughnessMap: null, envMapIntensity: 1.9 });
+  const bronze = M(0x7a4e0a, .95, .42, { clearcoat: 0, envMapIntensity: 1.2 });
+  const steel = M(0x6b737d, 1, .28, { envMapIntensity: 1.5 });
+  const glass = M(0x0a0806, .15, .035, { bumpMap: null, roughnessMap: null, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 2.4 });
+  const slitMat = new THREE.MeshBasicMaterial({ color: 0xffc94a, toneMapped: false });
+  const scanMat = new THREE.MeshBasicMaterial({ color: 0xfff4cf, toneMapped: false, transparent: true, opacity: .9 });
+  const glowMat = new THREE.MeshBasicMaterial({ color: 0xffb830, toneMapped: false, transparent: true, opacity: .85 });
   const mesh = (g, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); return o; };
+  const lathe = (pts, m) => mesh(new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), 72), m);
 
   const bot = new THREE.Group();
-  // torso: piston skirt with ring grooves and oil slots
+  // Torso: skirt with a real ring pack (three lands, turned grooves) and oil slots
   const torso = new THREE.Group();
-  torso.add(mesh(new THREE.CylinderGeometry(.5, .5, .9, 56), gold, 0, -.2, 0));
-  for (const y of [.17, .08, -.01]) torso.add(mesh(new THREE.CylinderGeometry(.492, .492, .03, 56), dark, 0, y, 0));
-  for (const y of [.2, .11, .02, -.07]) torso.add(mesh(new THREE.TorusGeometry(.5, .008, 6, 56).rotateX(Math.PI / 2), edge, 0, y, 0));
-  torso.add(mesh(new THREE.TorusGeometry(.5, .014, 8, 56).rotateX(Math.PI / 2), edge, 0, -.65, 0));
-  for (const x of [-.15, .15]) { const s = mesh(new THREE.BoxGeometry(.06, .24, .03), glass, x, -.36, Math.sqrt(.25 - x * x) - .004); torso.add(s); }
-  torso.add(mesh(new THREE.CylinderGeometry(.47, .47, .05, 48), glass, 0, .26, 0));
+  torso.add(lathe([[.46,-.66],[.49,-.656],[.5,-.64],[.5,.05],[.466,.052],[.466,.072],[.5,.074],[.5,.11],[.466,.112],[.466,.132],[.5,.134],[.5,.17],[.466,.172],[.466,.192],[.5,.194],[.5,.222],[.47,.226],[0,.226]], gold));
+  for (const y of [.073, .133, .193]) torso.add(mesh(new THREE.TorusGeometry(.5, .006, 6, 72).rotateX(Math.PI / 2), polished, 0, y, 0));
+  torso.add(mesh(new THREE.TorusGeometry(.5, .01, 8, 72).rotateX(Math.PI / 2), polished, 0, -.64, 0));
+  for (const x of [-.17, 0, .17]) torso.add(mesh(new THREE.BoxGeometry(.055, .26, .03), glass, x, -.36, Math.sqrt(.25 - x * x) - .006));
+  torso.add(mesh(new THREE.CylinderGeometry(.455, .455, .06, 48), glass, 0, .245, 0));
   bot.add(torso);
-  // head: piston crown with a glass visor and two glowing eyes
-  const head = new THREE.Group(); head.position.y = .52;
-  head.add(mesh(new THREE.CylinderGeometry(.46, .5, .5, 56), gold));
-  head.add(mesh(new THREE.TorusGeometry(.46, .016, 8, 56).rotateX(Math.PI / 2), edge, 0, .25, 0));
-  head.add(mesh(new THREE.CylinderGeometry(.33, .37, .02, 40), dark, 0, .255, 0));
-  head.add(mesh(new THREE.CylinderGeometry(.509, .509, .25, 40, 1, true, -1.05, 2.1), glass, 0, .0, 0));
-  const eyes = new THREE.Group();
-  for (const a of [-.4, .4]) { const e = mesh(new THREE.SphereGeometry(.06, 16, 12), eyeMat, 0, 0, 0); e.scale.set(1, 1.15, .3); e.position.set(.512 * Math.sin(a), 0, .512 * Math.cos(a)); e.rotation.y = a; eyes.add(e); }
-  head.add(eyes);
+  // Head: piston crown, glass visor and one LED slit with a scanning highlight
+  const head = new THREE.Group(); head.position.y = .5;
+  head.add(lathe([[0,-.25],[.47,-.25],[.5,-.23],[.5,.2],[.485,.235],[.46,.25],[.36,.25],[.35,.232],[0,.226]], gold));
+  head.add(mesh(new THREE.TorusGeometry(.4, .008, 6, 64).rotateX(Math.PI / 2), polished, 0, .252, 0));
+  head.add(mesh(new THREE.CylinderGeometry(.29, .32, .014, 48), bronze, 0, .248, 0));
+  head.add(mesh(new THREE.TorusGeometry(.5, .007, 6, 72).rotateX(Math.PI / 2), polished, 0, .13, 0));
+  head.add(mesh(new THREE.TorusGeometry(.5, .007, 6, 72).rotateX(Math.PI / 2), polished, 0, -.12, 0));
+  head.add(mesh(new THREE.CylinderGeometry(.508, .508, .22, 56, 1, true, -1.15, 2.3), glass, 0, .005, 0));
+  const slit = mesh(new THREE.CylinderGeometry(.512, .512, .03, 48, 1, true, -.8, 1.6), slitMat, 0, .005, 0);
+  const scanner = new THREE.Group();
+  scanner.add(mesh(new THREE.CylinderGeometry(.514, .514, .03, 16, 1, true, -.12, .24), scanMat, 0, .005, 0));
+  head.add(slit, scanner);
   bot.add(head);
-  // wrist pin through the skirt, arms pivot on its ends
-  const pin = mesh(new THREE.CylinderGeometry(.07, .07, 1.14, 20).rotateZ(Math.PI / 2), steel, 0, -.3, 0);
-  bot.add(pin);
+  // Wrist pin through the skirt; slim articulated pointer arms hang from its ends
+  bot.add(mesh(new THREE.CylinderGeometry(.06, .06, 1.16, 24).rotateZ(Math.PI / 2), steel, 0, -.3, 0));
   const mkArm = (side) => {
-    const g = new THREE.Group(); g.position.set(side * .6, -.3, 0);
-    g.add(mesh(new THREE.CylinderGeometry(.11, .11, .07, 24).rotateZ(Math.PI / 2), edge, 0, 0, 0));
-    g.add(mesh(new THREE.CylinderGeometry(.04, .045, .34, 16), dark, 0, -.19, 0));
-    g.add(mesh(new THREE.SphereGeometry(.06, 16, 12), gold, 0, -.37, 0));
-    g.add(mesh(new THREE.ConeGeometry(.045, .17, 16).rotateX(Math.PI), edge, 0, -.48, 0));
-    bot.add(g); return g;
+    const sh = new THREE.Group(); sh.position.set(side * .6, -.3, 0);
+    sh.add(mesh(new THREE.CylinderGeometry(.1, .1, .05, 32).rotateZ(Math.PI / 2), steel, 0, 0, 0));
+    sh.add(mesh(new THREE.CylinderGeometry(.065, .065, .06, 32).rotateZ(Math.PI / 2), polished, side * .02, 0, 0));
+    sh.add(mesh(new THREE.CylinderGeometry(.026, .03, .3, 16), steel, 0, -.16, 0));
+    const el = new THREE.Group(); el.position.y = -.31;
+    el.add(mesh(new THREE.CylinderGeometry(.046, .046, .06, 24).rotateZ(Math.PI / 2), gold, 0, 0, 0));
+    el.add(mesh(new THREE.CylinderGeometry(.026, .01, .26, 16), steel, 0, -.14, 0));
+    const dot = mesh(new THREE.SphereGeometry(.022, 12, 8), slitMat, 0, -.28, 0);
+    el.add(dot); sh.add(el); bot.add(sh);
+    return { sh, el, dot, ang: .14, bend: .55 };
   };
   const armR = mkArm(1), armL = mkArm(-1);
-  armR.rotation.z = .5; armL.rotation.z = -.5;
-  // connecting rod and the glowing big end acting as a hover ring
-  const rod = new THREE.Group(); rod.position.y = -.65;
-  rod.add(mesh(new THREE.CylinderGeometry(.1, .07, .62, 24), steel, 0, -.31, 0));
-  rod.add(mesh(new THREE.TorusGeometry(.105, .018, 8, 24).rotateX(Math.PI / 2), edge, 0, -.04, 0));
-  rod.add(mesh(new THREE.TorusGeometry(.2, .07, 16, 40), gold, 0, -.73, 0));
-  rod.add(mesh(new THREE.CircleGeometry(.13, 32), glowMat, 0, -.73, .005));
+  // Connecting rod and the big end acting as the base ring
+  const rod = new THREE.Group(); rod.position.y = -.66;
+  rod.add(mesh(new THREE.CylinderGeometry(.095, .065, .6, 32), steel, 0, -.3, 0));
+  for (const y of [-.03, -.16]) rod.add(mesh(new THREE.TorusGeometry(.098 - (y < -.1 ? .012 : 0), .012, 8, 32).rotateX(Math.PI / 2), polished, 0, y, 0));
+  rod.add(mesh(new THREE.TorusGeometry(.2, .068, 20, 56), gold, 0, -.74, 0));
+  rod.add(mesh(new THREE.CircleGeometry(.132, 40), glowMat, 0, -.74, .004));
+  for (const x of [-.2, .2]) rod.add(mesh(new THREE.CylinderGeometry(.034, .034, .03, 6).rotateX(Math.PI / 2), steel, x, -.74, .07));
   bot.add(rod);
   bot.position.y = .45;
 
   const scene = new THREE.Scene();
   scene.add(bot);
-  const key = new THREE.DirectionalLight(0xfff0cc, 1.1); key.position.set(2, 3, 4); scene.add(key);
-  scene.add(new THREE.AmbientLight(0xffffff, .25));
+  const key = new THREE.DirectionalLight(0xfff0cc, 1.0); key.position.set(2, 3, 4); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xffd9a0, .7); rim.position.set(-3, 1, -3); scene.add(rim);
+  scene.add(new THREE.AmbientLight(0xffffff, .2));
   const cam = new THREE.PerspectiveCamera(30, 1, .1, 30);
   cam.position.set(0, .2, 6.4); cam.lookAt(0, -.05, 0);
 
   const canvas = r.domElement;
   const resize = () => {
-    const w = stage.clientWidth || 96, h = stage.clientHeight || 112;
+    const w = stage.clientWidth || 108, h = stage.clientHeight || 124;
     r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
     r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+    api?.wake(300);
   };
   resize();
   if ('ResizeObserver' in window) new ResizeObserver(resize).observe(stage); else addEventListener('resize', resize);
 
   const cur = { lx: 0, ly: 0 };
-  let blinkAt = 3, blinkP = 1, eyeS = 1;
-  const amber = new THREE.Color(0xffc94a), white = new THREE.Color(0xfff2c0);
+  let slitS = 1;
+  const amber = new THREE.Color(0xffc94a), hot = new THREE.Color(0xfff0b8), dim = new THREE.Color(0x4a3410);
   function step(dt, t) {
     const k = 1 - Math.exp(-dt * 7), still = reduce.matches;
-    bot.position.y = .45 + (still ? 0 : Math.sin(t * 1.5) * .06);
-    rod.rotation.z = still ? 0 : Math.sin(t * .9) * .05;
-    const lx = ctl.lx, ly = ctl.ly;
-    cur.lx += (lx - cur.lx) * k; cur.ly += (ly - cur.ly) * k;
-    head.rotation.y = cur.lx * .6; head.rotation.x = -cur.ly * .25;
-    bot.rotation.y = (still ? 0 : Math.sin(t * .5) * .16) + cur.lx * .28;
-    let tr = .5 + (still ? 0 : Math.sin(t * 1.1) * .05), tl = -tr;
-    if (ctl.wave > 0) { ctl.wave -= dt; tr = 2.4 + Math.sin(t * 10) * .25; }
-    else if (ctl.point) { if (ctl.point.side > 0) tr = ctl.point.ang; else tl = -ctl.point.ang; }
-    armR.rotation.z += (tr - armR.rotation.z) * k; armL.rotation.z += (tl - armL.rotation.z) * k;
+    ctl.boot = Math.min(1, ctl.boot + dt * .9);
+    bot.position.y = .45 + (still ? 0 : Math.sin(t * 1.5) * .05);
+    rod.rotation.z = still ? 0 : Math.sin(t * .9) * .04;
+    cur.lx += (ctl.lx - cur.lx) * k; cur.ly += (ctl.ly - cur.ly) * k;
+    head.rotation.y = cur.lx * .6; head.rotation.x = -cur.ly * .22;
+    bot.rotation.y = (still ? 0 : Math.sin(t * .5) * .14) + cur.lx * .26;
+    // arms: folded at rest, the pointer arm extends toward the target
+    for (const [a, side] of [[armR, 1], [armL, -1]]) {
+      const on = ctl.point && ctl.point.side === side;
+      const tAng = on ? ctl.point.ang : .14, tBend = on ? 0 : .55;
+      a.ang += (tAng - a.ang) * k; a.bend += (tBend - a.bend) * k;
+      a.sh.rotation.z = side * a.ang; a.el.rotation.z = -side * a.bend;
+      const s = on ? 1 : .001; a.dot.scale.setScalar(a.dot.scale.x + (s - a.dot.scale.x) * k);
+    }
     let p = 0;
     if (ctl.pumpP < 1) { ctl.pumpP = Math.min(1, ctl.pumpP + dt * 2.2); p = Math.sin(ctl.pumpP * Math.PI); }
-    head.position.y = .52 + p * .11; torso.scale.y = 1 - p * .03;
-    if (!still && t > blinkAt) { blinkP = 0; blinkAt = t + 3 + Math.random() * 3.5; }
-    if (blinkP < 1) blinkP = Math.min(1, blinkP + dt * 7);
-    const blink = blinkP < 1 ? Math.max(.08, Math.abs(blinkP * 2 - 1)) : 1;
-    const eyeT = (ctl.hover || ctl.point ? 1.3 : 1) + p * .5;
-    eyeS += (eyeT - eyeS) * k;
-    eyes.scale.set(eyeS, eyeS * blink, 1);
-    eyeMat.color.copy(amber).lerp(white, ctl.hover ? .6 : p);
-    glowMat.opacity = .75 + (still ? 0 : Math.sin(t * 3) * .15) + p * .2;
+    head.position.y = .5 + p * .1; torso.scale.y = 1 - p * .03;
+    // visor slit: power-up on first appearance, brighter on hover / pointing
+    const lit = ctl.hover || ctl.point ? 1 : 0;
+    slitS += ((1 + lit * .45 + p * .8) - slitS) * k;
+    slit.scale.y = slitS;
+    slitMat.color.copy(dim).lerp(amber, ctl.boot).lerp(hot, clamp(lit * .55 + p, 0, 1));
+    scanner.rotation.y = still ? 0 : Math.sin(t * 1.1) * .55;
+    scanMat.opacity = ctl.boot * (.35 + lit * .5 + p * .4);
+    glowMat.opacity = ctl.boot * (.72 + (still ? 0 : Math.sin(t * 2.4) * .1) + p * .25);
   }
   let raf = 0, last = 0, activeUntil = 0;
   function frame(now) {
     raf = 0;
     if (document.hidden) return;
     const idle = now > activeUntil;
-    if (idle && reduce.matches) { r.render(scene, cam); return; }
+    if (idle && reduce.matches) { step(.05, now / 1000); r.render(scene, cam); return; }
     const gap = idle ? 90 : 30;
     if (now - last >= gap) { step(Math.min(.1, (now - last) / 1000), now / 1000); r.render(scene, cam); last = now; }
     raf = requestAnimationFrame(frame);
   }
   const wake = (ms = 800) => { activeUntil = Math.max(activeUntil, performance.now() + ms); if (!raf && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } };
   document.addEventListener('visibilitychange', () => wake(300));
-  wake(1500);
+  wake(1800);
   return { canvas, wake };
 }
 
@@ -159,9 +189,9 @@ const root = document.createElement('aside');
 root.className = 'pb';
 root.setAttribute('aria-label', 'Навигатор по сайту');
 root.innerHTML = `
-<div class="pb-plate" id="pb-plate" role="status" aria-live="polite" hidden><span class="pb-pin" aria-hidden="true"></span><p class="pb-text"></p><div class="pb-actions"><a class="pb-act" href="#" hidden></a><button type="button" class="pb-skip">Понятно</button><button type="button" class="pb-mute" hidden>Отключить подсказки</button></div></div>
+<div class="pb-plate" id="pb-plate" role="status" aria-live="polite" hidden><span class="pb-pin" aria-hidden="true"></span><p class="pb-text"><b></b><small></small></p><div class="pb-actions"><a class="pb-act" href="#" hidden></a><button type="button" class="pb-skip">Скрыть</button><button type="button" class="pb-mute" hidden>Отключить подсказки</button></div></div>
 <div class="pb-panel" id="pb-panel" role="dialog" aria-label="Навигатор по разделам" hidden><span class="pb-pin" aria-hidden="true"></span><div class="pb-head"><span>Навигатор</span><button type="button" class="pb-x" aria-label="Закрыть">×</button></div><ul class="pb-list"></ul><button type="button" class="pb-ask" data-help>Задать вопрос мотористу</button><label class="pb-switch"><input type="checkbox" checked><span class="pb-track" aria-hidden="true"></span><span>Показывать подсказки</span></label></div>
-<button type="button" class="pb-bot" aria-expanded="false" aria-controls="pb-panel" aria-label="Навигатор по сайту. Открыть разделы"><span class="pb-glow" aria-hidden="true"></span><span class="pb-stage">${glyph('pb-glyph')}</span></button>`;
+<button type="button" class="pb-bot" aria-expanded="false" aria-controls="pb-panel" aria-label="Навигатор по сайту. Открыть разделы"><span class="pb-shadow" aria-hidden="true"></span><span class="pb-stage">${glyph('pb-glyph')}</span></button>`;
 document.body.append(root);
 
 const beam = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -176,7 +206,8 @@ document.body.append(tip);
 
 const stage = $('.pb-stage', root), botBtn = $('.pb-bot', root);
 const plate = $('#pb-plate', root), panel = $('#pb-panel', root);
-const textEl = $('.pb-text', plate), actEl = $('.pb-act', plate), skipEl = $('.pb-skip', plate), muteEl = $('.pb-mute', plate);
+const titleEl = $('.pb-text b', plate), subEl = $('.pb-text small', plate);
+const actEl = $('.pb-act', plate), skipEl = $('.pb-skip', plate), muteEl = $('.pb-mute', plate);
 const sw = $('input', panel);
 
 // Replace the old gear icons with the piston mark.
@@ -186,7 +217,6 @@ $$('.q-ask .mechanism, .assistant-art .mechanism').forEach(el => {
   el.replaceWith(t.content.firstChild);
 });
 
-// Fade helpers for plates
 const timers = new WeakMap();
 function showEl(el) {
   clearTimeout(timers.get(el)); el.hidden = false;
@@ -196,6 +226,43 @@ function hideEl(el) {
   el.classList.remove('is-on');
   timers.set(el, setTimeout(() => { el.hidden = true; }, 260));
 }
+
+// ---------- docking: keep clear of buttons, links and fields ----------
+const INTERACTIVE = 'a[href],button,input,select,textarea,summary,[role="button"]';
+let dock = 'left', peek = false, dockT = 0;
+function measureBar() {
+  const q = $('.quick-contact');
+  let bar = 0;
+  if (q) { const cs = getComputedStyle(q); if (cs.position === 'fixed' && q.offsetWidth > innerWidth * .9) bar = q.offsetHeight; }
+  root.style.setProperty('--pb-bottom', bar ? (bar + 8) + 'px' : '');
+}
+function hits(rc) {
+  const m = 6, L = rc.left + m, R = rc.right - m, T = rc.top + m, B = rc.bottom - m;
+  for (const el of $$(INTERACTIVE)) {
+    if (root.contains(el) || el.closest('.quick-contact,.mast')) continue;
+    const e = el.getBoundingClientRect();
+    if (e.width < 2 || e.height < 2 || e.bottom < 0 || e.top > innerHeight) continue;
+    if (e.right > L && e.left < R && e.bottom > T && e.top < B) return true;
+  }
+  return false;
+}
+function applyDock(side, pk) {
+  dock = side; peek = pk;
+  root.classList.toggle('pb--right', side === 'right');
+  root.classList.toggle('pb--peek', pk);
+}
+function reDock() {
+  if (panelOpen || active) return;
+  measureBar();
+  const was = dock;
+  root.classList.remove('pb--right', 'pb--peek');
+  const left = root.getBoundingClientRect();
+  const right = { left: innerWidth - left.right, right: innerWidth - left.left, top: left.top, bottom: left.bottom };
+  const sides = mobileMQ.matches ? [['left', left], ['right', right]] : [['left', left]];
+  for (const [s, rc] of sides) if (!hits(rc)) { applyDock(s, false); return; }
+  applyDock('left', true);
+}
+const scheduleDock = (ms = 260) => { clearTimeout(dockT); dockT = setTimeout(reDock, ms); };
 
 // ---------- navigation panel ----------
 const here = (h) => (isHome ? h : 'index.html' + h);
@@ -207,7 +274,7 @@ $('.pb-list', panel).innerHTML = NAV.map(([t, h]) => `<li><a class="pb-link" hre
 
 let panelOpen = false;
 function openPanel() {
-  dismiss(); panelOpen = true; showEl(panel);
+  dismiss(); root.classList.remove('pb--peek'); panelOpen = true; showEl(panel);
   botBtn.setAttribute('aria-expanded', 'true');
   ctl.hover = true; api?.wake(1200);
 }
@@ -215,7 +282,7 @@ function closePanel(focusBot) {
   if (!panelOpen) return;
   panelOpen = false; hideEl(panel);
   botBtn.setAttribute('aria-expanded', 'false');
-  ctl.hover = false; api?.wake(600);
+  ctl.hover = false; api?.wake(600); scheduleDock(400);
   if (focusBot) botBtn.focus({ preventScroll: true });
 }
 function pump() {
@@ -230,7 +297,6 @@ panel.addEventListener('click', e => { if (e.target.closest('a,[data-help]')) cl
 addEventListener('keydown', e => { if (e.key === 'Escape') { if (panelOpen) closePanel(true); else if (active) dismiss(); hideTip(); } });
 document.addEventListener('pointerdown', e => { if (panelOpen && !root.contains(e.target)) closePanel(); });
 
-// hints on/off
 let off = local.get('pb-off') === '1';
 sw.checked = !off;
 sw.addEventListener('change', () => { off = !sw.checked; local.set('pb-off', off ? '1' : '0'); if (off) dismiss(); });
@@ -239,11 +305,12 @@ muteEl.addEventListener('click', () => { off = true; sw.checked = false; local.s
 // ---------- pointer beam ----------
 const $line = $('.line', beam), $nodes = $$('.node', beam), $end = $('.end', beam), $brk = $('.brk', beam);
 const headerH = () => (($('.mast') || {}).offsetHeight || 64);
+const barH = () => (parseFloat(root.style.getPropertyValue('--pb-bottom')) || 8);
 const visible = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > headerH() + 8 && r.top < innerHeight - 8; };
-const fully = (el) => { const r = el.getBoundingClientRect(); return r.top >= headerH() + 8 && r.bottom <= innerHeight - (innerWidth <= 660 ? 80 : 8); };
+const fully = (el) => { const r = el.getBoundingClientRect(); return r.top >= headerH() + 8 && r.bottom <= innerHeight - (mobileMQ.matches ? barH() + 8 : 8); };
 function botPoint() { const r = stage.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * .32, w: r.width }; }
 
-let active = null, rafBeam = 0;
+let active = null, rafBeam = 0, lastScroll = 0;
 function drawBeam() {
   rafBeam = 0;
   if (!active) return;
@@ -266,7 +333,7 @@ function drawBeam() {
     const mx = (sx + ex) / 2, my = (sy + ey) / 2 - len * .12;
     $line.setAttribute('d', `M${sx} ${sy}Q${mx} ${my} ${ex} ${ey}`);
     const q = (t) => [(1 - t) * (1 - t) * sx + 2 * (1 - t) * t * mx + t * t * ex, (1 - t) * (1 - t) * sy + 2 * (1 - t) * t * my + t * t * ey];
-    [[.33, 0, 3.5], [.66, 1, 3.5]].forEach(([t, i, rr]) => { const [x, y] = q(t); $nodes[i].setAttribute('cx', x); $nodes[i].setAttribute('cy', y); $nodes[i].setAttribute('r', rr); });
+    [[.33, 0], [.66, 1]].forEach(([t, i]) => { const [x, y] = q(t); $nodes[i].setAttribute('cx', x); $nodes[i].setAttribute('cy', y); $nodes[i].setAttribute('r', 3.5); });
     $nodes[2].setAttribute('cx', ex); $nodes[2].setAttribute('cy', ey); $nodes[2].setAttribute('r', 6);
     $end.setAttribute('cx', ex); $end.setAttribute('cy', ey);
     if (!beam.classList.contains('drawn')) $line.style.setProperty('--len', Math.ceil(len * 1.15));
@@ -275,27 +342,32 @@ function drawBeam() {
   $brk.setAttribute('d', `M${L} ${T + c}V${T}H${L + c}M${R - c} ${T}H${R}V${T + c}M${R} ${B - c}V${B}H${R - c}M${L + c} ${B}H${L}V${B - c}`);
 }
 const queueBeam = () => { if (active && !rafBeam) rafBeam = requestAnimationFrame(drawBeam); };
-addEventListener('scroll', () => { lastScroll = performance.now(); queueBeam(); }, { passive: true });
-addEventListener('resize', queueBeam);
+let scrollT = 0;
+addEventListener('scroll', () => {
+  lastScroll = performance.now(); queueBeam();
+  root.classList.add('pb--scroll'); clearTimeout(scrollT);
+  scrollT = setTimeout(() => root.classList.remove('pb--scroll'), 380);
+  scheduleDock(260);
+}, { passive: true });
+addEventListener('resize', () => { queueBeam(); scheduleDock(150); });
 
-// ---------- hints ----------
-const E = '.request-form';
+// ---------- hints: short labels, impersonal tone ----------
 const HINTS = [
-  { id: 'pick', trigger: '.hero-new', target: '#codes', dwell: 2200, text: 'Выберите код двигателя. Ниже появятся ориентировочные цены на ремонт и контрактный мотор.' },
-  { id: 'vin', trigger: '.vin-request', target: '.vin-request', dwell: 1500, text: 'Не знаете код мотора? Мотористы подберут по VIN. Нажмите эту кнопку.' },
-  { id: 'dirs', trigger: '#dirs', target: '#dirs .dcard', text: 'Направления работ. Откройте карточку нужной услуги.' },
-  { id: 'steps', trigger: '#steps', target: '#steps .workflow-step', text: 'Порядок работы по шагам: от обращения до результата.' },
-  { id: 'catalog', trigger: '#catalog', target: '#catalog .item', text: 'Запчасти и услуги. Откройте карточку, чтобы узнать подробности.' },
-  { id: 'works', trigger: '#works', target: '#works h2', text: 'Выполненные работы цеха: видео и разбор случая.' },
-  { id: 'hero', trigger: '.service-hero', target: '.service-hero .btn', dwell: 2200, text: 'Главное действие этого раздела находится здесь.' },
-  { id: 'prices', trigger: '.prices-panel', target: '.prices-panel', text: 'Ориентировочные цены. Точную сумму назовёт моторист после диагностики.' },
-  { id: 'buy', trigger: '.buy-choices', target: '.buy-choices', text: 'Выберите, что хотите продать: автомобиль или запчасти.' },
-  { id: 'form', trigger: '#request', target: E, dwell: 1800, text: 'Достаточно двух полей: двигатель и задача. Текст можно проверить перед отправкой.' },
-  { id: 'contacts', trigger: '#contacts', target: '.bigphone', text: 'Позвонить можно сразу. Приёмка в Кузовлево, д. 50, время лучше уточнить.' }
+  { id: 'pick', trigger: '.hero-new', target: '#codes', dwell: 2200, title: 'Выберите код двигателя', sub: 'Ниже появятся цены на ремонт и контрактный мотор.' },
+  { id: 'vin', trigger: '.vin-request', target: '.vin-request', dwell: 1500, title: 'Код неизвестен', sub: 'Подбор двигателя по VIN.' },
+  { id: 'dirs', trigger: '#dirs', target: '#dirs .dcard', title: 'Направления работ', sub: 'Откройте карточку нужной услуги.' },
+  { id: 'steps', trigger: '#steps', target: '#steps .workflow-step', title: 'Порядок работы', sub: 'От обращения до результата.' },
+  { id: 'catalog', trigger: '#catalog', target: '#catalog .item', title: 'Запчасти и услуги', sub: 'Откройте карточку для подробностей.' },
+  { id: 'works', trigger: '#works', target: '#works h2', title: 'Выполненные работы', sub: 'Видео и разбор случая.' },
+  { id: 'hero', trigger: '.service-hero', target: '.service-hero .btn', dwell: 2200, title: 'Основное действие раздела' },
+  { id: 'prices', trigger: '.prices-panel', target: '.prices-panel', title: 'Ориентировочные цены', sub: 'Точную сумму называет моторист после диагностики.' },
+  { id: 'buy', trigger: '.buy-choices', target: '.buy-choices', title: 'Что вы продаёте', sub: 'Выберите вариант.' },
+  { id: 'form', trigger: '#request', target: '.request-form', dwell: 1800, title: 'Заявка', sub: 'Двигатель и задача. Текст можно проверить перед отправкой.' },
+  { id: 'contacts', trigger: '#contacts', target: '.bigphone', title: 'Позвонить в цех', sub: 'Кузовлево, д. 50. Время приёмки лучше уточнить.' }
 ];
 const hints = HINTS.map(h => ({ ...h, tEl: $(h.trigger), gEl: $(h.target), since: 0 })).filter(h => h.tEl && h.gEl);
 const seen = new Set(JSON.parse(sess.get('pb-seen') || '[]'));
-let shown = 0, lastEnd = performance.now() + 1500, lastScroll = 0, hideT = 0, hoverPlate = false;
+let shown = 0, lastEnd = performance.now() + 1500, hideT = 0, hoverPlate = false;
 
 if (hints.length && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => es.forEach(e => {
@@ -312,7 +384,8 @@ const busy = () => panelOpen || active || typing() || $('dialog[open]') || $('.m
 
 function showHint(h) {
   active = h; seen.add(h.id); sess.set('pb-seen', JSON.stringify([...seen])); shown++;
-  textEl.textContent = h.text;
+  titleEl.textContent = h.title; subEl.textContent = h.sub || ''; subEl.hidden = !h.sub;
+  root.classList.remove('pb--peek'); measureBar();
   const needGo = !fully(h.gEl);
   actEl.hidden = !needGo;
   if (needGo) { actEl.textContent = 'Показать'; actEl.href = '#'; }
@@ -321,14 +394,14 @@ function showHint(h) {
   void beam.getBoundingClientRect();
   beam.classList.add('is-on');
   setTimeout(() => beam.classList.add('drawn'), 800);
-  showEl(plate); drawBeam(); armHide();
+  showEl(plate); drawBeam(); setTimeout(queueBeam, 420); armHide();
 }
-function armHide() { clearTimeout(hideT); if (active) hideT = setTimeout(() => { if (hoverPlate) armHide(); else dismiss(); }, 8500); }
+function armHide() { clearTimeout(hideT); if (active) hideT = setTimeout(() => { if (hoverPlate) armHide(); else dismiss(); }, 8000); }
 function dismiss() {
   if (!active) return;
   active = null; clearTimeout(hideT);
   hideEl(plate); beam.classList.remove('is-on', 'draw', 'drawn');
-  ctl.point = null; ctl.lx = ctl.ly = 0; lastEnd = performance.now(); api?.wake(600);
+  ctl.point = null; ctl.lx = ctl.ly = 0; lastEnd = performance.now(); api?.wake(600); scheduleDock(500);
 }
 actEl.addEventListener('click', e => { e.preventDefault(); const el = active?.gEl; if (el) el.scrollIntoView({ block: 'center', behavior: reduce.matches ? 'auto' : 'smooth' }); actEl.hidden = true; armHide(); });
 skipEl.addEventListener('click', dismiss);
@@ -342,18 +415,19 @@ function tick() {
 }
 setInterval(tick, 700);
 
-// Reactions to clicks, and a follow-up hint after the engine is picked.
+// Reactions to clicks, plus a follow-up label once an engine is picked.
 let followed = false;
 document.addEventListener('click', e => {
   if (root.contains(e.target)) return;
-  const t = e.target.closest('.btn,#codes button,#fam button,[data-help],.q-ask,.vin-request');
-  if (t) pump();
+  if (e.target.closest('.btn,#codes button,#fam button,[data-help],.q-ask,.vin-request')) pump();
   if (!followed && !off && e.target.closest('#codes button') && $('.engine-links') && !seen.has('after-pick')) {
     followed = true; dismiss();
-    setTimeout(() => { if (!active && !panelOpen) showHint({ id: 'after-pick', gEl: $('.engine-links'), text: 'Двигатель выбран. Отсюда можно перейти к ремонту, контрактному ДВС или запчастям.' }); }, 700);
+    setTimeout(() => { if (!active && !panelOpen) showHint({ id: 'after-pick', gEl: $('.engine-links'), title: 'Двигатель выбран', sub: 'Дальше: ремонт, контрактный ДВС или запчасти.' }); }, 700);
   }
 }, true);
 document.addEventListener('submit', () => { pump(); setTimeout(pump, 350); }, true);
+document.addEventListener('focusin', e => { if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && !root.contains(e.target)) root.classList.add('pb--typing'); });
+document.addEventListener('focusout', () => root.classList.remove('pb--typing'));
 
 // ---------- cursor look ----------
 let px = 0, py = 0, pr = 0;
@@ -406,10 +480,10 @@ document.addEventListener('pointerdown', hideTip, true);
 addEventListener('scroll', () => { if (tipFor) hideTip(); }, { passive: true });
 
 // ---------- start ----------
-setTimeout(() => root.classList.add('pb-in'), 900);
+measureBar();
+setTimeout(() => { root.classList.add('pb-in'); scheduleDock(1000); }, 900);
 const start3d = () => init3d(stage).then(a => {
   if (!a) return;
-  api = a; stage.prepend(a.canvas); stage.classList.add('is-3d');
-  if (!sess.get('pb-greeted')) { sess.set('pb-greeted', '1'); setTimeout(() => { ctl.wave = 1.6; api.wake(2200); }, 1300); }
+  api = a; stage.prepend(a.canvas); stage.classList.add('is-3d'); scheduleDock(100);
 });
 if ('requestIdleCallback' in window) requestIdleCallback(start3d, { timeout: 2500 }); else setTimeout(start3d, 1200);
