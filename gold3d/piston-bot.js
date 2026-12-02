@@ -426,9 +426,10 @@ function showHint(h) {
 function armHide() { clearTimeout(hideT); if (active) hideT = setTimeout(() => { if (hoverPlate) armHide(); else dismiss(); }, 8000); }
 function dismiss() {
   if (!active) return;
+  const wasWelcome = active.id === 'welcome';
   active = null; clearTimeout(hideT);
   hideEl(plate); beam.classList.remove('is-on', 'draw', 'drawn');
-  ctl.point = null; ctl.lx = ctl.ly = 0; lastEnd = performance.now(); api?.wake(600); scheduleDock(500);
+  ctl.point = null; ctl.lx = ctl.ly = 0; lastEnd = performance.now() - (wasWelcome ? 4500 : 0); api?.wake(600); scheduleDock(500);
 }
 actEl.addEventListener('click', e => {
   e.preventDefault();
