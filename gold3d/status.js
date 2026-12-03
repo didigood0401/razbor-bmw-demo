@@ -4,6 +4,18 @@
   const bars = [document.querySelector('.topbar'), document.querySelector('.mast')].filter(Boolean);
   const onScroll = () => bars.forEach(b => b.classList.toggle('is-scrolled', scrollY > 40));
   addEventListener('scroll', onScroll, {passive: true}); onScroll();
+  // Keep the hero image behind both header rows, including wrapped mobile layouts.
+  const topbar = document.querySelector('.topbar');
+  const mast = document.querySelector('.mast');
+  const measureHeader = () => {
+    const top = topbar?.getBoundingClientRect().height || 0;
+    const total = top + (mast?.getBoundingClientRect().height || 0);
+    document.documentElement.style.setProperty('--topbar-height', top + 'px');
+    document.documentElement.style.setProperty('--header-height', total + 'px');
+  };
+  const headerObserver = new ResizeObserver(measureHeader);
+  bars.forEach(bar => headerObserver.observe(bar));
+  measureHeader();
 
   // Вкладки и пункты: открытая закрывает остальные
   document.querySelectorAll('.faq, .workflow-list').forEach(group => {
@@ -21,11 +33,11 @@
     const label = el.textContent.trim();
     if (label) { el.setAttribute('aria-label', label); el.title = label; }
     if (el.matches('a[href^="tel:"]') && !el.querySelector('svg')) el.insertAdjacentHTML('afterbegin', callIcon);
-    if (/vk\.com/.test(el.getAttribute('href') || '') && !el.querySelector('svg')) el.insertAdjacentHTML('afterbegin', vkIcon);
+    if (/^https:\/\/(?:www\.)?vk\.(?:com|ru)\//i.test(el.getAttribute('href') || '') && !el.querySelector('svg')) el.insertAdjacentHTML('afterbegin', vkIcon);
     el.classList.add('icon-only');
   };
   document.querySelectorAll('.mini-links > a, .mini-links > button').forEach(iconOnly);
-  document.querySelectorAll('footer a[href*="max.ru/"], footer a[href*="t.me/"], footer a[href*="wa.me/"], footer a[href*="vk.com"]').forEach(iconOnly);
+  document.querySelectorAll('footer a[href*="max.ru/"], footer a[href*="t.me/"], footer a[href*="wa.me/"], footer a[href*="vk.com/"], footer a[href*="vk.ru/"]').forEach(iconOnly);
   // Показатели в первом экране кликабельны
   const hrefs = {'benefit-experience': 'index.html#reviews', 'benefit-warranty': 'index.html#steps', 'benefit-delivery': 'index.html#contacts'};
   document.querySelectorAll('.benefit').forEach(el => {

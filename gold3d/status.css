@@ -151,3 +151,24 @@ footer .icon-only{margin-right:8px}
 .icon-only{box-shadow:none!important;border-radius:0!important}
 .icon-only>svg{filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
 .msg-ico image{width:100%;height:100%}
+.msg-max{border-radius:50%}
+/* Brand marks from haval.ru and geely-motors.com official SVG sprites. */
+.eng .brand-tabs button[data-brand=haval] svg,.eng .brand-tabs button[data-brand=geely] svg{width:48px!important}
+.engine-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+.eact{min-width:0;overflow-wrap:anywhere}
+@media(max-width:360px){.engine-actions{grid-template-columns:1fr}}
+/* Video review: continuous first-screen image and readable compact header. */
+html{scroll-padding-top:calc(var(--header-height,106px) + 20px)}
+.mast{top:var(--topbar-height,var(--tb))!important}
+body[data-page="home"] .hero-new{margin-top:calc(-1 * var(--header-height,106px));padding-top:calc(var(--header-height,106px) + 46px)}
+.quick-contact>a:focus-visible,.quick-contact>button:focus-visible,.brand:focus-visible{outline:2px solid #8fc8ff!important;outline-offset:4px}
+@media(max-width:900px){.topbar .tb-maps{display:none}}
+@media(max-width:660px){
+ .topbar .wrap{grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:0;padding-block:6px}
+ .tb-addr{grid-column:1;grid-row:1}
+ .tb-addr span{max-width:none!important;font-size:11px;white-space:normal;line-height:1.35;overflow:visible}
+ .tb-rate{grid-column:1;grid-row:2;justify-self:start;padding-left:22px}
+ .tb-phone{grid-column:2;grid-row:1 / 3}
+ .tb-phone svg{display:none}
+ body[data-page="home"] .hero-new{padding-top:calc(var(--header-height,106px) + 32px);background-size:auto,auto 720px}
+}
