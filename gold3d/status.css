@@ -135,3 +135,6 @@ footer .icon-only{margin-right:8px}
 .eng .brand-tabs button.on svg{filter:none;transform:scale(1.06)}
 .eng .brand-tabs button:focus-visible{outline:2px solid #5ea6ff;outline-offset:2px}
 @media(max-width:420px){.eng .brand-tabs button{flex-direction:column;gap:4px;font-size:13px;min-height:62px}}
+/* v6: единый цвет шестерёнок и поршней-иконок */
+.workflow-machine .mechanism,.service-mechanic svg,.gold-sculpture{color:#62758b!important}
+.benefit .detail-icon,.benefit-experience .detail-icon,.benefit-warranty .detail-icon,.benefit-delivery .detail-icon{color:#8fb0d6!important}

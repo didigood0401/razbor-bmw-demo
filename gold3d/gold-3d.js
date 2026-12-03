@@ -56,9 +56,9 @@ if (renderer) {
   const gold = phys(0xffcf1f,0.12,0.5,{clearcoat:0.12,envMapIntensity:0.55});
   const edge = phys(0xffe14d,0.12,0.42,{envMapIntensity:0.6});
   const darkGold = phys(0xe3a800,0.15,0.55,{clearcoat:0,envMapIntensity:0.5});
-  const gearBody = phys(0x3b4756,0.7,0.38,{envMapIntensity:1.2});
-  const gearEdge = phys(0x1c69d4,0.55,0.3,{envMapIntensity:1.2});
-  const gearDark = phys(0x1b222b,0.8,0.4,{clearcoat:0,envMapIntensity:1});
+  const gearBody = phys(0x62758b,0.55,0.4,{envMapIntensity:1.1});
+  const gearEdge = phys(0x3b8bf0,0.5,0.3,{envMapIntensity:1.1});
+  const gearDark = phys(0x34404e,0.7,0.45,{clearcoat:0,envMapIntensity:1});
   const steel = phys(0x4a525c,0.85,0.3,{clearcoat:0.1,envMapIntensity:1.3});
   const black = phys(0x16130e,0.6,0.5,{clearcoat:0,bumpMap:null});
 
@@ -79,22 +79,23 @@ if (renderer) {
   function mesh(geometry,material,parent,x=0,y=0,z=0) {
     const m = new THREE.Mesh(geometry,material); m.position.set(x,y,z); parent.add(m); return m;
   }
-  function piston() {
+  function piston(pal) {
+    const P = pal || {body:gold,edge:edge,dark:darkGold};
     const p = new THREE.Group();
-    mesh(cylinder,gold,p,0,0.5);
-    mesh(skirt,darkGold,p,0,0.2);
+    mesh(cylinder,P.body,p,0,0.5);
+    mesh(skirt,P.dark,p,0,0.2);
     for (const y of [0.64,0.58,0.52]) {
       mesh(ringGroove,black,p,0,y);
-      const r=mesh(ringLand,edge,p,0,y+0.012); r.rotation.x=Math.PI/2;
+      const r=mesh(ringLand,P.edge,p,0,y+0.012); r.rotation.x=Math.PI/2;
     }
-    const crown=mesh(crownGeometry,edge,p,0,0.77);
-    mesh(crownDish,darkGold,p,0,0.795);
+    const crown=mesh(crownGeometry,P.edge,p,0,0.77);
+    mesh(crownDish,P.dark,p,0,0.795);
     mesh(wristPin,steel,p,0,0.36).rotation.z=Math.PI/2;
-    mesh(rodWeb,gold,p,0,-0.12);
-    mesh(rodFlange,edge,p,0,-0.12,0.037);
-    mesh(rodFlange,edge,p,0,-0.12,-0.037);
-    mesh(smallEnd,gold,p,0,0.3).rotation.y=Math.PI/2;
-    const big=mesh(bigEnd,gold,p,0,-0.58);
+    mesh(rodWeb,P.body,p,0,-0.12);
+    mesh(rodFlange,P.edge,p,0,-0.12,0.037);
+    mesh(rodFlange,P.edge,p,0,-0.12,-0.037);
+    mesh(smallEnd,P.body,p,0,0.3).rotation.y=Math.PI/2;
+    const big=mesh(bigEnd,P.body,p,0,-0.58);
     for (const x of [-0.17,0.17]) { const b=mesh(bolt,steel,p,x,-0.58); b.rotation.x=Math.PI/2; }
     p.userData.crown=crown;
     return p;
@@ -151,7 +152,7 @@ if (renderer) {
       const big=gear(1,14),small=gear(2/3,9);
       big.position.set(-0.54,0.3,0);small.position.set(0.85,-0.43,0);
       root.add(big,small);root.rotation.set(.34,-.55,0);view.parts=[big,small];
-    } else if(kind==='piston') {const p=piston();root.add(p);root.rotation.set(.12,-.42,-.22);view.parts=[p];}
+    } else if(kind==='piston') {const p=piston({body:gearBody,edge:gearEdge,dark:gearDark});root.add(p);root.rotation.set(.12,-.42,-.22);view.parts=[p];}
     views.push(view);
     return view;
   }
