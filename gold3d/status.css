@@ -113,3 +113,9 @@ h1,h2{letter-spacing:-.03em}
 .tb-phone{font-weight:600}
 @media(max-width:900px){.tb-maps{display:none}}
 @media(max-width:660px){.tb-addr span{display:inline!important;max-width:34vw;font-size:11px}.tb-phone span{font-size:12px}.tb-avito span:last-child{display:none}}
+/* v3: мессенджеры только значками */
+.icon-only{display:inline-flex!important;align-items:center;justify-content:center;width:46px;height:46px;padding:0!important;border:0!important;border-radius:50%!important;background:none!important;font-size:0!important;line-height:0;gap:0!important;box-shadow:0 4px 14px #0000004d;cursor:pointer;transition:transform .2s,box-shadow .2s;text-decoration:none!important}
+.icon-only:hover{transform:scale(1.1);box-shadow:0 6px 18px #00000066}
+.icon-only>svg{width:46px!important;height:46px!important;margin:0!important;display:block}
+.mini-links{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+footer .icon-only{margin-right:8px}
