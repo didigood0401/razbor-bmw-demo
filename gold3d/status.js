@@ -1,5 +1,10 @@
 'use strict';
 (() => {
+  // Шапка прозрачная вверху страницы, плотнее при прокрутке
+  const bars = [document.querySelector('.topbar'), document.querySelector('.mast')].filter(Boolean);
+  const onScroll = () => bars.forEach(b => b.classList.toggle('is-scrolled', scrollY > 40));
+  addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
   // Вкладки и пункты: открытая закрывает остальные
   document.querySelectorAll('.faq, .workflow-list').forEach(group => {
     const items = [...group.querySelectorAll('details')];

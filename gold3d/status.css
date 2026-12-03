@@ -96,3 +96,20 @@ h1,h2{letter-spacing:-.03em}
  .engine-actions{grid-template-columns:1fr 1fr}
  html{scroll-padding-top:120px}
 }
+/* v2: облегчённая прозрачная шапка */
+.mast:after,.mast nav a:after{display:none!important}
+.mast .brand .mstripe{display:none!important}
+.topbar{background:rgba(8,11,15,.35)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff0f!important;font-size:12.5px;transition:background .3s}
+.mast{background:rgba(12,16,21,.18)!important;border-bottom:1px solid #ffffff0f!important;box-shadow:none!important;transition:background .3s,box-shadow .3s}
+.topbar.is-scrolled{background:rgba(8,11,15,.82)!important}
+.mast.is-scrolled{background:rgba(12,16,21,.78)!important;box-shadow:0 8px 28px #0000002e!important}
+.mast .wrap{min-height:68px!important}
+.mast nav{margin-left:auto}
+.mast nav a{font-weight:400!important;letter-spacing:.02em;color:#dfe7ee!important;border-radius:0!important;background:none!important;position:relative}
+.mast nav a:hover,.mast nav a.current{color:#fff!important;background:none!important;box-shadow:inset 0 -1px 0 #fff}
+.menu-toggle{margin-left:auto}
+.tb-addr span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-addr{min-width:0;max-width:100%}
+.tb-phone{font-weight:600}
+@media(max-width:900px){.tb-maps{display:none}}
+@media(max-width:660px){.tb-addr span{display:inline!important;max-width:34vw;font-size:11px}.tb-phone span{font-size:12px}.tb-avito span:last-child{display:none}}
