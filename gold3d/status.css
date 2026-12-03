@@ -138,3 +138,16 @@ footer .icon-only{margin-right:8px}
 /* v6: единый цвет шестерёнок и поршней-иконок */
 .workflow-machine .mechanism,.service-mechanic svg,.gold-sculpture{color:#62758b!important}
 .benefit .detail-icon,.benefit-experience .detail-icon,.benefit-warranty .detail-icon,.benefit-delivery .detail-icon{color:#8fb0d6!important}
+/* v7: логотип со стандартными полосками, прозрачная шапка, значки без рамок */
+.mast .brand .mstripe{display:inline-flex!important}
+.topbar{background:rgba(8,11,15,.18)!important}
+.mast{background:transparent!important;border-bottom-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+.topbar.is-scrolled{background:rgba(8,11,15,.6)!important}
+.mast.is-scrolled{background:rgba(12,16,21,.5)!important;-webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important;border-bottom-color:#ffffff12!important}
+@media(min-width:661px){
+ .quick-contact>a,.quick-contact>button{box-shadow:none!important;background:none!important;border-radius:0!important;overflow:visible}
+ .quick-contact>*>svg{filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+}
+.icon-only{box-shadow:none!important;border-radius:0!important}
+.icon-only>svg{filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.msg-ico image{width:100%;height:100%}
