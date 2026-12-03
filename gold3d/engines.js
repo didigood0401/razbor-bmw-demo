@@ -34,7 +34,7 @@ if(codes){
    return `<g transform="translate(${x} ${y})"><rect x="${-h}" y="-58" width="${w}" height="76" fill="#22262b"/>
    <rect class="fire" x="${-h+3}" y="-55" width="${w-6}" height="11" fill="#ffd459" style="--d:-${d}s;--sp:${sp}s"/>
    <g class="pist" style="--d:-${d}s;--sp:${sp}s;--tr:24px"><rect x="${-h+3}" y="-43" width="${w-6}" height="18" fill="url(#piston-gold)"/><rect x="-2.5" y="-25" width="5" height="34" fill="#d9a006"/></g></g>`};
-  const base=(x,w,y)=>`<rect x="${x}" y="${y}" width="${w}" height="12" fill="#16181b"/>`;
+  const base=()=>'';
   if(e.n<=6){const st=52,w=e.n*st,x0=(440-w)/2+st/2;for(let i=0;i<e.n;i++)s+=cyl(x0+i*st,92,i,38);s+=base(x0-st/2,w,122)}
   else{const per=e.n/2,st=e.n===12?33:46,cw=e.n===12?26:34;let a='',b='';
    for(let i=0;i<per;i++){a+=cyl(30+cw/2+i*st,96,i,cw);b+=cyl(250+cw/2+i*st,96,i+per,cw)}

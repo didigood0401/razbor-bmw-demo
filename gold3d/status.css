@@ -119,3 +119,9 @@ h1,h2{letter-spacing:-.03em}
 .icon-only>svg{width:46px!important;height:46px!important;margin:0!important;display:block}
 .mini-links{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 footer .icon-only{margin-right:8px}
+/* v4: без лишних линий */
+.mast a,.mast a:hover,.mast a:focus,.brand,.brand:hover,.brand:focus,.brand *{text-decoration:none!important}
+.brand:hover .brand-wordmark>span,.brand:hover .brand-wordmark small{text-decoration:none!important;border:0!important;box-shadow:none!important}
+.brand::before,.brand::after,.brand-wordmark::after,.brand-wordmark::before{display:none!important}
+.brand:focus-visible{outline:none;opacity:1}
+.engine-sculpture::before,.engine-sculpture::after,.eng .swap::before,.eng .swap::after{display:none!important}

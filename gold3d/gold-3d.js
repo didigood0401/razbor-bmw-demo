@@ -175,8 +175,6 @@ if (renderer) {
       view.root.add(p);view.parts.push(p);
     }
     const width=n<=6?n*.94:n*.78+.28;
-    if(!shafts.has(n))shafts.set(n,new THREE.CylinderGeometry(.065,.065,width+.25,28));
-    mesh(shafts.get(n),steel,view.root,0,-.8).rotation.z=Math.PI/2;
     view.modelWidth=width;
     view.root.rotation.set(.18,-.09,0);
     view.host.dataset.engine=code;view.host.dataset.pistons=n;
