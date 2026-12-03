@@ -99,8 +99,8 @@ function questions() {
   detailLabel.lastChild.required=true;
   const channelLabel=make('label','Как вам ответить?');
   const channel=make('select');
-  for(const option of ['Выберу мессенджер','Перезвонить мне','MAX','Telegram','WhatsApp']) channel.append(new Option(option,option));
-  if(['MAX','Telegram','WhatsApp'].includes(preferred)) channel.value=preferred;
+  for(const option of ['Выберу мессенджер','Перезвонить мне','MAX','Telegram','WhatsApp','Авито']) channel.append(new Option(option,option));
+  if(['MAX','Telegram','WhatsApp','Авито'].includes(preferred)) channel.value=preferred;
   channelLabel.append(channel);
   const phoneLabel=field('Номер для обратного звонка','callback','','+7…');
   const phone=phoneLabel.lastChild;
@@ -145,7 +145,15 @@ function result() {
     open.onclick=()=>track('messenger_click',{channel:'MAX',direction:intent});
     status.append(open);
   });
-  const options = {Telegram:tg, WhatsApp:wa, MAX:max};
+  const avitoBtn=button('Авито',async()=>{
+    await copyText(area.value,status);
+    status.append(' Вставьте сообщение в чат профиля Авито. ');
+    const open=link('Открыть профиль Авито','https://www.avito.ru/user/81631be4df98262c27509e972acbbbc2/profile');
+    open.target='_blank';open.rel='noopener';
+    open.onclick=()=>track('messenger_click',{channel:'Авито',direction:intent});
+    status.append(open);
+  });
+  const options = {Telegram:tg, WhatsApp:wa, MAX:max, Авито:avitoBtn};
   const first = options[preferred];
   if (first) {first.classList.add('preferred-channel'); channels.append(first);}
   for (const option of Object.values(options)) if (option!==first) channels.append(option);
