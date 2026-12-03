@@ -53,9 +53,12 @@ if (renderer) {
     color,metalness,roughness,envMap:environment,envMapIntensity:1.5,
     bumpMap:bump,bumpScale:bump?0.6:0,clearcoat:0.3,clearcoatRoughness:0.25
   },extra));
-  const gold = phys(0xf2b81c,0.95,0.2);
-  const edge = phys(0xffdf7a,0.95,0.14,{envMapIntensity:1.7});
-  const darkGold = phys(0x8a5a08,0.9,0.34,{clearcoat:0,envMapIntensity:1.2});
+  const gold = phys(0xffcf1f,0.12,0.5,{clearcoat:0.12,envMapIntensity:0.55});
+  const edge = phys(0xffe14d,0.12,0.42,{envMapIntensity:0.6});
+  const darkGold = phys(0xe3a800,0.15,0.55,{clearcoat:0,envMapIntensity:0.5});
+  const gearBody = phys(0x3b4756,0.7,0.38,{envMapIntensity:1.2});
+  const gearEdge = phys(0x1c69d4,0.55,0.3,{envMapIntensity:1.2});
+  const gearDark = phys(0x1b222b,0.8,0.4,{clearcoat:0,envMapIntensity:1});
   const steel = phys(0x4a525c,0.85,0.3,{clearcoat:0.1,envMapIntensity:1.3});
   const black = phys(0x16130e,0.6,0.5,{clearcoat:0,bumpMap:null});
 
@@ -115,17 +118,17 @@ if (renderer) {
     const g=new THREE.Group();
     const depth=radius*.34;
     const body=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:radius*.03,bevelThickness:radius*.03,curveSegments:28});
-    mesh(body,gold,g,0,0,-depth/2);
+    mesh(body,gearBody,g,0,0,-depth/2);
     const z=depth/2+radius*.03;
     // Raised rim and hub on both faces, plus a bolt head, for readable depth.
     for (const s of [1,-1]) {
-      const rim=mesh(new THREE.TorusGeometry(radius*.76,radius*.022,10,64),edge,g,0,0,s*z);
-      const hub=mesh(new THREE.CylinderGeometry(radius*.3,radius*.33,radius*.06,40),edge,g,0,0,s*(z+radius*.01));
+      const rim=mesh(new THREE.TorusGeometry(radius*.76,radius*.022,10,64),gearEdge,g,0,0,s*z);
+      const hub=mesh(new THREE.CylinderGeometry(radius*.3,radius*.33,radius*.06,40),gearEdge,g,0,0,s*(z+radius*.01));
       hub.rotation.x=Math.PI/2;
     }
     const axle=mesh(new THREE.CylinderGeometry(radius*.12,radius*.12,depth+radius*.5,24),steel,g);
     axle.rotation.x=Math.PI/2;
-    const nut=mesh(new THREE.CylinderGeometry(radius*.16,radius*.16,radius*.06,6),darkGold,g,0,0,z+radius*.1);
+    const nut=mesh(new THREE.CylinderGeometry(radius*.16,radius*.16,radius*.06,6),gearDark,g,0,0,z+radius*.1);
     nut.rotation.x=Math.PI/2;
     return g;
   }
@@ -133,7 +136,6 @@ if (renderer) {
     const host=document.createElement('span');host.className=kind==='engine'?'engine-sculpture':'gold-sculpture '+(svg.classList.contains('mechanism')?'mechanism':'detail-icon');
     host.setAttribute('aria-hidden','true');
     const canvas=document.createElement('canvas');canvas.className='gold-canvas';host.append(canvas);
-    if(kind==='engine') {const stripe=document.createElement('span');stripe.className='gold-bmw-stripe';host.append(stripe);}
     svg.before(host);
     const ctx=canvas.getContext('2d');
     if(!ctx){host.remove();return;}
