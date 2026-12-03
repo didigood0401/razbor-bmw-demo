@@ -125,3 +125,13 @@ footer .icon-only{margin-right:8px}
 .brand::before,.brand::after,.brand-wordmark::after,.brand-wordmark::before{display:none!important}
 .brand:focus-visible{outline:none;opacity:1}
 .engine-sculpture::before,.engine-sculpture::after,.eng .swap::before,.eng .swap::after{display:none!important}
+/* v5: вкладки марок */
+.brand-tabs{gap:8px!important}
+.eng .brand-tabs button{-webkit-tap-highlight-color:transparent;flex-direction:row;gap:10px;min-height:54px;padding:8px 10px;background:linear-gradient(180deg,#ffffff0d,#ffffff05)!important;border:1px solid #ffffff1f!important;color:#c9d6e2!important;border-radius:8px;font:600 14px var(--bf,inherit);letter-spacing:.02em;transition:border-color .25s,background .25s,color .25s,box-shadow .25s,transform .2s}
+.eng .brand-tabs svg{width:32px!important;height:32px!important;filter:grayscale(.55) brightness(.85);transition:filter .25s,transform .25s;flex:none}
+.eng .brand-tabs button:hover:not(.on){border-color:#ffffff40!important;color:#fff!important;transform:translateY(-1px)}
+.eng .brand-tabs button:hover:not(.on) svg{filter:none}
+.eng .brand-tabs button.on{background:linear-gradient(180deg,#1c69d447,#1c69d41f)!important;border-color:#5ea6ff!important;color:#fff!important;box-shadow:0 0 0 1px #5ea6ff55,0 6px 22px #1c69d433}
+.eng .brand-tabs button.on svg{filter:none;transform:scale(1.06)}
+.eng .brand-tabs button:focus-visible{outline:2px solid #5ea6ff;outline-offset:2px}
+@media(max-width:420px){.eng .brand-tabs button{flex-direction:column;gap:4px;font-size:13px;min-height:62px}}
