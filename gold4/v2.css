@@ -32,7 +32,7 @@ button.secondary,.secondary{font:700 15px var(--hf);border-radius:10px;min-heigh
 .tb-chip b{font-weight:800;font-size:14px}
 .tb-chip .tb-lbl{color:#d3e0ec;font-weight:500}
 @media(max-width:1100px){.tb-addr{display:none}.topbar .wrap{grid-template-columns:1fr auto}.tb-rate{justify-self:start}}
-@media(max-width:640px){.tb-chip .tb-lbl{display:none}.tb-chip{padding:5px 9px 5px 7px;gap:6px}.tb-chip .tb-s{display:none}.tb-phone span{display:none}}
+@media(max-width:640px){.tb-rate{gap:5px}.tb-chip .tb-pre,.tb-chip .tb-s{display:none}.tb-chip{padding:5px 8px 5px 6px;gap:5px;font-size:12px}.tb-chip .tb-lbl{font-size:11px}.tb-phone span{display:none}.quick-contact .qa-long{display:none}}
 
 /* ---------- Шапка и меню: хорошо видно на фоне ---------- */
 .mast,.mast.is-scrolled{background:linear-gradient(180deg,rgba(8,11,15,.92),rgba(8,11,15,.76))!important;-webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important;border-bottom:1px solid #ffffff24!important;box-shadow:0 10px 30px #00000052!important}
