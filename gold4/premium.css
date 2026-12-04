@@ -1,0 +1,246 @@
+/* premium.css: финальная полировка Gold4. Слой поверх существующих стилей, структура не меняется */
+:root{
+ --r-lg:18px;--r-md:14px;--r-ctl:12px;
+ --line:#dfe4ea;--blue:#1c69d4;--blue-hi:#2c7be8;--ice:#9ed0ff;
+ --ease:cubic-bezier(.2,.7,.2,1);--t:.18s;
+ --sh-1:0 1px 2px #0a1a2e10,0 8px 24px #0a1a2e14;
+ --sh-2:0 2px 4px #0a1a2e14,0 22px 48px #0a1a2e2b;
+ --sh-dark:inset 0 1px 0 #ffffff14,0 18px 44px #00000066;
+ --sh-dark-2:inset 0 1px 0 #ffffff1f,0 26px 60px #000000a0;
+ --gold-glow:transparent
+}
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:#1c69d4;color:#fff}
+
+/* ---------- Ритм секций и типографика ---------- */
+section{padding-block:clamp(60px,7vw,96px)}
+h2{font:700 clamp(30px,3.6vw,46px)/1.1 var(--hf)!important;letter-spacing:-.035em!important}
+h3{font-family:var(--hf);font-weight:700}
+.overline:not(.status-line){display:flex;align-items:center;gap:12px;font:700 12px/1 var(--hf)!important;letter-spacing:.16em;text-transform:uppercase}
+.overline:not(.status-line)::before{content:"";flex:none;width:26px;height:3px;border-radius:2px;background:linear-gradient(90deg,#81c4ff 0 34%,#1c69d4 34% 67%,#e7222e 67%);display:block!important;position:static!important;transform:none!important}
+.section-lead{font-size:17px;max-width:62ch}
+.headline{align-items:end}
+.headline a{font:700 15px var(--hf);color:var(--blue);text-decoration:none;white-space:nowrap}
+.headline a:hover{text-decoration:underline;text-underline-offset:4px}
+/* убираем золото прежней версии: линии между секциями, свечение, рамка фокуса */
+main>section+section:before{background:linear-gradient(90deg,transparent,#5ea6ff66,transparent)!important;opacity:.5}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ice)!important;outline-offset:3px;border-radius:6px}
+.paper a:focus-visible,.paper button:focus-visible,.paper summary:focus-visible{outline-color:var(--blue)!important}
+
+/* ---------- Первый экран ---------- */
+.hero-new{position:relative;overflow:hidden;padding:clamp(48px,6vw,84px) 0 clamp(44px,5vw,72px)!important}
+.hero-new::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 70% at 78% 42%,#1c69d438,transparent 70%),radial-gradient(40% 50% at 8% 100%,#e7222e1c,transparent 70%)}
+.hero-new::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;z-index:1;background:linear-gradient(90deg,transparent,#81c4ff 25%,#1c69d4 50%,#e7222e 75%,transparent)}
+.hero-new>.wrap{position:relative;z-index:2}
+.hero-new h1,.hero-copy h1{font:800 clamp(40px,4.9vw,68px)/1.03 var(--hf)!important;letter-spacing:-.045em!important;margin:20px 0 22px!important;text-wrap:balance}
+.hero-new h1 em{background:linear-gradient(100deg,#fff 10%,#cfe6ff 45%,#6fb0ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
+.hero-new p{color:#d5dde5;max-width:52ch}
+.hero-actions{margin-top:30px}
+.hero-reviews>a.hero-rating{background:#0e141bcc;border-color:#ffffff33;box-shadow:inset 0 1px 0 #ffffff1a;transition:background var(--t),border-color var(--t),transform var(--t)}
+.hero-reviews>a.hero-rating:hover{transform:translateY(-2px)}
+.eng{border-radius:var(--r-lg)!important;background:linear-gradient(180deg,#1d2127f2,#12151af7)!important;border:1px solid #ffffff2b!important;box-shadow:var(--sh-dark-2)!important;padding:20px!important}
+.eng .swap{background:radial-gradient(90% 80% at 50% 100%,#1c69d430,transparent 72%);border-radius:var(--r-md);padding:4px 6px 0}
+.eng .code{font:800 clamp(44px,4.2vw,58px)/.95 var(--hf)!important;letter-spacing:-.05em}
+.eng .type{font:600 13px var(--bf);color:#b9c9d8}
+.eng .fam button,.hero-new .codes button{border-radius:8px;transition:background var(--t),color var(--t),border-color var(--t)}
+.hero-new .codes button:hover:not(.on){background:#ffffff1c}
+.eng .fam button{font:700 12px var(--hf)}
+.eng .brand-tabs button{border-radius:12px}
+
+/* ---------- Показатели ---------- */
+.spec-strip{box-shadow:inset 0 1px 0 #ffffff12,inset 0 -1px 0 #ffffff0a;background:linear-gradient(180deg,#1b2129,#171c23)}
+.benefit{border-radius:var(--r-md);padding:18px 20px!important;margin:10px 0;transition:transform var(--t) var(--ease),background var(--t)}
+.benefit[data-href]:hover{background:#ffffff0d;transform:translateY(-2px)}
+.benefit b{font-family:var(--hf)}
+
+/* ---------- Карточки услуг ---------- */
+body .service-list a{position:relative;overflow:hidden;background:#fff linear-gradient(var(--blue),var(--blue)) no-repeat left center/4px 0;border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-1);padding:24px 26px!important;transition:transform var(--t) var(--ease),box-shadow var(--t),border-color var(--t),background-size .22s var(--ease)}
+body .service-list a b{font:700 19px/1.25 var(--hf)!important;letter-spacing:-.02em}
+body .service-list a small{color:#586a79!important}
+@media(hover:hover){body .service-list a:hover{transform:translateY(-3px);box-shadow:var(--sh-2)!important;border-color:#9bbde4;background-size:4px 100%}}
+.related a{border-radius:999px}
+
+/* ---------- Этапы ремонта ---------- */
+.workflow{background:linear-gradient(180deg,#e9ebec,#dfe2e4)}
+.workflow-list{position:relative;display:grid;gap:14px}
+.workflow-list::before{content:"";position:absolute;left:47px;top:40px;bottom:40px;width:3px;border-radius:3px;background:linear-gradient(var(--blue) var(--prog,0%),#c3ccd6 var(--prog,0%));transition:background .25s}
+.workflow-step,.workflow-step:first-child{position:relative;border-radius:var(--r-md)!important;border:1px solid #cfd7df!important;background:#f7f8f9;box-shadow:0 1px 2px #0a1a2e0d;transition:border-color var(--t),box-shadow var(--t),background var(--t),transform var(--t)!important}
+.workflow-step.active{background:#fff;border-color:#8fb3d9!important;box-shadow:var(--sh-1)}
+.workflow-step[open]{background:#fff;border-color:#6f9fd0!important;box-shadow:var(--sh-2)}
+.workflow-step summary{gap:18px!important;padding:20px 22px!important;min-height:96px!important}
+.workflow-number{display:grid!important;place-items:center;flex:none;width:50px;height:50px;border-radius:50%;background:#fff;border:2px solid #b8c5d3;color:#3d5a7a;font:800 16px var(--hf)!important;letter-spacing:0;position:relative;z-index:1;transition:background var(--t),color var(--t),border-color var(--t),transform var(--t)}
+.workflow-step.active .workflow-number,.workflow-step[open] .workflow-number{background:var(--blue);border-color:var(--blue);color:#fff;transform:scale(1.04)}
+.step-title{font:700 22px/1.15 var(--hf)!important;letter-spacing:-.03em!important;color:#14202a!important}
+.step-teaser{font-size:14px!important;color:#5a6b7b!important}
+.step-content{padding:0 26px 26px 90px!important}
+.workflow-step .step-content p{max-width:52ch!important;color:#4b5b69!important}
+.step-plus{transition:transform var(--t),background var(--t)!important}
+.workflow-machine .mechanism{color:#4a5a6b!important}
+#workflow-index{font-family:var(--hf)!important;font-weight:800}
+
+/* ---------- Каталог и карточки двигателей/запчастей ---------- */
+#catalog{background:linear-gradient(180deg,#111315,#14171a)}
+.catalog-tools{gap:14px}
+.catalog-tools label{font:700 12px var(--hf);letter-spacing:.08em;text-transform:uppercase;color:#9fb0c1}
+.catalog-tools input,.catalog-tools select{border-radius:var(--r-ctl)!important;min-height:48px!important;border:1px solid #ffffff2b!important;background:#1a1d21!important;transition:border-color var(--t),box-shadow var(--t)}
+.catalog-tools input:focus,.catalog-tools select:focus{border-color:var(--blue)!important;box-shadow:0 0 0 3px #1c69d440;outline:none!important}
+.switch{display:flex;gap:6px;flex-wrap:wrap}
+.switch button{background:#ffffff0d!important;border:1px solid #ffffff26!important;color:#e5edf5!important;transition:background var(--t),border-color var(--t)}
+.switch button[aria-pressed=true]{background:var(--blue)!important;border-color:var(--blue)!important;color:#fff!important}
+.switch button:hover:not([aria-pressed=true]){background:#ffffff1c!important}
+body .product{border-radius:var(--r-md);border:1px solid #ffffff1f;background:linear-gradient(180deg,#24282e,#1b1e23);box-shadow:var(--sh-dark);transition:transform var(--t) var(--ease),box-shadow var(--t),border-color var(--t)}
+body .product img{aspect-ratio:1.55;transition:transform .3s var(--ease);filter:saturate(1.05) contrast(1.03)}
+body .product small{font:700 11px/1 var(--hf);letter-spacing:.1em;text-transform:uppercase;color:#8fc0f5}
+body .product h3{font:700 17px/1.35 var(--hf);letter-spacing:-.02em}
+body .product>div>b{font:800 21px var(--hf);letter-spacing:-.02em}
+body .product button{margin-top:auto;border:1px solid #ffffff33;border-radius:10px;background:#ffffff0d;color:#fff;font:700 14px var(--hf);padding:11px 16px;transition:background var(--t),border-color var(--t)}
+body .product button:hover{background:var(--blue);border-color:var(--blue)}
+body .product a{color:#9fc5f5;font-size:13px}
+body .product a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+@media(hover:hover){body .product:hover{transform:translateY(-4px);border-color:#5ea6ff77;box-shadow:var(--sh-dark-2)}body .product:hover img{transform:scale(1.05)}}
+.product-grid img{overflow:hidden}
+.product{overflow:hidden}
+.catalog-more{border:1px solid #ffffff3d;color:#fff;background:transparent;padding:13px 26px;transition:background var(--t)}
+.catalog-more:hover{background:#ffffff1c}
+.muted{color:#8d9aa7}
+
+/* ---------- Блок «Контрактные двигатели» ---------- */
+.inspection h2{text-wrap:balance}
+.inspection{position:relative}
+
+/* ---------- Выполненные работы, новости ---------- */
+body .workrow a{border-radius:var(--r-md);border:1px solid var(--line);box-shadow:var(--sh-1);overflow:hidden;background:#fff;transition:transform var(--t) var(--ease),box-shadow var(--t),border-color var(--t)}
+body .workrow img{height:210px;transition:transform .3s var(--ease);filter:saturate(1.05) contrast(1.03)}
+body .workrow small{font:700 11px/1 var(--hf);letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+body .workrow b{font:700 19px/1.25 var(--hf);letter-spacing:-.02em;color:#14202a}
+body .workrow span{padding:20px 22px 22px}
+@media(hover:hover){body .workrow a:hover{transform:translateY(-4px);box-shadow:var(--sh-2);border-color:#9bbde4}body .workrow a:hover img{transform:scale(1.05)}}
+.news-card,.rv,.rb{border-radius:var(--r-md)}
+@media(hover:hover){.news-card:hover,.rv:hover{transform:translateY(-3px);box-shadow:var(--sh-2)}}
+.news-card,.rv{transition:transform var(--t) var(--ease),box-shadow var(--t)}
+.news-card b{letter-spacing:-.02em}
+
+/* ---------- Отзывы ---------- */
+.rv{position:relative;box-shadow:var(--sh-1);padding:24px}
+.rv::before{content:"“";order:-1;font:800 64px/.6 var(--hf);color:#bcd5f5;height:26px}
+.rv-top{order:-2}
+.rv p{font-size:16px;line-height:1.6}
+.rv-src{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;background:#eaf2fd;letter-spacing:.06em}
+.rv-tag{border:1px solid #d6dee7;background:#f4f7fa}
+.rb{box-shadow:var(--sh-1);transition:transform var(--t) var(--ease),box-shadow var(--t),border-color var(--t)}
+@media(hover:hover){.rb:hover{transform:translateY(-3px);box-shadow:var(--sh-2);border-color:#9bbde4}}
+.rb .rb-score{font-family:var(--hf)}
+
+/* ---------- FAQ ---------- */
+.faq details{background:#fff;border:1px solid var(--line)!important;border-radius:var(--r-md);padding:0 24px!important;margin-top:12px;box-shadow:var(--sh-1);transition:box-shadow var(--t),border-color var(--t)}
+.faq details:first-of-type{margin-top:28px!important}
+.faq details[open]{border-color:#8fb3d9!important;box-shadow:var(--sh-2)}
+.faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0!important;font:700 17px/1.35 var(--hf)!important;letter-spacing:-.015em;color:#14202a;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;border:1px solid #bccbda;background:linear-gradient(#3269a1,#3269a1) center/12px 2px no-repeat,linear-gradient(#3269a1,#3269a1) center/2px 12px no-repeat;transition:transform var(--t),background-color var(--t)}
+.faq details[open] summary::after{transform:rotate(45deg);background-color:#eaf2fd}
+.faq details p{margin:0 0 22px!important;max-width:70ch;color:#4b5b69}
+.faq .secondary{margin-top:26px}
+.faq details>*{max-width:100%}
+
+/* ---------- Кнопки: единая система ---------- */
+.secondary,button.secondary,.paper.faq .secondary{background:transparent!important;border:1.5px solid var(--blue)!important;color:var(--blue)!important;border-radius:var(--r-ctl)!important;font:700 15px var(--hf)!important;min-height:48px;padding:12px 24px;transition:background var(--t),color var(--t)}
+.secondary:hover{background:var(--blue)!important;color:#fff!important}
+.text-action{color:var(--blue);transition:color var(--t)}
+.text-action:hover{color:#0f4fa8;text-decoration:underline;text-underline-offset:4px}
+.btn:after{transition:transform .45s var(--ease)!important}
+.btn{transition:transform var(--t) var(--ease),box-shadow var(--t),filter var(--t)!important}
+.btn:active{transform:scale(.985)!important}
+
+/* ---------- Форма заявки ---------- */
+#request{background:linear-gradient(180deg,#14171a,#101214)}
+body .request-form{border-radius:var(--r-lg);padding:32px!important;background:linear-gradient(180deg,#23272d,#1a1d22);border:1px solid #ffffff1f;box-shadow:var(--sh-dark-2);gap:16px!important}
+.request-form label{font:700 12px/1.2 var(--hf)!important;letter-spacing:.08em;text-transform:uppercase;color:#aebdcb;gap:8px!important}
+.request-form input,.request-form select,.request-form textarea{border-radius:var(--r-ctl)!important;min-height:52px;padding:12px 14px!important;border:1px solid #ffffff2b!important;background:#101317!important;color:#f5f6f7!important;font:500 15px var(--bf)!important;text-transform:none;letter-spacing:0;transition:border-color var(--t),box-shadow var(--t);color-scheme:dark}
+.request-form input::placeholder{color:#758392}
+.request-form input:focus,.request-form select:focus,.request-form textarea:focus{border-color:var(--blue)!important;box-shadow:0 0 0 3px #1c69d44d;outline:none!important}
+.request-form .btn{min-height:56px}
+
+/* ---------- Контакты, карта, подвал ---------- */
+.live-map{border-radius:var(--r-lg)!important;border:1px solid var(--line)!important;box-shadow:var(--sh-2)}
+.live-map iframe{border-radius:0}
+.bigphone{font:800 clamp(30px,3.6vw,44px)/1.1 var(--hf);letter-spacing:-.03em}
+.other-engines a{font:700 15px var(--hf)}
+footer a{transition:color var(--t)}
+footer a:hover{color:#fff}
+footer .brand{opacity:1}
+
+/* ---------- Быстрые анимации ---------- */
+.pl-on .pl-rv{transition:opacity .35s var(--ease),transform .35s var(--ease)!important;transition-delay:calc(var(--pl-i,0)*35ms)!important;transform:translate3d(0,14px,0)}
+.service-list a,.dcard,.item,.post{transition-duration:var(--t)!important}
+@media(hover:hover){.dcard:hover,.item:hover,.post:hover{box-shadow:var(--sh-2)!important}}
+
+/* ---------- Внутренние страницы ---------- */
+.service-hero{position:relative;overflow:hidden}
+.service-hero h1{font:800 clamp(36px,4.4vw,60px)/1.05 var(--hf)!important;letter-spacing:-.04em!important}
+.side-request{border-radius:var(--r-lg)!important;box-shadow:var(--sh-2)!important}
+.scope-cards li{border-radius:var(--r-md)}
+.fact,.rb{border-radius:var(--r-md)}
+.fact{box-shadow:var(--sh-1)}
+
+/* ---------- Окно вопроса ---------- */
+#assistant button.btn,#assistant .secondary,#assistant .choices button{border-radius:var(--r-ctl)}
+#assistant input,#assistant select,#assistant textarea{border-radius:var(--r-ctl)}
+
+/* ---------- Телефон ---------- */
+@media(max-width:850px){
+ .hero-new{padding-block:36px 44px!important}
+ .hero-new h1,.hero-copy h1{font-size:clamp(34px,9.6vw,48px)!important}
+ .step-content{padding:0 20px 22px 20px!important}
+ .workflow-list::before{display:none}
+}
+@media(max-width:660px){
+ section{padding-block:56px}
+ h2{font-size:clamp(28px,8vw,36px)!important}
+ body .service-list a{padding:20px 20px!important}
+ .workflow-number{width:42px;height:42px;font-size:14px}
+ .workflow-step summary{padding:16px!important;gap:14px!important;min-height:88px!important}
+ .step-title{font-size:20px!important}
+ .faq details{padding:0 18px!important}
+ .faq summary{font-size:16px!important}
+ body .request-form{padding:22px!important}
+ .eng{padding:16px!important}
+ .benefit{padding:14px 12px!important}
+ .btn,a.btn,button.btn{padding:16px 24px}
+ .hero-actions .btn{flex:1 1 auto}
+}
+@media(max-width:360px){.engine-actions{grid-template-columns:1fr!important}}
+@media(max-width:420px){.engine-actions{grid-template-columns:1fr 1fr!important}.eact{padding:14px 30px 14px 14px!important}.eact strong{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* ---------- Исправления по результатам проверки ---------- */
+.topbar .tb-addr{display:inline-flex}
+@media(max-width:1100px){.topbar .tb-addr{display:none}}
+@media(max-width:1000px){.tb-chip .tb-pre,.tb-chip .tb-s{display:none}.tb-chip{padding:6px 11px 6px 8px}}
+@media(max-width:640px){.tb-rate{gap:5px;min-width:0}.tb-chip{min-height:34px;padding:5px 9px 5px 7px;gap:5px}.tb-chip .tb-lbl{font-size:12px}.topbar .tb-phone{padding:6px;min-height:34px}}
+@media(max-width:480px){.topbar .wrap{padding-inline:12px;gap:6px}.tb-chip{padding:5px 8px;gap:4px}.tb-chip .tb-lbl{font-size:11.5px}}
+@media(max-width:420px){.tb-chip .tb-logo{display:none}.topbar .tb-phone{display:none}.topbar .wrap{grid-template-columns:1fr}.tb-rate{justify-self:stretch;justify-content:space-between}.tb-chip{flex:1 1 0;justify-content:center}}
+/* зоны нажатия и читаемость */
+.crumb{display:inline-flex;align-items:center;min-height:40px;font:600 14px var(--hf)}
+.related a,.page-links a{min-height:42px;display:inline-flex;align-items:center}
+.map-footer a{display:inline-flex;align-items:center;min-height:42px}
+.price-details summary,.faq summary{min-height:44px}
+.price-details summary{display:flex;align-items:center}
+.eng .fam button{min-height:42px!important}
+footer .brand{display:inline-flex;align-items:center;min-height:42px}
+footer a{padding-block:4px}
+.benefit-label{font-size:11px!important;letter-spacing:.1em}
+.brand-wordmark small{font-size:11px!important}
+.rv-tag,.overline{font-size:12px}
+@media(max-width:660px){.benefit-label{font-size:11px!important}.hero-new h1 em{font-size:inherit}}
+@media(max-width:900px){.contactgrid,.service-split{grid-template-columns:1fr!important}.request-form{grid-template-columns:1fr!important}.contactgrid>*{min-width:0}}
+.map-heading small{font-size:12px}
+#assistant h2{font-size:clamp(24px,5vw,28px)!important;letter-spacing:-.025em!important}
+
+/* зоны нажатия */
+.hero-new .codes button{min-height:40px!important}
+.eparts-link{padding:12px 0;margin-top:6px}
+body .product a{display:inline-flex;align-items:center;min-height:36px}
+.headline a{display:inline-flex;align-items:center;min-height:44px}
+footer a:not(.icon-only){display:inline-flex;align-items:center;min-height:40px}
+.bigphone{display:inline-block;padding-block:4px}
