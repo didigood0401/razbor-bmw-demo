@@ -150,4 +150,4 @@ footer .icon-only{margin-right:8px}
 }
 .icon-only{box-shadow:none!important;border-radius:0!important}
 .icon-only>svg{filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
-.msg-ico image{width:100%;height:100%}
+.msg-ico image{width:22px;height:22px}

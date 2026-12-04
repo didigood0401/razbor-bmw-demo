@@ -6,7 +6,7 @@
   const ICONS = {
     tg: '<circle cx="12" cy="12" r="11" fill="#2AABEE"/><path fill="#fff" d="M17.9 7.1 15.7 17c-.2.7-.6.8-1.2.5l-3.3-2.4-1.6 1.5c-.2.2-.3.3-.7.3l.2-3.4 6.2-5.6c.3-.2-.1-.4-.4-.2l-7.7 4.8-3.3-1c-.7-.2-.7-.7.2-1l12.9-5c.6-.2 1.1.1.9 1Z"/>',
     wa: '<circle cx="12" cy="12" r="11" fill="#25D366"/><path fill="#fff" d="M12 5.2a6.8 6.8 0 0 0-5.8 10.3l-.9 3.2 3.3-.9A6.8 6.8 0 1 0 12 5.2Z"/><path fill="#25D366" d="M9.6 9c.2-.4.4-.4.6-.4h.4c.1 0 .3 0 .4.3l.6 1.4c0 .2 0 .3-.1.4l-.3.4c-.1.1-.1.2 0 .4.4.7 1.100 1.300 1.900 1.600.2.1.3 0 .4-.1l.5-.6c.1-.1.2-.2.4-.1l1.300.6c.2.1.3.2.3.3 0 .5-.2 1-.6 1.200-.4.3-1 .4-1.600.2-2.200-.7-3.800-2.300-4.500-4-.2-.5 0-1 .3-1.400Z"/>',
-    max: '<circle cx="12" cy="12" r="11" fill="#5B3CFF"/><image href="max.png" x="1" y="1" width="22" height="22" preserveAspectRatio="xMidYMid slice" clip-path="url(#msg-max-clip)"/>'
+    max: '<image href="max.png" x="1" y="1" width="22" height="22" preserveAspectRatio="xMidYMid slice" clip-path="url(#msg-max-clip)"/>'
   };
   const defs = document.createElementNS(NS, 'svg');
   defs.setAttribute('width', '0'); defs.setAttribute('height', '0'); defs.setAttribute('aria-hidden', 'true');
