@@ -280,3 +280,19 @@ h3,.service-list a b,.step-title,.faq summary,body .workrow b,body .product h3,.
 .cn-models button{font:600 13px/1 var(--hf);letter-spacing:.02em;padding:10px 14px;min-height:40px}
 .eng .fam button{font-weight:600}
 @media(max-width:420px){.eact strong{font-size:clamp(16px,4.6vw,19px)!important}.eact b{font-size:14px!important}}
+/* ---------- Ссылки-кнопки «Смежные разделы» ---------- */
+.related{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:stretch}
+body .related a{margin:0;padding:11px 20px;min-height:44px;border:1.5px solid #cfd8e1;border-radius:var(--r-ctl);background:#fff;color:#14202a;font:600 15px/1.25 var(--hf);text-align:center;white-space:normal;box-shadow:var(--sh-1);transition:border-color var(--t),color var(--t),box-shadow var(--t),transform var(--t)}
+body .related a:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-1px);box-shadow:var(--sh-2)}
+@media(max-width:480px){.related a{flex:1 1 100%}}
+/* ---------- Верхняя полоса: адрес целиком ---------- */
+@media(min-width:1101px){
+ .topbar .wrap{display:flex!important;justify-content:space-between;align-items:center;gap:16px}
+ .topbar .tb-addr{flex:0 1 auto;min-width:0}
+ .topbar .tb-addr span{overflow:visible;text-overflow:clip;max-width:none}
+ .tb-rate{flex:0 0 auto}
+}
+@media(min-width:1101px) and (max-width:1420px){.tb-chip .tb-s{display:none}}
+/* ---------- Карточки-факты ---------- */
+.fact-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.fact b{font-size:clamp(22px,2.2vw,26px)!important;line-height:1.15;overflow-wrap:break-word}
