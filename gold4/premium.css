@@ -255,3 +255,28 @@ body .rb small{font-size:13px;color:#5b6a78}
 body .rb::after{content:"→";position:absolute;right:20px;top:50%;transform:translateY(-50%);font:700 20px var(--hf);color:#9db3c9;transition:transform var(--t),color var(--t)}
 @media(hover:hover){body .rb:hover::after{transform:translate(4px,-50%);color:var(--blue)}}
 @media(max-width:860px){body .rb{padding-right:48px}}
+/* ========== Единая система шрифтов ========== */
+/* Заголовки и подписи: Manrope. Текст: Inter. Жирность: 700 для главного заголовка и цифр, 600 для остальных заголовков, 500 для акцентных строк */
+h1,.hero-new h1,.hero-copy h1,.service-hero h1{font-weight:700!important;letter-spacing:-.04em!important}
+h2{font-weight:600!important;letter-spacing:-.03em!important}
+h3,.service-list a b,.step-title,.faq summary,body .workrow b,body .product h3,.rb .rb-name,.eact b,.news-card b,.fact-title{font-weight:600!important}
+.eng .code,.rb .rb-score,.fact b,.bigphone,body .product>div>b,#workflow-index,.tb-chip b{font-weight:700!important}
+.workflow-number{font-weight:700!important}
+.overline:not(.status-line),body .product small,body .workrow small,.rv-src,.news-card time{font-weight:700}
+/* нижняя полоса про китайские двигатели: как было, обычный вес */
+.other-engines h2{font:500 clamp(30px,3.8vw,48px)/1.12 var(--hf)!important;letter-spacing:-.045em!important}
+.other-engines p{font-weight:400}
+.other-engines a{font:600 15px var(--hf)}
+
+/* ========== Окно подбора: цены и коды ========== */
+.eact{padding:16px 16px 16px 16px!important;gap:6px!important}
+.eact::after{top:14px!important;right:14px!important;transform:none!important;font-size:16px;opacity:.55!important}
+.eact b{padding-right:20px;font-size:15px!important;line-height:1.25}
+.eact strong{font:700 clamp(17px,1.5vw,20px)/1.15 var(--hf)!important;letter-spacing:-.01em!important;white-space:nowrap;font-variant-numeric:tabular-nums;color:#fff}
+.eng .row{flex-wrap:wrap;gap:6px 14px}
+.eng:not([data-brand=bmw]) .code{font:600 clamp(26px,2.5vw,32px)/1.1 var(--hf)!important;letter-spacing:-.01em!important}
+.eng:not([data-brand=bmw]) .type{font-weight:500}
+.cn-models{gap:8px}
+.cn-models button{font:600 13px/1 var(--hf);letter-spacing:.02em;padding:10px 14px;min-height:40px}
+.eng .fam button{font-weight:600}
+@media(max-width:420px){.eact strong{font-size:clamp(16px,4.6vw,19px)!important}.eact b{font-size:14px!important}}

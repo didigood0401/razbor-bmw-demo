@@ -21,11 +21,11 @@
     const label = el.textContent.trim();
     if (label) { el.setAttribute('aria-label', label); el.title = label; }
     if (el.matches('a[href^="tel:"]') && !el.querySelector('svg')) el.insertAdjacentHTML('afterbegin', callIcon);
-    if (/vk\.com/.test(el.getAttribute('href') || '') && !el.querySelector('svg')) el.insertAdjacentHTML('afterbegin', vkIcon);
+    if (/vk\.(com|ru)/.test(el.getAttribute('href') || '') && !el.querySelector('svg')) el.insertAdjacentHTML('afterbegin', vkIcon);
     el.classList.add('icon-only');
   };
   document.querySelectorAll('.mini-links > a, .mini-links > button').forEach(iconOnly);
-  document.querySelectorAll('footer a[href*="max.ru/"], footer a[href*="t.me/"], footer a[href*="wa.me/"], footer a[href*="vk.com"]').forEach(iconOnly);
+  document.querySelectorAll('footer a[href*="max.ru/"], footer a[href*="t.me/"], footer a[href*="wa.me/"], footer a[href*="vk.com"], footer a[href*="vk.ru"]').forEach(iconOnly);
 
   // Показатели в первом экране ведут на отдельные страницы
   const hrefs = {'benefit-experience': 'o-nas.html', 'benefit-warranty': 'garantiya.html', 'benefit-delivery': 'dostavka.html'};
@@ -65,7 +65,7 @@
     $('#engine-fit').textContent = '';
     $('#erep').textContent = 'по запросу';
     $('#ebuytitle').textContent = 'Запросить двигатель';
-    $('#ebuy').textContent = 'подберём под ваш авто';
+    $('#ebuy').textContent = 'по запросу';
     const url = 'chinese.html?brand=' + brand + '&engine=' + encodeURIComponent(code);
     for (const id of ['eask', 'ebrowse', 'eparts']) $('#' + id).href = url;
     [...cn.children].forEach((b, i) => b.classList.toggle('on', i === index));
