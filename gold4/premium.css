@@ -244,3 +244,14 @@ body .product a{display:inline-flex;align-items:center;min-height:36px}
 .headline a{display:inline-flex;align-items:center;min-height:44px}
 footer a:not(.icon-only){display:inline-flex;align-items:center;min-height:40px}
 .bigphone{display:inline-block;padding-block:4px}
+/* ---------- Карточки оценок: аккуратный вид ---------- */
+.rating-board{gap:16px}
+body .rb{position:relative;grid-template-columns:64px 1fr;column-gap:18px;padding:22px 52px 22px 22px;border-radius:var(--r-lg);background:linear-gradient(180deg,#fff,#f7f9fc)}
+body .rb .rb-ico{grid-row:1/5;width:64px;height:64px;padding:14px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 12px #0a1a2e14}
+body .rb .rb-score{font:800 40px/1 var(--hf);letter-spacing:-.04em;color:#0d1117}
+body .rb .rb-stars{font-size:15px;letter-spacing:3px;margin-top:4px}
+body .rb .rb-name{font:700 16px/1.2 var(--hf);margin-top:8px;color:#14202a}
+body .rb small{font-size:13px;color:#5b6a78}
+body .rb::after{content:"→";position:absolute;right:20px;top:50%;transform:translateY(-50%);font:700 20px var(--hf);color:#9db3c9;transition:transform var(--t),color var(--t)}
+@media(hover:hover){body .rb:hover::after{transform:translate(4px,-50%);color:var(--blue)}}
+@media(max-width:860px){body .rb{padding-right:48px}}
