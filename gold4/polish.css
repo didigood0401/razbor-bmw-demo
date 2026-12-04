@@ -1,0 +1,33 @@
+/* Final polish: scroll reveal, section transitions, refined hover states. */
+:root{--gold-glow:rgba(255,210,28,.28)}
+.pl-on .pl-rv{opacity:0;transform:translate3d(0,20px,0);transition:opacity .75s cubic-bezier(.2,.8,.2,1),transform .75s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--pl-i,0)*70ms);will-change:opacity,transform}
+.pl-on .pl-rv.pl-in{opacity:1;transform:none;will-change:auto}
+/* Soft gold hairline between sections */
+main>section{position:relative}
+main>section+section:before{content:"";position:absolute;top:0;left:50%;width:min(520px,60%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(255,210,28,.45),transparent);opacity:.55;pointer-events:none}
+/* Cards */
+.dcard,.item,.post,.service-list a{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s cubic-bezier(.2,.8,.2,1),border-color .3s}
+@media(hover:hover){
+.dcard:hover,.item:hover,.post:hover,.service-list a:hover{box-shadow:0 26px 46px -26px rgba(0,0,0,.55),0 0 0 1px rgba(255,210,28,.22),0 0 34px -12px var(--gold-glow)}
+.gold-sculpture{transition:filter .5s ease}
+.service-list a:hover .gold-sculpture,.dcard:hover .gold-sculpture{filter:drop-shadow(0 4px 10px rgba(255,200,40,.35))}
+}
+/* Buttons: gentle light sweep */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);transform:translateX(-120%);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.btn:hover:after{transform:translateX(120%)}
+.btn:active{transform:translateY(0) scale(.985)}
+/* Engine showcase gets a faint warm halo */
+.engine-sculpture{filter:drop-shadow(0 10px 18px rgba(255,190,30,.18))}
+/* Keyboard focus stays visible and on-brand */
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #ffd21c;outline-offset:3px;border-radius:3px}
+img{content-visibility:auto}
+@media(max-width:660px){.pl-on .pl-rv{transform:translate3d(0,14px,0)}main>section+section:before{width:70%}}
+@media(prefers-reduced-motion:reduce){.pl-on .pl-rv{opacity:1;transform:none;transition:none}.btn:after{display:none}}
+/* Coloured messenger icons */
+.msg-ico{width:1.3em;height:1.3em;flex:none;display:inline-block;vertical-align:-.28em;margin-right:.5em;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.has-msg-ico{display:inline-flex;align-items:center}
+.quick-contact .has-msg-ico{display:flex}
+.quick-contact .msg-ico{width:22px;height:22px;margin-right:0}
+.mini-links .has-msg-ico,.channel-actions .has-msg-ico{gap:0}
+@media(hover:hover){.has-msg-ico .msg-ico{transition:transform .35s cubic-bezier(.2,.8,.2,1)}.has-msg-ico:hover .msg-ico{transform:scale(1.12)}}
