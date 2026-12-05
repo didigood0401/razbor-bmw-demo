@@ -58,7 +58,7 @@ if(codes){
    $('#ebuy').textContent=e.buy ? e.buy : 'проверим наличие';
    $('#eask').href='repair.html?engine='+k;
    $('#ebrowse').href='contract.html?engine='+k;
-   $('#eparts').href='parts.html?engine='+k+'#catalog';   draw(e);
+   $('#eparts').href='parts.html?engine='+k+'#catalog';$('#erebuilt').href='rebuilt.html?engine='+k;   draw(e);
  }
  $('#fam').addEventListener('click',e=>{
    const b=e.target.closest('button');if(!b)return;

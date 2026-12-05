@@ -67,7 +67,7 @@
     $('#ebuytitle').textContent = 'Запросить двигатель';
     $('#ebuy').textContent = 'по запросу';
     const url = 'chinese.html?brand=' + brand + '&engine=' + encodeURIComponent(code);
-    for (const id of ['eask', 'ebrowse', 'eparts']) $('#' + id).href = url;
+    for (const id of ['eask', 'ebrowse', 'erebuilt', 'eparts']) $('#' + id).href = url;
     [...cn.children].forEach((b, i) => b.classList.toggle('on', i === index));
   };
   const setBrand = brand => {
