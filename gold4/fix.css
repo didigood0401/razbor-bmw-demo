@@ -6,6 +6,7 @@
 .eng .brand-tabs button.on{opacity:1;box-shadow:0 3px 0 #5ea6ff!important}
 .eng .brand-tabs img.brand-logo{display:block;width:100%;height:100%;max-width:none;object-fit:contain;background:none;border-radius:0;padding:0;margin:0;box-shadow:none;opacity:1;transform:none}
 .eng .brand-tabs button.on img.brand-logo{transform:none;box-shadow:none}
+.eng .brand-tabs img.brand-logo[src*="logo-bmw"]{box-sizing:border-box;padding:8px}
 /* Кнопки действий не вылетают за окно при смене марки */
 .hero-layout>*{min-width:0}
 .eng{min-width:0;max-width:100%}
