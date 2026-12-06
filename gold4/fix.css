@@ -1,11 +1,11 @@
 /* ===== Правки по замечаниям заказчика (подключается последним) ===== */
 
-/* Логотипы марок в переключателе двигателей */
-.eng .brand-tabs button{padding:6px!important;min-height:64px}
-.eng .brand-tabs img.brand-logo{display:block;width:auto;height:44px;max-width:100%;object-fit:contain;background:#fff;border-radius:10px;padding:5px;opacity:.78;transition:opacity .2s,transform .2s,box-shadow .2s}
-.eng .brand-tabs button:hover img.brand-logo{opacity:1}
-.eng .brand-tabs button.on img.brand-logo{opacity:1;transform:scale(1.05);box-shadow:0 0 0 2px #5ea6ff}
-
+/* Логотипы марок в переключателе двигателей: ровные белые плитки без рамок */
+.eng .brand-tabs button{padding:0!important;min-height:64px;height:64px;overflow:hidden;background:#fff!important;border:0!important;border-radius:10px!important;box-shadow:none!important;opacity:.55;transition:opacity .2s,transform .2s}
+.eng .brand-tabs button:hover:not(.on){opacity:.9;transform:none}
+.eng .brand-tabs button.on{opacity:1;box-shadow:0 3px 0 #5ea6ff!important}
+.eng .brand-tabs img.brand-logo{display:block;width:100%;height:100%;max-width:none;object-fit:contain;background:none;border-radius:0;padding:0;margin:0;box-shadow:none;opacity:1;transform:none}
+.eng .brand-tabs button.on img.brand-logo{transform:none;box-shadow:none}
 /* Кнопки действий не вылетают за окно при смене марки */
 .hero-layout>*{min-width:0}
 .eng{min-width:0;max-width:100%}
