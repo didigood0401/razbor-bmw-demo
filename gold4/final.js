@@ -61,7 +61,12 @@ function reset() {
   topic=''; preferred=''; details=''; draft=''; itemUrl='';
   model=engineLabel(engine || $('#codes')?.dataset.selected || '');
 }
-function start() { questions(); }
+function start() {
+  display('Что вас интересует?');
+  const choices=make('div','','choices');
+  for(const [label,key] of [['Ремонт','repair'],['Выкуп запчастей, выкуп машин','buyout'],['Мехобработка','machining']]) choices.append(button(label,()=>selectIntent(key)));
+  conversation.append(choices);
+}
 function choosePart() {
   display('Что ищем?');
   conversation.append(button('Запчасть двигателя',()=>selectIntent('parts')),button('Коробку передач',()=>selectIntent('gearbox')),button('Назад',start));
@@ -84,9 +89,45 @@ function field(labelText, name, value, hint, multiline = false) {
   const input = make(multiline?'textarea':'input');input.name=name;input.value=value;input.maxLength=multiline?500:90;input.placeholder=hint;
   label.append(input);return label;
 }
+const AVITO_SVG='<svg class="msg-ico msg-avito" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="#04e061"/><circle cx="16" cy="8" r="4.6" fill="#0af"/><circle cx="8" cy="16" r="4.6" fill="#ff4053"/><circle cx="16" cy="16" r="4.6" fill="#965eeb"/></svg>';
+function consentField() {
+  const label=make('label','','consent');const box=make('input');box.type='checkbox';box.name='consent';box.required=true;
+  const text=make('span');text.innerHTML='Согласен на <a href="privacy.html" target="_blank" rel="noopener">обработку персональных данных</a>';
+  label.append(box,text);return label;
+}
+function messengerRow() {
+  const wrap=make('div','','msg-send');wrap.append(make('span','Отправить через:','msg-send-title'));
+  const row=make('div','','msg-icons');
+  for(const ch of ['Telegram','WhatsApp','MAX','Авито']){
+    const b=make('button','','msg-btn');b.type='button';b.dataset.ch=ch;b.title=ch;b.setAttribute('aria-label','Отправить в '+ch);
+    if(ch==='Авито')b.insertAdjacentHTML('afterbegin',AVITO_SVG);
+    b.append(make('span',ch,'msg-name'));row.append(b);
+  }
+  wrap.append(row);return wrap;
+}
+function sendMessage(ch, text, status) {
+  const phone='79167016393',enc=encodeURIComponent(text);
+  const urls={Telegram:'https://t.me/+'+phone+'?text='+enc,WhatsApp:'https://wa.me/'+phone+'?text='+enc,MAX:'https://web.max.ru/','Авито':'https://www.avito.ru/user/81631be4df98262c27509e972acbbbc2/profile'};
+  window.open(urls[ch],'_blank','noopener');
+  if(ch==='MAX'||ch==='Авито'){
+    copyText(text,status).then(()=>{if(status.textContent==='Текст скопирован.')status.textContent=ch==='MAX'?'Текст скопирован. В MAX найдите сервис по номеру +7 916 701-63-93 и вставьте сообщение.':'Текст скопирован. Вставьте его в чат профиля Авито.';});
+  } else status.textContent='Открываем '+ch+'. Сообщение подготовлено – останется нажать «Отправить».';
+}
+function wireMessengers(form, collect, status) {
+  form.addEventListener('submit',e=>e.preventDefault());
+  form.addEventListener('click',e=>{
+    const b=e.target.closest('[data-ch]');if(!b)return;
+    if(!form.reportValidity())return;
+    makeDraft(collect());track('messenger_click',{channel:b.dataset.ch,direction:intent});
+    sendMessage(b.dataset.ch,draft,status);
+  });
+}
 function questions() {
-  display(topic || 'Задать вопрос');
-  const form=make('form'); const intentLabel=make('label','Тема обращения'); const intentSelect=make('select'); for(const [key,value] of Object.entries(routes)) intentSelect.append(new Option(value[0],key)); intentSelect.value=intent; intentSelect.onchange=()=>{intent=intentSelect.value;if(!itemUrl)topic=routes[intent][0];}; intentLabel.append(intentSelect);form.append(intentLabel);const modelLabel=field('Модель или двигатель','model',model,'Например, BMW X5 F15, N57');
+  display(topic || routes[intent][0]);
+  const form=make('form','','ask-form');
+  const modelLabel=field('Модель или двигатель','model',model,'Например, BMW X5 F15, N57');
+  const vinLabel=field('VIN-код (по желанию)','vin','','17 символов, например WBA…');
+  vinLabel.lastChild.maxLength=20;vinLabel.lastChild.autocapitalize='characters';
   const buyoutHints={
     'Автомобиль BMW':'Год, пробег, состояние кузова и двигателя, город осмотра.',
     'Неисправный ДВС':'Код мотора, причина снятия, повреждения и комплектность.',
@@ -97,25 +138,15 @@ function questions() {
   const hint=topic.includes('гарантии')?'По какому мотору, детали или виду ремонта уточнить срок и условия?':buyoutHints[item]||routes[intent][2];
   const detailLabel=field('Что нужно мастеру знать?','details',details,hint,true);
   detailLabel.lastChild.required=true;
-  const channelLabel=make('label','Как вам ответить?');
-  const channel=make('select');
-  for(const option of ['Выберу мессенджер','Перезвонить мне','MAX','Telegram','WhatsApp','Авито']) channel.append(new Option(option,option));
-  if(['MAX','Telegram','WhatsApp','Авито'].includes(preferred)) channel.value=preferred;
-  channelLabel.append(channel);
-  const phoneLabel=field('Номер для обратного звонка','callback','','+7…');
-  const phone=phoneLabel.lastChild;
-  phone.type='tel';phone.autocomplete='tel';phone.maxLength=22;
-  function toggleCallback() {
-    phoneLabel.hidden=channel.value!=='Перезвонить мне';phone.disabled=phoneLabel.hidden;phone.required=!phone.disabled;
-  }
-  channel.onchange=toggleCallback;toggleCallback();
-  phone.oninput=()=>phone.setCustomValidity('');
-  const submit=make('button','Собрать обращение','btn');submit.type='submit';
-  form.append(modelLabel,detailLabel,channelLabel,phoneLabel,submit);conversation.append(form,button('К выбору задачи',start));
-  form.onsubmit=e=>{e.preventDefault();model=form.elements.model.value.trim();details=form.elements.details.value.trim();if(!details){form.elements.details.focus();return;}
-    if(!phone.disabled && phone.value.replace(/\D/g,'').length<7){phone.setCustomValidity('Проверьте номер телефона.');phone.reportValidity();return;}
-    preferred=channel.value==='Перезвонить мне'?'Звонок':channel.value;
-    makeDraft([topic||routes[intent][0],model,details,phone.disabled?'':'Перезвоните мне: '+phone.value]);result();};
+  const status=make('p','','msg-status');status.setAttribute('role','status');
+  form.append(modelLabel,vinLabel,detailLabel,consentField(),messengerRow(),status);
+  conversation.append(form,button('К выбору задачи',start));
+  if(preferred)form.querySelector('[data-ch="'+preferred+'"]')?.classList.add('preferred-channel');
+  wireMessengers(form,()=>{
+    model=form.elements.model.value.trim();details=form.elements.details.value.trim();
+    const vin=form.elements.vin.value.trim().toUpperCase();
+    return [topic||routes[intent][0],model,vin?'VIN: '+vin:'',details];
+  },status);
 }
 function sourceUrl() {return location.protocol==='file:'?'https://didigood0401.github.io/razbor-bmw-demo/dec01/'+(location.pathname.split('/').pop()||'index.html')+location.search:location.origin+location.pathname+location.search;}
 function makeDraft(lines) {
@@ -172,30 +203,13 @@ document.addEventListener('click',e=>{
   else if(a.dataset.intent)selectIntent(a.dataset.intent);else start();
 });
 const requestForm = $('.request-form');
-const requestPhone = requestForm.elements.phone;
-function updateCallback() {
-  const callback = requestForm.elements.channel.value === 'Звонок';
-  requestPhone.closest('label').hidden = !callback;
-  requestPhone.disabled = !callback;
-  requestPhone.required = callback;
-  requestPhone.setCustomValidity('');
-}
-requestForm.elements.channel.onchange = updateCallback;
-updateCallback();
-requestPhone.oninput = () => requestPhone.setCustomValidity('');
-requestForm.elements.task.oninput = e => e.target.setCustomValidity('');
-requestForm.addEventListener('submit',e=>{
-  e.preventDefault();
-  const task = requestForm.elements.task;
-  if (!task.value.trim()) {task.setCustomValidity('Опишите, пожалуйста, вашу задачу.');task.reportValidity();return;}
-  if (!requestPhone.disabled && requestPhone.value.replace(/\D/g,'').length<7) {
-    requestPhone.setCustomValidity('Проверьте номер телефона.');requestPhone.reportValidity();return;
-  }
-  reset();openAssistant();preferred=requestForm.elements.channel.value;
-  model=requestForm.elements.engine.value.trim();details=task.value.trim();
+wireMessengers(requestForm,()=>{
+  reset();preferred='';
+  const value=requestForm.elements.engine.value.trim();
+  const task=requestForm.elements.task.value.trim();
   const subject=currentPage==='home'?'Обращение в моторный цех':$('h1').textContent.trim();
-  makeDraft([subject,model,details,requestPhone.disabled?'':'Телефон: '+requestPhone.value,'Предпочитаю: '+preferred]);result();
-});
+  return [subject,currentPage==='vin'&&value?'VIN: '+value.toUpperCase():value,task];
+},requestForm.querySelector('.msg-status'));
 $('.menu-toggle').onclick=e=>{const o=$('.mast').classList.toggle('is-open');e.currentTarget.setAttribute('aria-expanded',String(o));};
 $('.mast nav').onclick=()=>{$('.mast').classList.remove('is-open');$('.menu-toggle').setAttribute('aria-expanded','false');};
 if(engine && $('#chosen')) {
@@ -249,9 +263,35 @@ filter.onchange=filterProducts;$('#filter-text').oninput=filterProducts;renderPr
 if(initialItem && location.hash === '#offer-'+initialItem) document.getElementById('offer-'+initialItem)?.scrollIntoView();
 }
 if($('#review-body')&&$('[data-review]')){
-  const area=$('#review-body');
-  $('[data-review]').onclick=()=>{const f=make('form');const name=field('Ваше имя','name','','Имя');const message=field('Ваш отзыв','text','','Какая работа выполнялась?',true);name.lastChild.required=message.lastChild.required=true;
-    const submit=make('button','Предпросмотр отзыва','btn');f.append(name,message,submit);area.replaceChildren(f);f.onsubmit=e=>{e.preventDefault();area.replaceChildren(make('b',f.elements.name.value),make('p',f.elements.text.value),make('small','Предпросмотр. Публикация на рабочем сайте – после модерации.'));};};
+  const out=$('#review-body');
+  const dlg=make('dialog','','pop-dialog');dlg.id='review-dialog';dlg.setAttribute('aria-labelledby','review-title');
+  const today=new Date().toISOString().slice(0,10);
+  dlg.innerHTML='<div class="dialog-body"><button class="close-dialog" type="button" aria-label="Закрыть">×</button><div class="pop-content"><span class="overline">Отзыв</span><h2 id="review-title">Оставить отзыв</h2>'
+  +'<form class="review-form"><label>Ваше имя<input name="name" maxlength="60" required placeholder="Имя" autocomplete="name"></label>'
+  +'<fieldset class="rate"><legend>Ваша оценка</legend><div class="stars">'+[5,4,3,2,1].map(n=>'<input type="radio" name="rating" id="rs'+n+'" value="'+n+'" required><label for="rs'+n+'" title="'+n+' из 5" aria-label="'+n+' из 5">★</label>').join('')+'</div></fieldset>'
+  +'<label>Что Вам понравилось?<textarea name="text" maxlength="500" rows="4" required placeholder="Расскажите о работе, сроках, общении"></textarea></label>'
+  +'<label>Когда была выполнена работа?<input type="date" name="date" max="'+today+'"></label>'
+  +'<label class="file-pick">Прикрепить фотографию<input type="file" name="photo" accept="image/*"></label><img class="photo-preview" alt="Выбранное фото" hidden>'
+  +'<label class="consent"><input type="checkbox" name="consent" required><span>Согласен на <a href="privacy.html" target="_blank" rel="noopener">обработку персональных данных</a></span></label>'
+  +'<button class="btn" type="submit">Отправить отзыв</button></form></div></div>';
+  document.body.append(dlg);
+  const f=$('form',dlg),prev=$('.photo-preview',dlg);let photoUrl='';
+  f.elements.photo.onchange=()=>{const file=f.elements.photo.files[0];if(photoUrl)URL.revokeObjectURL(photoUrl);if(file&&file.type.startsWith('image/')){photoUrl=URL.createObjectURL(file);prev.src=photoUrl;prev.hidden=false;}else{photoUrl='';prev.hidden=true;}};
+  $('.close-dialog',dlg).onclick=()=>dlg.close();
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+  dlg.addEventListener('close',()=>document.body.classList.remove('modal-open'));
+  $('[data-review]').onclick=()=>{dlg.showModal();document.body.classList.add('modal-open');};
+  f.onsubmit=e=>{e.preventDefault();
+    const rating=Number(f.elements.rating.value);
+    const nodes=[make('b',f.elements.name.value.trim()),make('span','★'.repeat(rating)+'☆'.repeat(5-rating),'rv-stars')];
+    nodes[1].setAttribute('aria-label','Оценка: '+rating+' из 5');
+    if(f.elements.date.value)nodes.push(make('small','Работа выполнена: '+new Date(f.elements.date.value+'T00:00:00').toLocaleDateString('ru-RU')));
+    nodes.push(make('p',f.elements.text.value.trim()));
+    if(photoUrl){const img=make('img','','review-photo');img.src=photoUrl;img.alt='Фото к отзыву';nodes.push(img);}
+    nodes.push(make('small','Предпросмотр: отзыв не отправлен. Публикация на рабочем сайте – после модерации.'));
+    out.replaceChildren(...nodes);dlg.close();out.scrollIntoView({block:'nearest',behavior:'smooth'});
+    f.reset();prev.hidden=true;photoUrl='';
+  };
 }
 const maxContact = $('[data-max-contact]');
 maxContact.onclick = () => {

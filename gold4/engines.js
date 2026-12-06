@@ -27,7 +27,7 @@ function engineLabel(key) { return key; }
 const codes=$('#codes');
 if(codes){
  const svg=$('#esvg');let cur=null;
- Object.keys(E).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=engineLabel(k);b.dataset.code=k;b.dataset.f=E[k].f;b.onclick=()=>pick(k);codes.appendChild(b)});
+ const HIDE_CODES=['N46','N53','N74'];Object.keys(E).forEach(k=>{if(HIDE_CODES.includes(k))return;const b=document.createElement('button');b.type='button';b.textContent=engineLabel(k);b.dataset.code=k;b.dataset.f=E[k].f;b.onclick=()=>pick(k);codes.appendChild(b)});
  function draw(e){
   const sp=e.n>=8?.6:e.n===6?.8:1,o=ORD[e.n];let s='<defs><linearGradient id="piston-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f9fb"/><stop offset="1" stop-color="#bcc4cd"/></linearGradient></defs>';
   const cyl=(x,y,i,w)=>{const d=(o.indexOf(i)/e.n)*sp,h=w/2;
@@ -53,7 +53,7 @@ if(codes){
    $('#ecode').textContent=engineLabel(k);
    $('#etype').textContent=e.t.replace(/(?:R[46]|V(?:8|12))\s*·?\s*/g,'');
    const fit=$('#engine-fit');if(fit)fit.textContent=ENGINE_MODELS[k]||'';
-   $('#erep').textContent=e.rep ? e.rep : 'цена по запросу';
+   $('#erep').textContent=e.rep ? e.rep : 'по запросу';
    $('#ebuytitle').textContent=e.buy ? 'Контрактный двигатель' : 'Запросить контрактный';
    $('#ebuy').textContent=e.buy ? e.buy : 'проверим наличие';
    $('#eask').href='repair.html?engine='+k;
