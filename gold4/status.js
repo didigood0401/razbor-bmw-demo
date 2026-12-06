@@ -64,7 +64,7 @@
     $('#etype').textContent = type;
     $('#engine-fit').textContent = '';
     $('#erep').textContent = 'по запросу';
-    $('#ebuytitle').textContent = 'Запросить двигатель';
+    $('#ebuytitle').textContent = 'Контрактный двигатель';
     $('#ebuy').textContent = 'по запросу';
     const url = 'chinese.html?brand=' + brand + '&engine=' + encodeURIComponent(code);
     for (const id of ['eask', 'ebrowse', 'erebuilt', 'eparts']) $('#' + id).href = url;

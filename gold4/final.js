@@ -4,6 +4,7 @@ const params = new URLSearchParams(location.search);
 const requestedEngine = (params.get('engine') || '').toUpperCase().replace(/^S63B44$/, 'S63');
 const engine = Object.hasOwn(E, requestedEngine) ? requestedEngine : '';
 const routes = {
+  maintenance: ['Плановое ТО BMW', 'maintenance.html', 'Укажите пробег и какие работы планируете: цепи ГРМ, VANOS, МСК или замена масла.'],
   repair: ['Ремонт двигателя', 'repair.html', 'Как проявляется неисправность? Например, стук на холодную или расход масла.'],
   chains: ['Замена цепей ГРМ', 'chains.html', 'Укажите пробег и когда слышен шум.'],
   contract: ['Подбор двигателя', 'contract.html', 'Какой мотор ищете и нужна ли установка?'],
@@ -59,7 +60,7 @@ assistant.addEventListener('click',e=>{if(e.target===assistant)assistant.close()
 function reset() {
   intent=routes[currentPage]?currentPage:'repair';
   topic=''; preferred=''; details=''; draft=''; itemUrl='';
-  model=engineLabel(engine || $('#codes')?.dataset.selected || '');
+  model=engineLabel(engine || $('#ecode')?.textContent.trim() || $('#codes')?.dataset.selected || '');
 }
 function start() {
   display('Что вас интересует?');
@@ -125,9 +126,9 @@ function wireMessengers(form, collect, status) {
 function questions() {
   display(topic || routes[intent][0]);
   const form=make('form','','ask-form');
-  const modelLabel=field('Модель или двигатель','model',model,'Например, BMW X5 F15, N57');
-  const vinLabel=field('VIN-код (по желанию)','vin','','17 символов, например WBA…');
-  vinLabel.lastChild.maxLength=20;vinLabel.lastChild.autocapitalize='characters';
+  const modelLabel=field('Марка, модель или кузов (по желанию)','model',model,'Например, BMW X5 F15, N57');
+  const vinLabel=field('Последние 7 знаков VIN (по желанию)','vin','','Например, A123456');
+  vinLabel.lastChild.maxLength=7;vinLabel.lastChild.minLength=7;vinLabel.lastChild.pattern='[A-HJ-NPR-Za-hj-npr-z0-9]{7}';vinLabel.lastChild.autocapitalize='characters';
   const buyoutHints={
     'Автомобиль BMW':'Год, пробег, состояние кузова и двигателя, город осмотра.',
     'Неисправный ДВС':'Код мотора, причина снятия, повреждения и комплектность.',
@@ -148,14 +149,19 @@ function questions() {
     return [topic||routes[intent][0],model,vin?'VIN: '+vin:'',details];
   },status);
 }
-function sourceUrl() {return location.protocol==='file:'?'https://didigood0401.github.io/razbor-bmw-demo/dec01/'+(location.pathname.split('/').pop()||'index.html')+location.search:location.origin+location.pathname+location.search;}
+function sourceUrl() {return location.protocol==='file:'?'https://didigood0401.github.io/razbor-bmw-demo/gold4/'+(location.pathname.split('/').pop()||'index.html')+location.search:location.origin+location.pathname+location.search;}
 function makeDraft(lines) {
   draft=['Здравствуйте!',...lines.filter(Boolean),'Страница: '+(itemUrl || sourceUrl())].join('\n');
   track('request_prepared',{direction:intent});
 }
 async function copyText(text, status) {
   try {await navigator.clipboard.writeText(text);status.textContent='Текст скопирован.';}
-  catch {const area=$('textarea',conversation);if(area){area.focus();area.select();}status.textContent='Выделите текст и скопируйте его вручную.';}
+  catch {
+    let area=status.parentElement.querySelector('.copy-fallback');
+    if(!area){area=make('textarea','','copy-fallback');area.readOnly=true;area.setAttribute('aria-label','Сообщение для копирования');status.after(area);}
+    area.value=text;area.focus();area.select();
+    status.textContent='Скопируйте подготовленное сообщение и вставьте его в выбранный чат.';
+  }
 }
 function result() {
   display('Ваш вопрос готов');
@@ -224,7 +230,7 @@ if($('#products')){
 const initialItem = params.get('item');
 let group = 'all';
 A.all=[...A.parts.slice(0,4),...A.serv.slice(0,4),...A.parts.slice(4),...A.serv.slice(4)];
-const pageSize = 100;
+const pageSize = 8;
 let visibleProducts = initialItem ? Infinity : pageSize;
 const filter=$('#filter-engine');
 for(const code of [...new Set([...A.parts,...A.serv].map(x=>x[2]))].sort())filter.append(new Option(engineLabel(code),code));
@@ -249,7 +255,7 @@ function renderProducts() {
     },'');
     const avito=link('Аккаунт Авито',route==='parts'?'https://www.avito.ru/user/81631be4df98262c27509e972acbbbc2/profile':'https://www.avito.ru/brands/razborbmw.msk');avito.target='_blank';avito.rel='noopener';
     avito.onclick=()=>track('avito_click',{item:id});
-    inner.append(make('small',(route==='parts'?'Запчасти':'Услуги')+' · '+engineLabel(code)),make('h3',name),make('b',price),ask);inner.append(avito);card.append(img,inner);target.append(card);
+    inner.append(make('small',(route==='parts'?'Разбор BMW · запчасти':'RazborBMW.msk · услуги')+' · '+engineLabel(code)),make('h3',name),make('b',price),ask);inner.append(avito);card.append(img,inner);target.append(card);
   }
   if(!rows.length)target.append(make('p','Сообщите мастеру код двигателя и задачу – он уточнит варианты.','empty'),button('Уточнить у мастера',()=>{reset();openAssistant();intent=group==='parts'?'parts':'repair';topic=search?'Поиск: '+search:routes[intent][0];model=engineLabel(filter.value);questions();}));
 }
@@ -269,11 +275,11 @@ if($('#review-body')&&$('[data-review]')){
   dlg.innerHTML='<div class="dialog-body"><button class="close-dialog" type="button" aria-label="Закрыть">×</button><div class="pop-content"><span class="overline">Отзыв</span><h2 id="review-title">Оставить отзыв</h2>'
   +'<form class="review-form"><label>Ваше имя<input name="name" maxlength="60" required placeholder="Имя" autocomplete="name"></label>'
   +'<fieldset class="rate"><legend>Ваша оценка</legend><div class="stars">'+[5,4,3,2,1].map(n=>'<input type="radio" name="rating" id="rs'+n+'" value="'+n+'" required><label for="rs'+n+'" title="'+n+' из 5" aria-label="'+n+' из 5">★</label>').join('')+'</div></fieldset>'
-  +'<label>Что Вам понравилось?<textarea name="text" maxlength="500" rows="4" required placeholder="Расскажите о работе, сроках, общении"></textarea></label>'
-  +'<label>Когда была выполнена работа?<input type="date" name="date" max="'+today+'"></label>'
+  +'<label>Какая работа выполнялась и что вам понравилось?<textarea name="text" maxlength="500" rows="4" required placeholder="Напишите, что вам понравилось в работе, сроках или общении"></textarea></label>'
+  +'<label>Когда была выполнена работа?<input type="date" name="date" max="'+today+'" required></label>'
   +'<label class="file-pick">Прикрепить фотографию<input type="file" name="photo" accept="image/*"></label><img class="photo-preview" alt="Выбранное фото" hidden>'
   +'<label class="consent"><input type="checkbox" name="consent" required><span>Согласен на <a href="privacy.html" target="_blank" rel="noopener">обработку персональных данных</a></span></label>'
-  +'<button class="btn" type="submit">Отправить отзыв</button></form></div></div>';
+  +'<p class="demo-review-note">В демо доступен предпросмотр отзыва. Отправка на модерацию подключается на рабочем сайте.</p><button class="btn" type="submit">Предпросмотр отзыва</button></form></div></div>';
   document.body.append(dlg);
   const f=$('form',dlg),prev=$('.photo-preview',dlg);let photoUrl='';
   f.elements.photo.onchange=()=>{const file=f.elements.photo.files[0];if(photoUrl)URL.revokeObjectURL(photoUrl);if(file&&file.type.startsWith('image/')){photoUrl=URL.createObjectURL(file);prev.src=photoUrl;prev.hidden=false;}else{photoUrl='';prev.hidden=true;}};
