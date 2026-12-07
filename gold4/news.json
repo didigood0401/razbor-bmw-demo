@@ -1,7 +1,56 @@
 [
- {"date":"2 декабря","title":"Замена цепи ГРМ на N20B20","text":"Видеоразбор работы: дефектовка, замена цепи и натяжителя.","url":"https://max.ru/channel_MRZclub_engine"},
- {"date":"28 ноября","title":"Гильзовка блока N63","text":"Этапы мехобработки и проверка после сборки.","url":"https://max.ru/channel_MRZclub_engine"},
- {"date":"25 ноября","title":"Приняли двигатель из региона","text":"Как мы организуем приём и отправку снятых моторов.","url":"https://t.me/MRZclub_engine"},
- {"date":"20 ноября","title":"Стук в моторе N20B20A","text":"Разбор случая: причина, ремонт, результат.","url":"https://t.me/MRZclub_engine"},
- {"date":"15 ноября","title":"Новое поступление запчастей","text":"ГБЦ, блоки и детали моторной группы с разборки.","url":"https://t.me/MRZclub_engine"}
+  {
+    "date": "2 Фев",
+    "title": "MINI Cooper S R56: ТО и диагностика",
+    "text": "Замена масла, антифриза и фильтров на MINI с двигателем N18. Проверка подвески, общего состояния автомобиля и электродиагностика.",
+    "url": "https://razborbmw.msk.ru/minicoopers-r56n-dvs-n18to-zamena-masla-antifriza-filtrovdiagnostika-podveskidiagnostika-obshhego-sostoyaniya-avtomobilyaelektrodiagnostikabmw-mini-remontdvs-remontbmv-razborkabmw-razbo"
+  },
+  {
+    "date": "28 Янв",
+    "title": "BMW E90: устранение течей и ремонт подвески",
+    "text": "При диагностике обнаружили течь уплотнений VANOS, неисправную электропомпу и износ подвески. Заменили помпу, амортизаторы и сайлентблоки.",
+    "url": "https://razborbmw.msk.ru/bmw-e90-dvs-n46obrashhenietech-masla-s-dvigatelya-pechka-ne-duet-goryachim-vozduxom-na-xolostyx-diagnostika-podveski-defektovkatech-s-uplotneniya-klapanov-vklyucheniya-vanos-ne-rabotaet-elektrop"
+  },
+  {
+    "date": "28 Янв",
+    "title": "BMW F20 N13: ремонт двигателя и турбины",
+    "text": "Автомобиль терял мощность, были течи масла и антифриза. Выполнили замену ГРМ, маслосъёмных колпачков и направляющих клапанов, перебрали турбину и заменили уплотнения.",
+    "url": "https://razborbmw.msk.ru/bmw-f20-dvs-n13obrashhenieavtomobil-ne-razvivaet-polnuyu-moshhnost-tech-antifriza-par-iz-pod-kapota-tech-masla-zamena-cepi-grm-i-maslosyomnyx-kolpachkov-nebolshoj-dymokdefektovkapri-detalno"
+  },
+  {
+    "date": "28 Янв",
+    "title": "BMW E70 N57: замена кардана и поддона КПП",
+    "text": "Причиной посторонних звуков и потери хода стал обрыв переднего кардана со стороны раздатки. Заменили кардан и повреждённый поддон коробки передач.",
+    "url": "https://razborbmw.msk.ru/bmw-e70-dvs-n57obrashheniezvuki-iz-pod-dnishha-avto-mashina-ne-edet-defektovkaoborvalo-perednij-kardan-so-storony-razdatki-zadelo-slegka-kpp-probilo-poddon-kppresheniezamena"
+  },
+  {
+    "date": "28 Янв",
+    "title": "BMW E70 N55: ремонт после стука в двигателе",
+    "text": "При дефектовке обнаружили провёрнутый шатунный вкладыш. Отшлифовали коленвал в размер 0,25, заменили шатун и кольца, перебрали ГБЦ и заменили вкладыши, цепи и уплотнения.",
+    "url": "https://razborbmw.msk.ru/bmw-e70-dvs-n55-obrashhenie-stuk-v-dvigatele-defektovka-provernulo-shatunnyj-vkladysh-na-4-shejki-kolenvala-reshenieshlifovka-kolenvala-v-0-25zamena-odnogo-shatunazamena-kolecpereborka-gbcza"
+  },
+  {
+    "date": "28 Янв",
+    "title": "BMW E81 N46: устранение подсоса воздуха",
+    "text": "Проверили компрессию, заменили уплотнения впускного коллектора и форсунок. Восстановили трубку картерных газов, заменили мембрану клапана и промыли дроссель.",
+    "url": "https://razborbmw.msk.ru/bmw-e81-dvs-n46zhalobane-rovnaya-i-ne-stabilnaya-rabota-dvigatelya-chto-sdelalizamer-kompressiisyom-i-ustanovka-vpusknogo-kollektora-zamena-uplotnenijzamena-uplotnenij-fors"
+  },
+  {
+    "date": "7 Окт",
+    "title": "BMW F07 N63: ревизия двигателя",
+    "text": "Проверили двигатель после ошибок VANOS и шины BSD. Заменили вакуумный насос, цепи, вкладыши и уплотнения, выполнили работы с генератором и DME.",
+    "url": "https://razborbmw.msk.ru/bmw-f07-polnyj-privod-obrashhenie-proizvesti-reviziyu-dvs-n63b44a-i-avtomobilya-v-celom-posle-zameny-vanos-predydushhim-xozyainom-mashina-padala-v-avariyu-visela-oshibka-po-bsd-shine-tek-vakuum"
+  },
+  {
+    "date": "7 Окт",
+    "title": "Поступление шатунных вкладышей ACL для N63B44B",
+    "text": "В сервис поступили шатунные вкладыши ACL для двигателя BMW N63B44B.",
+    "url": "https://razborbmw.msk.ru/prishli-ocherednye-shatunnye-vkladyshi-acl-na-motor-bmw-n63b44bremontdvs-remontbmv-kuzovlevo24-razborkabmw-razborbmw-msk-vykupdvs-avtoservisbmw-vykupzapchastej-tradeinmotora-trejdindvs-d"
+  },
+  {
+    "date": "5 Окт",
+    "title": "BMW X1 N47N: техническое обслуживание",
+    "text": "Заменили масло, воздушный, салонный и топливный фильтры, а также фильтр-поддон и масло АКПП.",
+    "url": "https://razborbmw.msk.ru/to-bmw-x1-n47nzamenamasla-vozdushnogo-filtra-filtra-salonatoplivnogo-filtrafiltra-poddona-akpp-i-masla-bmw-remontdvs-remontbmv-razborkabmw-razborbmv-avtoservisbmw-razborbmw-msk-kuzov"
+  }
 ]

@@ -209,7 +209,7 @@ document.addEventListener('click',e=>{
   else if(a.dataset.intent)selectIntent(a.dataset.intent);else start();
 });
 const requestForm = $('.request-form');
-wireMessengers(requestForm,()=>{
+if(requestForm)wireMessengers(requestForm,()=>{
   reset();preferred='';
   const value=requestForm.elements.engine.value.trim();
   const task=requestForm.elements.task.value.trim();
@@ -244,7 +244,11 @@ function renderProducts() {
   const rows=A[group].filter(([n,p,code])=>(!filter.value||code===filter.value)&&(!search||(n+' '+engineLabel(code)).toLowerCase().includes(search)));
   const shown = rows.slice(0,visibleProducts);
   $('#catalog-count').textContent=rows.length?'Показано '+shown.length+' из '+rows.length:'Ничего не найдено';
-  $('.catalog-more').hidden=shown.length>=rows.length;
+  const toggle=$('.catalog-more');
+  toggle.hidden=rows.length<=pageSize;
+  toggle.textContent=visibleProducts>pageSize?'Свернуть':'Развернуть';
+  toggle.setAttribute('aria-expanded',String(visibleProducts>pageSize));
+  toggle.setAttribute('aria-controls','products');
   for(const [name,price,code,image,id,route] of shown){
     const card=make('article','','product');const img=make('img');img.src=({'diesel-timing':'r1.webp','n63-liners':'r2.webp','n55-head-repair':'r3.webp','engine-install':'r4.webp'})[id]||'img/'+image+'.webp';img.alt='';img.loading='lazy';
     card.id='offer-'+id;
@@ -264,7 +268,7 @@ for(const b of $$('[data-group]')) {
   b.setAttribute('aria-pressed',String(b.dataset.group===group));
   b.onclick=()=>{group=b.dataset.group;$$('[data-group]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));filterProducts();};
 }
-$('.catalog-more').onclick=()=>{visibleProducts+=pageSize;renderProducts();};
+$('.catalog-more').onclick=()=>{const collapse=visibleProducts>pageSize;visibleProducts=collapse?pageSize:Infinity;renderProducts();if(collapse)$('#catalog').scrollIntoView({block:'start',behavior:motionPreference.matches?'instant':'smooth'});};
 filter.onchange=filterProducts;$('#filter-text').oninput=filterProducts;renderProducts();
 if(initialItem && location.hash === '#offer-'+initialItem) document.getElementById('offer-'+initialItem)?.scrollIntoView();
 }
@@ -276,7 +280,7 @@ if($('#review-body')&&$('[data-review]')){
   +'<form class="review-form"><label>Ваше имя<input name="name" maxlength="60" required placeholder="Имя" autocomplete="name"></label>'
   +'<fieldset class="rate"><legend>Ваша оценка</legend><div class="stars">'+[5,4,3,2,1].map(n=>'<input type="radio" name="rating" id="rs'+n+'" value="'+n+'" required><label for="rs'+n+'" title="'+n+' из 5" aria-label="'+n+' из 5">★</label>').join('')+'</div></fieldset>'
   +'<label>Какая работа выполнялась и что вам понравилось?<textarea name="text" maxlength="500" rows="4" required placeholder="Напишите, что вам понравилось в работе, сроках или общении"></textarea></label>'
-  +'<label>Когда была выполнена работа?<input type="date" name="date" max="'+today+'" required></label>'
+  +'<label>Когда примерно выполнялась работа?<input type="date" name="date" max="'+today+'" required></label>'
   +'<label class="file-pick">Прикрепить фотографию<input type="file" name="photo" accept="image/*"></label><img class="photo-preview" alt="Выбранное фото" hidden>'
   +'<label class="consent"><input type="checkbox" name="consent" required><span>Согласен на <a href="privacy.html" target="_blank" rel="noopener">обработку персональных данных</a></span></label>'
   +'<p class="demo-review-note">В демо доступен предпросмотр отзыва. Отправка на модерацию подключается на рабочем сайте.</p><button class="btn" type="submit">Предпросмотр отзыва</button></form></div></div>';
@@ -285,8 +289,9 @@ if($('#review-body')&&$('[data-review]')){
   f.elements.photo.onchange=()=>{const file=f.elements.photo.files[0];if(photoUrl)URL.revokeObjectURL(photoUrl);if(file&&file.type.startsWith('image/')){photoUrl=URL.createObjectURL(file);prev.src=photoUrl;prev.hidden=false;}else{photoUrl='';prev.hidden=true;}};
   $('.close-dialog',dlg).onclick=()=>dlg.close();
   dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
-  dlg.addEventListener('close',()=>document.body.classList.remove('modal-open'));
-  $('[data-review]').onclick=()=>{dlg.showModal();document.body.classList.add('modal-open');};
+  let reviewFocus;
+  dlg.addEventListener('close',()=>{document.body.classList.remove('modal-open');reviewFocus?.focus({preventScroll:true});});
+  $('[data-review]').onclick=()=>{reviewFocus=document.activeElement;dlg.showModal();document.body.classList.add('modal-open');};
   f.onsubmit=e=>{e.preventDefault();
     const rating=Number(f.elements.rating.value);
     const nodes=[make('b',f.elements.name.value.trim()),make('span','★'.repeat(rating)+'☆'.repeat(5-rating),'rv-stars')];
@@ -301,12 +306,7 @@ if($('#review-body')&&$('[data-review]')){
 }
 const maxContact = $('[data-max-contact]');
 maxContact.onclick = () => {
-  reset(); openAssistant(); display('Написать в MAX');
-  conversation.append(make('p','Найдите сервис в MAX по рабочему номеру +7 916 701-63-93. Вопрос по машине можно подготовить здесь.'));
-  const openMax = link('Открыть MAX','https://web.max.ru/','secondary');
-  openMax.target='_blank'; openMax.rel='noopener';
-  openMax.onclick=()=>track('messenger_click',{channel:'MAX'});
-  conversation.append(openMax,button('Подготовить вопрос',()=>{preferred='MAX';questions();}));
+  reset(); preferred='MAX'; openAssistant(); questions();
 };
 for(const a of $$('a[href^="https://t.me/+"],a[href^="https://wa.me/"]')){
   a.addEventListener('click',()=>track('messenger_click',{channel:a.hostname==='wa.me'?'WhatsApp':'Telegram'}));

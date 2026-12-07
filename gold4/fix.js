@@ -14,18 +14,4 @@
     document.body.append(bar);
   } else document.documentElement.dataset.cookies = saved;
 
-  const all = document.querySelector('#news-all');
-  if (all) {
-    fetch('news.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject()).then(items => {
-      all.replaceChildren(...items.map((n,index) => {
-        const a = document.createElement('article'); a.className = 'news-card'; a.id='news-'+(index+1);
-        const t = document.createElement('time'); t.textContent = n.date || '';
-        const b = document.createElement('b'); b.textContent = n.title || '';
-        a.append(t, b);
-        if (n.text) { const s = document.createElement('span'); s.textContent = n.text; a.append(s); }
-        const source=document.createElement('a');source.className='news-source';source.textContent='Открыть канал';source.href=n.url||'https://t.me/MRZclub_engine';source.target='_blank';source.rel='noopener';a.append(source);
-        return a;
-      }));
-    }).catch(() => { all.textContent = 'Не удалось загрузить новости. Все публикации – в нашем канале Telegram и MAX.'; });
-  }
 })();
