@@ -249,7 +249,19 @@ function renderProducts() {
   toggle.textContent=visibleProducts>pageSize?'Свернуть':'Развернуть';
   toggle.setAttribute('aria-expanded',String(visibleProducts>pageSize));
   toggle.setAttribute('aria-controls','products');
-  for(const [name,price,code,image,id,route] of shown){
+  // Keep the two Avito accounts visually distinct, including in 'all' mode.
+  const groupedShown=group==='all'?[...shown.filter(x=>x[5]==='parts'),...shown.filter(x=>x[5]!=='parts')]:shown;
+  let lastGroup='';
+  for(const [name,price,code,image,id,route] of groupedShown){
+    const itemGroup=route==='parts'?'parts':'serv';
+    if(itemGroup!==lastGroup){
+      lastGroup=itemGroup;
+      const heading=make('div','','catalog-group-heading');
+      const label=itemGroup==='parts'?'Запчасти':'Услуги';
+      const account=link('Все объявления на Авито ↗',itemGroup==='parts'?'https://www.avito.ru/user/81631be4df98262c27509e972acbbbc2/profile':'https://www.avito.ru/brands/razborbmw.msk');
+      account.target='_blank';account.rel='noopener';account.setAttribute('aria-label',label+': все объявления на Авито');
+      heading.append(make('h3',label),account);target.append(heading);
+    }
     const card=make('article','','product');const img=make('img');img.src=({'diesel-timing':'r1.webp','n63-liners':'r2.webp','n55-head-repair':'r3.webp','engine-install':'r4.webp'})[id]||'img/'+image+'.webp';img.alt='';img.loading='lazy';
     card.id='offer-'+id;
     const inner=make('div');const ask=button('Задать вопрос',()=>{
@@ -268,6 +280,11 @@ for(const b of $$('[data-group]')) {
   b.setAttribute('aria-pressed',String(b.dataset.group===group));
   b.onclick=()=>{group=b.dataset.group;$$('[data-group]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));filterProducts();};
 }
+for(const a of $$('[data-catalog-group]')) a.addEventListener('click',()=>{
+  group=a.dataset.catalogGroup;
+  $$('[data-group]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.group===group)));
+  filter.value='';$('#filter-text').value='';filterProducts();
+});
 $('.catalog-more').onclick=()=>{const collapse=visibleProducts>pageSize;visibleProducts=collapse?pageSize:Infinity;renderProducts();if(collapse)$('#catalog').scrollIntoView({block:'start',behavior:motionPreference.matches?'instant':'smooth'});};
 filter.onchange=filterProducts;$('#filter-text').oninput=filterProducts;renderProducts();
 if(initialItem && location.hash === '#offer-'+initialItem) document.getElementById('offer-'+initialItem)?.scrollIntoView();

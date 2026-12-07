@@ -127,3 +127,44 @@ body .quick-contact>.mobile-menu-quick{display:none!important}
  body .pay-logos svg{max-width:100%}
  body .foot-links>a{font-size:13px;padding:8px 0;min-height:44px}
 }
+
+/* Follow-up: explicit card links, grouped Avito offers, framed news, source bank logos. */
+.direction-group + .direction-group{margin-top:38px}
+.direction-group-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;border-top:1px solid #c9d2da;padding-top:22px}
+.direction-group-head h3{margin:0;font-size:26px;line-height:1.2;color:#17232d}
+.direction-group-head>a{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:#1768bc;font-size:14px;text-underline-offset:4px}
+.direction-card h3 a{color:inherit;text-decoration:none}
+.direction-card h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.direction-card .direction-go{align-items:center;min-height:44px;padding:10px 12px;border:1px solid #b5c8d8;border-radius:7px;text-decoration:none}
+.direction-card.dark .direction-go{border-color:#5d7182}
+.direction-card .direction-go:hover{background:#1768bc;color:#fff;border-color:#1768bc}
+.direction-card a:focus-visible{outline:3px solid #1c69d4;outline-offset:4px}
+.direction-card::before{pointer-events:none}
+body .direction-card:last-child{grid-column:auto}
+body #dirs{padding-bottom:0}
+body #dirs>#catalog{margin-top:42px;padding-top:38px;border-top:1px solid #d5dde4;background:#101820;color:#fff}
+body #dirs>#catalog h2{color:#fff}
+body #dirs>#catalog .section-lead{color:#b4c0ca}
+body #products .catalog-group-heading{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0 2px;border-top:1px solid #7d8c9a55}
+body #products .catalog-group-heading h3{margin:0;font-size:26px;color:inherit}
+body #products .catalog-group-heading>a{width:auto;min-height:44px;color:inherit;font-size:14px;text-underline-offset:4px}
+body #news-list,body #news-all{gap:20px}
+body #news-list .news-card,body #news-all .news-card{border:1px solid #c6d1db;border-radius:16px;background:#fff;padding:24px;box-shadow:0 6px 20px #132a3c08;min-width:0}
+body #news-list .news-card{min-height:170px}
+body #news-list .news-card:hover,body #news-all .news-card:hover{border-color:#6d9fc7;box-shadow:0 10px 24px #132a3c14}
+body .pay-logos{display:grid;grid-template-columns:1fr;gap:10px;width:100%;max-width:210px}
+body .pay-logos>a{position:relative;display:flex;justify-content:center;align-items:center;width:100%;max-width:none;min-height:66px;padding:16px 12px;border:1px solid #d4dde5;border-radius:14px;background:#fff;box-shadow:0 4px 12px #172b3b08;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+body .pay-logos>a:hover{background:#fff;border-color:#7ea7c8;box-shadow:0 7px 18px #172b3b16}
+body .pay-logos img{display:block;width:100%;max-width:180px;height:auto;object-fit:contain;border-radius:4px}
+@media(max-width:700px){
+ .direction-group-head{align-items:flex-start;flex-direction:column;gap:4px}
+ .direction-group-head h3{font-size:24px}
+ body #products .catalog-group-heading{align-items:flex-start;flex-direction:column;gap:2px}
+ body #news-list .news-card,body #news-all .news-card{padding:22px}
+ body .pay-logos{grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px}
+ body .pay-logos>a{width:100%;min-height:64px;padding:14px 10px}
+}
+
+body #dirs>#catalog .catalog-subtitle,body #dirs>#catalog .overline{color:#a7d2fc}
+body #dirs>#catalog .catalog-subtitle a:hover{color:#fff}
+
