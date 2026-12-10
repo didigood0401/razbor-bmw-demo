@@ -212,13 +212,13 @@ body #contacts{padding-block:clamp(44px,5vw,64px)}
 @media(max-width:1000px){body .direction-grid .direction-card:last-child{grid-column:auto}}
 
 body #steps.video-process{background:#f5f5f4;color:#161d22;padding:84px 0 90px}
-/* Стык «Шесть шагов» -> «Не покупайте кота в мешке»: одна кривая (smootherstep) через обе секции, граница без скачка, едва заметный золотистый тон в середине */
+/* Стык «Шесть шагов» -> «Не покупайте кота в мешке»: светлый фон равномерно темнеет на 220px и заканчивается цветом #141619, с него же начинается следующий блок */
 body #steps.video-process::after{background:
+ linear-gradient(180deg,rgba(20,22,25,0) calc(100% - 220px),#141619 100%),
  linear-gradient(180deg,#f5f5f4 0,rgba(245,245,244,0) 150px),
- linear-gradient(180deg,rgba(197,206,211,0) calc(100% - 300px),rgba(197,206,211,0.112) calc(100% - 275px),rgba(196,205,210,0.376) calc(100% - 250px),rgba(194,202,207,0.684) calc(100% - 225px),rgba(190,198,201,0.926) calc(100% - 200px),rgba(184,192,194,1) calc(100% - 175px),rgba(177,183,184,1) calc(100% - 150px),rgba(167,173,172,1) calc(100% - 125px),rgba(156,160,158,1) calc(100% - 100px),rgba(143,146,143,1) calc(100% - 75px),rgba(129,131,127,1) calc(100% - 50px),rgba(114,116,111,1) calc(100% - 25px),rgba(99,100,95,1) 100%),
  linear-gradient(180deg,rgba(238,243,248,.68),rgba(232,239,246,.58)),
  url(img/process-head.jpg) center/cover no-repeat;transform:none}
-body .inspection{--z:clamp(150px,16vw,230px);padding-block:clamp(110px,13vw,190px) clamp(56px,6vw,84px);background:
- linear-gradient(180deg,rgba(99,100,95,1) calc(var(--z)*0),rgba(86,87,83,1) calc(var(--z)*0.083),rgba(74,75,71,1) calc(var(--z)*0.167),rgba(63,64,61,1) calc(var(--z)*0.25),rgba(53,54,52,1) calc(var(--z)*0.333),rgba(44,45,44,1) calc(var(--z)*0.417),rgba(36,37,38,0.977) calc(var(--z)*0.5),rgba(30,32,33,0.852) calc(var(--z)*0.583),rgba(25,27,29,0.657) calc(var(--z)*0.667),rgba(22,24,27,0.432) calc(var(--z)*0.75),rgba(21,23,26,0.22) calc(var(--z)*0.833),rgba(20,22,25,0.062) calc(var(--z)*0.917),rgba(20,22,25,0) calc(var(--z)*1)),
+body .inspection{padding-block:clamp(110px,13vw,190px) clamp(56px,6vw,84px);background:
+ linear-gradient(180deg,#141619 0,rgba(20,22,25,0) 100px),
  linear-gradient(90deg,rgba(20,22,25,.95),rgba(20,22,25,.72) 55%,rgba(20,22,25,.3)),
  url(r2.webp) center/cover no-repeat}
