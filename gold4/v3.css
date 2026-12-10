@@ -177,3 +177,9 @@ dialog.qr-dialog[open]{position:fixed;inset:0;margin:auto;width:min(420px,calc(1
 .v3-toast{position:fixed;left:50%;bottom:28px;z-index:90;max-width:min(440px,calc(100vw - 28px));padding:14px 20px;border-radius:14px;background:#0e1319;color:#fff;font:500 14px/1.45 var(--bf);box-shadow:0 18px 44px -10px #000c;border:1px solid rgba(255,198,41,.5);transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:opacity .3s,transform .35s cubic-bezier(.22,1,.36,1)}
 .v3-toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:700px){.v3-toast{bottom:92px}}
+/* news: нативная полоса прокрутки как в «Нам доверяют моторы» */
+body #news-list{scrollbar-width:thin!important;scrollbar-color:#9fb0c0 transparent;padding-bottom:18px!important}
+body #news-list::-webkit-scrollbar{display:block!important;height:8px}
+body #news-list::-webkit-scrollbar-thumb{background:#9fb0c0;border-radius:6px}
+.news-bar{display:none!important}
+

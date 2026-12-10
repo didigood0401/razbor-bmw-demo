@@ -76,15 +76,14 @@
       if (Math.abs(dy) > 4) scrollBy({ top: dy, behavior: reduce ? 'auto' : 'smooth' });
     }, reduce ? 0 : 520);
   }
-  // впервые попав в поле зрения, блок сам показывает первый шаг, если пользователь ещё ничего не трогал
+  // когда блок ушёл из поля зрения, все шаги закрываются и счётчик сбрасывается
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => {
-      if (es.some(e => e.isIntersecting)) {
-        io.disconnect();
-        if (!touched && current < 0) { current = 0; furthest = 0; paint(); }
+    const sec = document.querySelector('#steps') || list;
+    new IntersectionObserver(es => {
+      if (es.some(e => !e.isIntersecting) && (current >= 0 || furthest >= 0)) {
+        clearTimeout(timer); current = -1; furthest = -1; paint();
       }
-    }, { threshold: .45 });
-    io.observe(list);
+    }, { threshold: 0 }).observe(sec);
   }
   // переход по ссылке вида #step-3
   const m = /^#step-([1-6])$/.exec(location.hash);
@@ -95,6 +94,10 @@
 (() => {
   const list = document.querySelector('#news-list');
   if (!list) return;
+  // новые сверху: сортировка по дате по убыванию (устойчивая)
+  const MON = ['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+  const key = c => { const t = (c.querySelector('time')?.textContent || '').trim().toLowerCase().split(/\s+/); const m = MON.findIndex(x => (t[1] || '').startsWith(x)); return m < 0 ? -1 : m * 40 + (parseInt(t[0], 10) || 0); };
+  [...list.querySelectorAll('.news-card')].map((c, i) => [c, i]).sort((x, y) => key(y[0]) - key(x[0]) || x[1] - y[1]).forEach(([c]) => list.append(c));
   const box = document.createElement('div'); box.className = 'news-carousel';
   list.parentNode.insertBefore(box, list); box.append(list);
   const mk = (cls, label, txt) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.setAttribute('aria-label', label); b.innerHTML = txt; return b; };
