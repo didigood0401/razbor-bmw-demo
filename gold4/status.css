@@ -106,7 +106,7 @@ h1,h2{letter-spacing:-.03em}
 .mast .wrap{min-height:68px!important}
 .mast nav{margin-left:auto}
 .mast nav a{font-weight:400!important;letter-spacing:.02em;color:#dfe7ee!important;border-radius:0!important;background:none!important;position:relative}
-.mast nav a:hover,.mast nav a.current{color:#fff!important;background:none!important;box-shadow:inset 0 -1px 0 #fff}
+.mast nav a:hover{color:#fff!important;background:none!important;box-shadow:inset 0 -1px 0 #fff}
 .menu-toggle{margin-left:auto}
 .tb-addr span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tb-addr{min-width:0;max-width:100%}

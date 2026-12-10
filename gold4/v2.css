@@ -42,7 +42,6 @@ button.secondary,.secondary{font:700 15px var(--hf);border-radius:10px;min-heigh
 .mast nav{gap:4px!important;margin-left:auto}
 .mast nav a{font:700 16px/1 var(--hf)!important;letter-spacing:.005em;color:#fff!important;padding:13px 16px!important;border-radius:10px!important;text-shadow:0 1px 10px #000c;background:none!important;box-shadow:none!important;transition:background .2s}
 .mast nav a:hover{background:#ffffff26!important;box-shadow:none!important}
-.mast nav a.current{background:#1c69d4!important;box-shadow:none!important}
 @media(max-width:1180px){.mast nav a{font-size:15px!important;padding:11px 10px!important}}
 @media(max-width:850px){.mast.is-open nav{background:#0b0f14;border-radius:12px;padding:8px!important}.mast nav a{font-size:17px!important}}
 
