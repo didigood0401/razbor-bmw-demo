@@ -35,3 +35,12 @@
     head.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
   });
 })();
+// Круглая кнопка «Оставить отзыв»: жёлтый шар с белой звездой, подсказка с пятью звёздами
+(() => {
+  const btn = document.querySelector('.review-quick');
+  if (!btn) return;
+  btn.innerHTML = '<svg class="rq-ball" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="rq-g" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#ffe27a"/><stop offset=".55" stop-color="#ffc629"/><stop offset="1" stop-color="#eb9f00"/></radialGradient></defs><circle cx="24" cy="24" r="23" fill="url(#rq-g)"/><circle cx="24" cy="24" r="22.2" fill="none" stroke="#fff" stroke-opacity=".55"/><path d="m24 9.500 4.300 9 9.700 1.200-7.100 6.800 1.800 9.700L24 31.300l-8.700 4.900 1.800-9.700L10 19.700l9.700-1.200Z" fill="#fff" stroke="#c98100" stroke-opacity=".5" stroke-width="1" stroke-linejoin="round"/></svg>'
+    + '<b class="rq-tip"><span class="rq-long">Оставить отзыв</span><span class="rq-short">Отзыв</span><span class="rq-stars"><s>★</s><s>★</s><s>★</s><s>★</s><s>★</s></span></b>';
+  btn.setAttribute('aria-label', 'Оставить отзыв: оценка от 1 до 5 звёзд');
+  btn.title = 'Оставить отзыв: поставьте оценку от 1 до 5 звёзд';
+})();

@@ -6,13 +6,35 @@ body .eng .eact strong{font:600 12.5px/1.25 var(--bf)!important;letter-spacing:0
 @media(max-width:400px){body .eng .eact b{font-size:clamp(11px,3.6vw,14px)!important}body .engine-actions #erebuilt b{font-size:clamp(10px,3.2vw,12.5px)!important}body .eng .eact strong{font-size:11px!important}}
 body .eng .eact:hover strong,body .eng .eact:focus-visible strong{color:#e6f0ff!important}
 
-/* 2. Круглая кнопка «Отзыв» (звезда) справа внизу – жёлтая */
-.review-quick circle{fill:#ffc629}
-.review-quick path{fill:#1b1405}
-@media(min-width:701px){body .quick-contact .review-quick{background:#ffc629!important;color:#1b1405!important;box-shadow:0 10px 24px -8px #c98f0a!important}body .quick-contact .review-quick:hover{background:#ffd75a!important}}
-body .quick-contact .review-quick b{color:inherit}
-@media(max-width:700px){body .quick-contact .review-quick b{color:#ffc629!important}}
-
+/* 2. Кнопка «Оставить отзыв» (круглая, жёлтый шар с белой звездой, подсказка с пятью звёздами) */
+body .quick-contact>.review-quick{background:none!important;border-radius:50%!important;box-shadow:none!important;outline:0!important;overflow:visible!important;color:#fff}
+.review-quick .rq-ball{display:block;width:58px;height:58px;filter:drop-shadow(0 8px 14px rgba(160,105,0,.55))}
+.review-quick .rq-short{display:none}
+.review-quick .rq-long,.review-quick .rq-short,.review-quick .rq-stars{width:auto!important;white-space:nowrap}
+.review-quick .rq-stars{display:flex;gap:2px}
+.review-quick .rq-stars s{text-decoration:none;color:#46525f;font-size:16px;line-height:1;transition:color .25s,transform .25s}
+@media(min-width:701px){
+ body .quick-contact>.review-quick{position:relative}
+ body .quick-contact>.review-quick::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #ffc629;opacity:0;pointer-events:none;animation:rq-pulse 2.8s ease-out infinite}
+ body .quick-contact>*>b.rq-tip{display:flex!important;align-items:center;gap:12px;right:72px;padding:9px 16px!important;border-radius:999px!important;background:#0e1319!important;border:1px solid rgba(255,198,41,.55);box-shadow:0 10px 26px -8px #000a;transform:translate(10px,-50%)!important;transition:opacity .2s,transform .25s cubic-bezier(.22,1,.36,1)!important}
+ body .quick-contact>.review-quick:hover>b.rq-tip,body .quick-contact>.review-quick:focus-visible>b.rq-tip{opacity:1;transform:translate(0,-50%)!important}
+ .review-quick .rq-long{font:600 13.5px/1 var(--bf);color:#fff}
+ .review-quick:hover .rq-stars s,.review-quick:focus-visible .rq-stars s{color:#ffc629;transform:scale(1.18)}
+ .review-quick:hover .rq-stars s:nth-child(2),.review-quick:focus-visible .rq-stars s:nth-child(2){transition-delay:.09s}
+ .review-quick:hover .rq-stars s:nth-child(3),.review-quick:focus-visible .rq-stars s:nth-child(3){transition-delay:.18s}
+ .review-quick:hover .rq-stars s:nth-child(4),.review-quick:focus-visible .rq-stars s:nth-child(4){transition-delay:.27s}
+ .review-quick:hover .rq-stars s:nth-child(5),.review-quick:focus-visible .rq-stars s:nth-child(5){transition-delay:.36s}
+ .review-quick:hover .rq-ball{animation:rq-wiggle .6s ease}
+}
+@keyframes rq-pulse{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(1.55);opacity:0}}
+@keyframes rq-wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-12deg) scale(1.08)}60%{transform:rotate(8deg) scale(1.08)}}
+@media(max-width:700px){
+ .review-quick .rq-ball{width:27px;height:27px;margin:0 auto;filter:none}
+ .review-quick .rq-long,.review-quick .rq-stars{display:none}
+ .review-quick .rq-short{display:inline}
+ body .quick-contact .review-quick b{color:#ffc629!important}
+}
+@media(prefers-reduced-motion:reduce){body .quick-contact>.review-quick::before,.review-quick:hover .rq-ball{animation:none!important}}
 /* 3. «Как мы работаем»: фото на фоне, шаги-аккордеон */
 body #steps.video-process{position:relative;isolation:isolate;overflow:hidden;background:#0b1626}
 body #steps.video-process::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(260deg,rgba(7,18,33,.82) 0%,rgba(9,22,40,.55) 42%,rgba(9,22,40,.22) 100%),radial-gradient(60% 80% at 15% 20%,rgba(255,198,41,.14),transparent 70%),url(img/n63.webp) center/cover no-repeat;transform:scaleX(-1)}
