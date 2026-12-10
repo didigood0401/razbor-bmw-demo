@@ -1,0 +1,49 @@
+/* Site footer: payment rows, messenger icons, QR dialog, toast. Shared by all pages. */
+/* 5. Подвал: оплата */
+.pay-methods{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:340px}
+.pay-row{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02));color:#fff;text-decoration:none;transition:border-color .25s,transform .25s,background .25s}
+a.pay-row:hover{border-color:rgba(255,198,41,.7);transform:translateY(-2px);background:linear-gradient(135deg,rgba(255,198,41,.14),rgba(255,255,255,.03));text-decoration:none!important}
+.pay-ico{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:12px;background:#fff;color:#0d1117;box-shadow:0 6px 16px -8px #000}
+.pay-ico svg{width:26px;height:26px}
+.pay-txt{display:grid;gap:2px}
+.pay-txt b{font:700 16px/1.2 var(--hf);color:#fff}
+.pay-txt small{font:400 12.5px/1.3 var(--bf);color:#9fb3c6}
+.pay-arrow{margin-left:auto;color:#ffc629;font-size:18px}
+/* Подвал: мессенджеры и оплата */
+body .foot-msg{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+body .foot-msg a{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;transition:transform .2s,box-shadow .2s}
+body .foot-msg a:hover{transform:translateY(-2px) scale(1.07);box-shadow:0 8px 20px -6px #000}
+body .foot-msg a .msg-ico{width:44px;height:44px}
+button.pay-row{width:100%;font:inherit;text-align:left;cursor:pointer}
+button.pay-row:hover{border-color:rgba(255,198,41,.7);transform:translateY(-2px);background:linear-gradient(135deg,rgba(255,198,41,.14),rgba(255,255,255,.03))}
+button.pay-row:focus-visible,a.pay-row:focus-visible{outline:3px solid #ffc629;outline-offset:3px}
+
+/* Окно QR-оплаты */
+dialog.qr-dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;overflow:visible}
+dialog.qr-dialog::backdrop{background:rgba(5,8,13,.78);backdrop-filter:blur(4px)}
+dialog.qr-dialog[open]{position:fixed;inset:0;margin:auto;width:min(420px,calc(100vw - 24px));height:fit-content;animation:qr-in .32s cubic-bezier(.22,1,.36,1)}
+@keyframes qr-in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.qr-card{position:relative;padding:28px 26px 24px;border-radius:22px;background:#fff;color:#10202e;text-align:center;box-shadow:0 40px 90px -20px #000}
+.qr-card::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-radius:22px 22px 0 0;background:linear-gradient(90deg,#81c4ff 0 33%,#16588e 33% 66%,#e7222e 66%)}
+.qr-x{position:absolute;right:14px;top:14px;width:40px;height:40px;border:0;border-radius:50%;background:#eef2f6;color:#10202e;font:400 26px/1 var(--bf);cursor:pointer}
+.qr-x:hover{background:#ffc629}
+.qr-eyebrow{display:block;font:700 12px var(--hf);letter-spacing:.14em;text-transform:uppercase;color:#a8780a;margin-bottom:6px}
+.qr-card h2{font-size:25px;margin:0 0 16px;letter-spacing:-.03em;color:#10202e}
+.qr-frame{position:relative;display:inline-block;padding:14px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px #dbe3ea,0 16px 34px -16px #0a1a2e66}
+.qr-frame img{display:block;width:min(248px,62vw);height:auto;aspect-ratio:1}
+.qr-corner{position:absolute;width:26px;height:26px;border:4px solid #ffc629}
+.qr-corner.a{left:-6px;top:-6px;border-right:0;border-bottom:0;border-radius:12px 0 0 0}.qr-corner.b{right:-6px;top:-6px;border-left:0;border-bottom:0;border-radius:0 12px 0 0}
+.qr-corner.c{left:-6px;bottom:-6px;border-right:0;border-top:0;border-radius:0 0 0 12px}.qr-corner.d{right:-6px;bottom:-6px;border-left:0;border-top:0;border-radius:0 0 12px 0}
+.qr-steps{list-style:none;counter-reset:q;display:grid;gap:8px;margin:18px 0 12px;padding:0;text-align:left}
+.qr-steps li{counter-increment:q;display:flex;align-items:center;gap:12px;font:500 14px/1.35 var(--bf);color:#3a4b5c}
+.qr-steps li::before{content:counter(q);flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#ffc629;color:#1b1405;font:700 13px var(--hf)}
+.qr-note{margin:0 0 16px;font:400 12px/1.45 var(--bf);color:#6a7b8b}
+.qr-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.qr-save,.qr-close{min-height:46px;padding:11px 22px;border-radius:999px;font:700 14px var(--bf);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.qr-save{background:#10202e;color:#fff;border:1px solid #10202e}.qr-save:hover{background:#ffc629;border-color:#ffc629;color:#1b1405}
+.qr-close{background:transparent;color:#10202e;border:1px solid #b9c4cf}.qr-close:hover{border-color:#10202e}
+
+/* Всплывающая подсказка */
+.v3-toast{position:fixed;left:50%;bottom:28px;z-index:90;max-width:min(440px,calc(100vw - 28px));padding:14px 20px;border-radius:14px;background:#0e1319;color:#fff;font:500 14px/1.45 var(--bf);box-shadow:0 18px 44px -10px #000c;border:1px solid rgba(255,198,41,.5);transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:opacity .3s,transform .35s cubic-bezier(.22,1,.36,1)}
+.v3-toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){.v3-toast{bottom:92px}}
