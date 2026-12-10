@@ -1,0 +1,46 @@
+/* parts.html: interaction feedback layer (hover / press / focus / touch / page transition). Visual feedback only. */
+:root{--ix-ease:cubic-bezier(.22,1,.36,1);--ix-t:.28s}
+html{-webkit-tap-highlight-color:transparent}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:.32s;animation-timing-function:var(--ix-ease)}
+
+/* base: soft transitions for everything clickable (zero specificity, existing transitions win) */
+:where(a,button,summary,select,input,.pay-row,.scope-cards li,.workrow>a,.source-related a,.related a){transition:color var(--ix-t) var(--ix-ease),background-color var(--ix-t) var(--ix-ease),border-color var(--ix-t) var(--ix-ease),box-shadow var(--ix-t) var(--ix-ease),transform var(--ix-t) var(--ix-ease),opacity var(--ix-t) var(--ix-ease)}
+:where(a,button,summary,.menu-toggle){touch-action:manipulation}
+:where(select,input[type=search]):focus-visible{outline:2px solid #1c69d4;outline-offset:2px;border-color:#1c69d4}
+
+/* press feedback */
+.mini-links a:active,.mini-links button:active,.switch button:active,.catalog-more:active,body .product button:active,body #products .product a:active,.related a:active,.source-related a:active,.tb-chip:active,.tb-phone:active,.quick-contact>a:active,.quick-contact>button:active,.pay-row:active{transform:scale(.97);transition-duration:.12s}
+.menu-toggle:active{transform:scale(.95);transition-duration:.12s}
+.mast nav a:active{opacity:.7;transition-duration:.12s}
+.workrow>a:active,.scope-cards li:active{transform:translateY(-1px) scale(.995);transition-duration:.12s}
+
+@media(hover:hover){
+ .crumb:hover{color:#fff;transform:translateX(-3px)}
+ .mini-links a:hover,.mini-links button:hover{transform:translateY(-2px);box-shadow:0 10px 22px -12px #000c;filter:brightness(1.08)}
+ .tb-chip:hover,.tb-phone:hover{transform:translateY(-1px);filter:brightness(1.12)}
+ .scope-cards li:hover{transform:translateY(-4px);box-shadow:0 22px 40px -24px rgba(16,32,46,.45)}
+ .related a:hover,.source-related a:hover{transform:translateY(-2px);border-color:#1c69d4;box-shadow:0 12px 24px -16px rgba(16,32,46,.5)}
+ .workrow>a:hover{transform:translateY(-4px);box-shadow:0 24px 44px -24px rgba(16,32,46,.55)}
+ .headline>a:hover{letter-spacing:.01em}
+ .catalog-note:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+ .switch button:not([aria-pressed=true]):hover{transform:translateY(-1px)}
+ .catalog-more:hover{transform:translateY(-2px);box-shadow:0 14px 28px -14px #1c69d480}
+ .pay-row:hover{box-shadow:0 14px 28px -16px #000}
+ .site-foot a:not(.pay-row):hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+}
+
+/* touch: comfortable targets, no sticky hover, quick tap response */
+@media(hover:none){
+ .mini-links a:active,.mini-links button:active,.related a:active,.source-related a:active{background:#ffffff1f}
+}
+@media(max-width:700px){
+ .mini-links a,.mini-links button,.related a,.source-related a,.switch button,.catalog-note{min-height:44px}
+ .menu-toggle{min-width:44px;min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition-duration:.01ms!important}
+ .crumb:hover,.mini-links a:hover,.mini-links button:hover,.scope-cards li:hover,.related a:hover,.source-related a:hover,.workrow>a:hover,.catalog-more:hover{transform:none}
+ ::view-transition-group(root){animation:none}
+}
