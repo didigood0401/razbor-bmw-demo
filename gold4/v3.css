@@ -235,7 +235,3 @@ body #catalog .catalog-subtitle{margin:var(--lead-gap) 0 0}
 body #catalog .section-lead{margin:8px 0 var(--block-gap)}
 body :is(#works,#news) .headline{margin-bottom:var(--block-gap)}
 body #dirs .direction-head{margin-bottom:var(--block-gap)}
-
-body :is(#dirs,#catalog,#works,#news,#reviews,#faq,#request,#contacts){padding-block:var(--sec-y)}
-body #steps.video-process{padding-top:var(--sec-y)}
-body .inspection{padding-bottom:var(--sec-y)}
