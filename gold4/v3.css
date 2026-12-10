@@ -228,3 +228,27 @@ body #steps.video-process::after{background:
  linear-gradient(180deg,rgba(238,243,248,.68),rgba(232,239,246,.58)),
  url(img/process-head.jpg) center/cover no-repeat}
 body .inspection{background:linear-gradient(180deg,#d3dbe1 0,rgba(211,219,225,.55) 90px,rgba(211,219,225,0) 300px),linear-gradient(90deg,rgba(20,22,25,.95),rgba(20,22,25,.72) 55%,rgba(20,22,25,.3)),url(r2.webp) center/cover no-repeat;padding-block:clamp(110px,13vw,190px) clamp(56px,6vw,84px)}
+
+/* v17: премиальный перетекающий стык «Шесть шагов» -> «Не покупайте кота в мешке» */
+body #steps.video-process::after{background:
+ linear-gradient(180deg,#f5f5f4 0,rgba(245,245,244,0) 150px),
+ linear-gradient(180deg,rgba(211,219,225,0) calc(100% - 180px),rgba(211,219,225,0.043) calc(100% - 158px),rgba(211,219,225,0.156) calc(100% - 135px),rgba(211,219,225,0.316) calc(100% - 112px),rgba(211,219,225,0.5) calc(100% - 90px),rgba(211,219,225,0.684) calc(100% - 68px),rgba(211,219,225,0.844) calc(100% - 45px),rgba(211,219,225,0.957) calc(100% - 22px),rgba(211,219,225,1) calc(100% - 0px)),
+ linear-gradient(180deg,rgba(238,243,248,.68),rgba(232,239,246,.58)),
+ url(img/process-head.jpg) center/cover no-repeat}
+body .inspection{--z:clamp(120px,14vw,200px);background:
+ radial-gradient(ellipse 62% calc(var(--z)*1.15) at 50% calc(var(--z)*.78),rgba(255,198,41,.15),rgba(255,198,41,.05) 55%,rgba(255,198,41,0) 100%),
+ linear-gradient(180deg,rgba(211,219,225,1) calc(var(--z)*0),rgba(206,214,220,0.972) calc(var(--z)*0.1),rgba(193,201,208,0.896) calc(var(--z)*0.2),rgba(173,182,190,0.784) calc(var(--z)*0.3),rgba(149,159,168,0.648) calc(var(--z)*0.4),rgba(124,134,144,0.5) calc(var(--z)*0.5),rgba(98,108,119,0.352) calc(var(--z)*0.6),rgba(74,85,97,0.216) calc(var(--z)*0.7),rgba(54,66,79,0.104) calc(var(--z)*0.8),rgba(41,53,67,0.028) calc(var(--z)*0.9),rgba(36,48,62,0) calc(var(--z)*1)),
+ linear-gradient(90deg,rgba(20,22,25,.95),rgba(20,22,25,.72) 55%,rgba(20,22,25,.3)),
+ url(r2.webp) center/cover no-repeat}
+
+/* v18: стык длиннее и мягче: светлый тон плавно уходит в стальной, затем в тёмный */
+body #steps.video-process::after{background:
+ linear-gradient(180deg,#f5f5f4 0,rgba(245,245,244,0) 150px),
+ linear-gradient(180deg,rgba(146,159,172,0) calc(100% - 280px),rgba(146,159,172,0.028) calc(100% - 252px),rgba(146,159,172,0.104) calc(100% - 224px),rgba(146,159,172,0.216) calc(100% - 196px),rgba(146,159,172,0.352) calc(100% - 168px),rgba(146,159,172,0.5) calc(100% - 140px),rgba(146,159,172,0.648) calc(100% - 112px),rgba(146,159,172,0.784) calc(100% - 84px),rgba(146,159,172,0.896) calc(100% - 56px),rgba(146,159,172,0.972) calc(100% - 28px),rgba(146,159,172,1) calc(100% - 0px)),
+ linear-gradient(180deg,rgba(238,243,248,.68),rgba(232,239,246,.58)),
+ url(img/process-head.jpg) center/cover no-repeat}
+body .inspection{--z:clamp(150px,16vw,230px);background:
+ radial-gradient(ellipse 62% calc(var(--z)*1.2) at 50% calc(var(--z)*.8),rgba(255,198,41,.15),rgba(255,198,41,.05) 55%,rgba(255,198,41,0) 100%),
+ linear-gradient(180deg,rgba(146,159,172,1) calc(var(--z)*0),rgba(143,156,169,0.972) calc(var(--z)*0.1),rgba(135,147,161,0.896) calc(var(--z)*0.2),rgba(122,135,148,0.784) calc(var(--z)*0.3),rgba(107,120,133,0.648) calc(var(--z)*0.4),rgba(91,104,117,0.5) calc(var(--z)*0.5),rgba(75,87,101,0.352) calc(var(--z)*0.6),rgba(60,72,86,0.216) calc(var(--z)*0.7),rgba(47,60,73,0.104) calc(var(--z)*0.8),rgba(39,51,65,0.028) calc(var(--z)*0.9),rgba(36,48,62,0) calc(var(--z)*1)),
+ linear-gradient(90deg,rgba(20,22,25,.95),rgba(20,22,25,.72) 55%,rgba(20,22,25,.3)),
+ url(r2.webp) center/cover no-repeat}
