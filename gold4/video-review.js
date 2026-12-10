@@ -3,7 +3,7 @@
   const steps=[...document.querySelectorAll('.repair-step')];
   const current=document.querySelector('#process-current');
   const progress=document.querySelector('.process-progress');
-  if(steps.length){
+  if(steps.length&&!document.querySelector('.repair-steps[data-accordion]')){
     let ticking=false;
     const update=()=>{ticking=false;const midpoint=innerHeight*.55;let active=0;steps.forEach((s,i)=>{if(s.getBoundingClientRect().top<midpoint)active=i;});steps.forEach((s,i)=>s.classList.toggle('active',i===active));current.textContent=String(active+1).padStart(2,'0');progress.style.setProperty('--progress',(active+1)/steps.length);};
     addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});addEventListener('resize',update);update();

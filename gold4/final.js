@@ -269,7 +269,7 @@ function renderProducts() {
       const url=new URL(sourceUrl());url.search='';url.searchParams.set('item',id);url.hash=card.id;
       itemUrl=url.href;questions();
     },'');
-    const avito=link('Аккаунт Авито',route==='parts'?'https://www.avito.ru/user/81631be4df98262c27509e972acbbbc2/profile':'https://www.avito.ru/brands/razborbmw.msk');avito.target='_blank';avito.rel='noopener';
+    const avito=link('Перейти в магазин',route==='parts'?'https://www.avito.ru/user/81631be4df98262c27509e972acbbbc2/profile':'https://www.avito.ru/brands/razborbmw.msk');avito.target='_blank';avito.rel='noopener';
     avito.onclick=()=>track('avito_click',{item:id});
     inner.append(make('small',(route==='parts'?'Разбор BMW · запчасти':'RazborBMW.msk · услуги')+' · '+engineLabel(code)),make('h3',name),make('b',price),ask);inner.append(avito);card.append(img,inner);target.append(card);
   }
