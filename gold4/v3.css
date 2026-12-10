@@ -212,7 +212,7 @@ body #contacts{padding-block:clamp(44px,5vw,64px)}
 body #steps.video-process{background:#f5f5f4;color:#161d22;padding:84px 0 90px}
 /* Стык «Шесть шагов» -> «Не покупайте кота в мешке»: светлый фон плавно темнеет на 240px и заканчивается цветом #141619, с него же начинается следующий блок */
 body #steps.video-process::after{background:
- linear-gradient(180deg,rgba(20,22,25,0) calc(100% - 90px),rgba(20,22,25,0.043) calc(100% - 78.75px),rgba(20,22,25,0.156) calc(100% - 67.5px),rgba(20,22,25,0.316) calc(100% - 56.25px),rgba(20,22,25,0.5) calc(100% - 45px),rgba(20,22,25,0.684) calc(100% - 33.75px),rgba(20,22,25,0.844) calc(100% - 22.5px),rgba(20,22,25,0.957) calc(100% - 11.25px),rgba(20,22,25,1) 100%),
+ linear-gradient(180deg,rgba(20,22,25,0) calc(100% - 40px),rgba(20,22,25,0.043) calc(100% - 35px),rgba(20,22,25,0.156) calc(100% - 30px),rgba(20,22,25,0.316) calc(100% - 25px),rgba(20,22,25,0.5) calc(100% - 20px),rgba(20,22,25,0.684) calc(100% - 15px),rgba(20,22,25,0.844) calc(100% - 10px),rgba(20,22,25,0.957) calc(100% - 5px),rgba(20,22,25,1) 100%),
  linear-gradient(180deg,#f5f5f4 0,rgba(245,245,244,0) 150px),
  linear-gradient(180deg,rgba(238,243,248,.68),rgba(232,239,246,.58)),
  url(img/process-head.jpg) center/cover no-repeat;transform:none}
