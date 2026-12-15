@@ -170,7 +170,7 @@ body #steps.video-process::after{background:
 body .inspection{padding-block:clamp(110px,13vw,190px) clamp(56px,6vw,84px);color:#161d22;background:
  linear-gradient(180deg,rgba(245,245,244,1) 0px,rgba(245,245,244,0.9) 33px,rgba(245,245,244,0.65) 77px,rgba(245,245,244,0.35) 132px,rgba(245,245,244,0.12) 180px,rgba(245,245,244,0) 220px),
  linear-gradient(0deg,rgba(245,245,244,1) 0px,rgba(245,245,244,0.9) 24px,rgba(245,245,244,0.65) 56px,rgba(245,245,244,0.35) 96px,rgba(245,245,244,0.12) 131px,rgba(245,245,244,0) 160px),
- linear-gradient(90deg,rgba(245,245,244,.97) 0,rgba(245,245,244,.9) 45%,rgba(245,245,244,.62)),
+ radial-gradient(ellipse 60% 75% at 78% 50%,rgba(28,105,212,.16),rgba(28,105,212,0) 70%),linear-gradient(90deg,rgba(238,242,246,.96) 0,rgba(232,238,244,.88) 36%,rgba(210,221,233,.42) 68%,rgba(196,209,224,.2)),
  url(r2.webp) center/cover no-repeat}
 body .inspection h2{color:#10202e!important}
 body .inspection p{color:#3d4d5b!important}
@@ -197,5 +197,5 @@ body .rb .rb-name{font-size:15px!important;margin-top:6px!important}
 body .rb small{font-size:12px!important}
 body .rb::after{font-size:16px!important;right:16px!important}
 .contact-note{margin:12px 0 24px;max-width:46ch;font-size:15px;line-height:1.55}
-.addr-link{color:inherit;text-decoration:underline;text-decoration-color:#1c69d4;text-underline-offset:4px;text-decoration-thickness:1.5px;transition:color .2s}
+.addr-link{color:inherit;text-decoration:none;transition:color .2s}
 .addr-link:hover{color:#1c69d4}
