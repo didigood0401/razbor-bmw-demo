@@ -167,7 +167,7 @@ body #steps.video-process::after{background:
  linear-gradient(180deg,rgba(245,245,244,0) calc(100% - var(--steps-fade)),rgba(245,245,244,.12) calc(100% - var(--steps-fade) * .82),rgba(245,245,244,.35) calc(100% - var(--steps-fade) * .6),rgba(245,245,244,.65) calc(100% - var(--steps-fade) * .35),rgba(245,245,244,.9) calc(100% - var(--steps-fade) * .15),#f5f5f4 100%),linear-gradient(180deg,#f5f5f4 0,rgba(245,245,244,0) 150px),
  linear-gradient(180deg,rgba(238,243,248,.68),rgba(232,239,246,.58)),
  url(img/process-head.jpg) center/cover no-repeat;transform:none}
-body .inspection{padding-block:clamp(110px,13vw,190px) clamp(56px,6vw,84px);color:#161d22;background:
+body .inspection{padding-block:clamp(100px,11vw,150px);color:#161d22;background:
  linear-gradient(180deg,rgba(245,245,244,1) 0px,rgba(245,245,244,0.9) 33px,rgba(245,245,244,0.65) 77px,rgba(245,245,244,0.35) 132px,rgba(245,245,244,0.12) 180px,rgba(245,245,244,0) 220px),
  linear-gradient(0deg,rgba(245,245,244,1) 0px,rgba(245,245,244,0.9) 24px,rgba(245,245,244,0.65) 56px,rgba(245,245,244,0.35) 96px,rgba(245,245,244,0.12) 131px,rgba(245,245,244,0) 160px),
  radial-gradient(ellipse 60% 75% at 78% 50%,rgba(28,105,212,.16),rgba(28,105,212,0) 70%),linear-gradient(90deg,rgba(238,242,246,.96) 0,rgba(232,238,244,.88) 36%,rgba(210,221,233,.42) 68%,rgba(196,209,224,.2)),
