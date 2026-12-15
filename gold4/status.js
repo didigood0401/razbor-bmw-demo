@@ -13,6 +13,20 @@
     }));
   });
 
+  // Ушли из блока вопросов - раскрытые ответы закрываются (на телефоне и на компьютере)
+  document.querySelectorAll('.faq').forEach(group => {
+    const closeIfLeft = () => {
+      if (!group.querySelector('details[open]')) return;
+      const r = group.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) return; // блок ещё виден
+      const above = r.bottom <= 0, h0 = group.offsetHeight;
+      group.querySelectorAll('details[open]').forEach(d => { d.open = false; });
+      if (above) scrollBy(0, group.offsetHeight - h0); // страница не «прыгает», если блок остался выше экрана
+    };
+    addEventListener('scroll', closeIfLeft, { passive: true });
+    addEventListener('resize', closeIfLeft);
+  });
+
   // Мессенджеры в контактах и подвале: только значки, всё кликабельно
   const callIcon = '<svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#12b34f"/><path fill="#fff" d="M8 7.200c.3-.3.8-.3 1.100.1l1.300 1.800c.2.300.2.700-.1 1l-.7.700a8 8 0 0 0 3.500 3.500l.7-.7c.3-.3.7-.3 1-.1l1.800 1.300c.4.300.4.800.1 1.100l-.8.900c-.5.500-1.200.7-1.900.5C10.100 17.100 6.900 13.900 6.300 10c-.1-.7.100-1.400.6-1.900L8 7.200Z"/></svg>';
   const vkIcon = '<svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0077FF"/><path fill="#fff" d="M12.700 16.500c-4.300 0-6.800-3-6.900-7.900h2.200c.1 3.600 1.700 5.100 2.900 5.400V8.600h2.100v3.100c1.200-.1 2.500-1.500 2.900-3.100h2.100c-.3 1.900-1.800 3.300-2.900 3.900 1.100.5 2.800 1.700 3.500 4h-2.300c-.5-1.500-1.700-2.700-3.300-2.800v2.800Z"/></svg>';

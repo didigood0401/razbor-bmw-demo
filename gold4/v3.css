@@ -213,3 +213,5 @@ body .inspection{background:
  radial-gradient(ellipse 60% 75% at 78% 50%,rgba(28,105,212,.16),rgba(28,105,212,0) 70%),linear-gradient(180deg,rgba(238,242,246,.9) 0,rgba(232,238,244,.84) 60%,rgba(214,224,234,.55)),
  url(r2.webp) center/cover no-repeat}
 }
+/* Мобильная панель: «Отзыв» как остальные кнопки (тот же шрифт и размер, значок на одном уровне) */
+@media(max-width:700px){body .quick-contact .review-quick .rq-short{font:inherit!important;letter-spacing:inherit!important}}
