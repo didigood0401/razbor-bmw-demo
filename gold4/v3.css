@@ -164,13 +164,17 @@ body #contacts{padding-block:clamp(44px,5vw,64px)}
 body #steps.video-process{--steps-fade:clamp(150px,15vw,200px);background:#f5f5f4;color:#161d22;padding:84px 0 calc(var(--steps-fade) + 40px)}
 /* Стык «Шесть шагов» -> «Не покупайте кота в мешке»: светлый фон плавно темнеет на 240px и заканчивается цветом #141619, с него же начинается следующий блок */
 body #steps.video-process::after{background:
- linear-gradient(180deg,rgba(17,19,21,0) calc(100% - var(--steps-fade)),rgba(17,19,21,.06) calc(100% - var(--steps-fade) * .85),rgba(17,19,21,.2) calc(100% - var(--steps-fade) * .65),rgba(17,19,21,.45) calc(100% - var(--steps-fade) * .45),rgba(17,19,21,.75) calc(100% - var(--steps-fade) * .22),#111315 100%),linear-gradient(180deg,#f5f5f4 0,rgba(245,245,244,0) 150px),
+ linear-gradient(180deg,rgba(245,245,244,0) calc(100% - var(--steps-fade)),rgba(245,245,244,.12) calc(100% - var(--steps-fade) * .82),rgba(245,245,244,.35) calc(100% - var(--steps-fade) * .6),rgba(245,245,244,.65) calc(100% - var(--steps-fade) * .35),rgba(245,245,244,.9) calc(100% - var(--steps-fade) * .15),#f5f5f4 100%),linear-gradient(180deg,#f5f5f4 0,rgba(245,245,244,0) 150px),
  linear-gradient(180deg,rgba(238,243,248,.68),rgba(232,239,246,.58)),
  url(img/process-head.jpg) center/cover no-repeat;transform:none}
-body .inspection{padding-block:clamp(110px,13vw,190px) clamp(56px,6vw,84px);background:linear-gradient(180deg,#111315 0,rgba(17,19,21,.75) 40px,rgba(17,19,21,.35) 100px,rgba(17,19,21,0) 170px),linear-gradient(180deg,rgba(17,19,21,0) calc(100% - 240px),rgba(17,19,21,.2) calc(100% - 180px),rgba(17,19,21,.55) calc(100% - 110px),rgba(17,19,21,.85) calc(100% - 50px),#111315 100%),
- linear-gradient(180deg,rgba(17,19,21,0) calc(100% - 80px),rgba(17,19,21,0.074) calc(100% - 67px),rgba(17,19,21,0.259) calc(100% - 53px),rgba(17,19,21,0.5) calc(100% - 40px),rgba(17,19,21,0.741) calc(100% - 27px),rgba(17,19,21,0.926) calc(100% - 13px),rgba(17,19,21,1) calc(100% - 0px)),
- linear-gradient(90deg,rgba(20,22,25,.95),rgba(20,22,25,.72) 55%,rgba(20,22,25,.3)),
+body .inspection{padding-block:clamp(110px,13vw,190px) clamp(56px,6vw,84px);color:#161d22;background:
+ linear-gradient(180deg,rgba(245,245,244,1) 0px,rgba(245,245,244,0.9) 33px,rgba(245,245,244,0.65) 77px,rgba(245,245,244,0.35) 132px,rgba(245,245,244,0.12) 180px,rgba(245,245,244,0) 220px),
+ linear-gradient(0deg,rgba(245,245,244,1) 0px,rgba(245,245,244,0.9) 24px,rgba(245,245,244,0.65) 56px,rgba(245,245,244,0.35) 96px,rgba(245,245,244,0.12) 131px,rgba(245,245,244,0) 160px),
+ linear-gradient(90deg,rgba(245,245,244,.97) 0,rgba(245,245,244,.9) 45%,rgba(245,245,244,.62)),
  url(r2.webp) center/cover no-repeat}
+body .inspection h2{color:#10202e!important}
+body .inspection p{color:#3d4d5b!important}
+body .inspection .overline.overline{color:var(--eyebrow-light)!important}
 
 /* ===== Unified section system: tokens, eyebrow + BMW stripe, h2, rhythm ===== */
 :root{--sec-y:clamp(44px,5vw,64px);--eyebrow-gap:14px;--lead-gap:16px;--block-gap:24px;--stripe-w:28px;--stripe-h:3px;--eyebrow-light:#536273;--eyebrow-dark:#a7d2fc}
@@ -193,6 +197,5 @@ body .rb .rb-name{font-size:15px!important;margin-top:6px!important}
 body .rb small{font-size:12px!important}
 body .rb::after{font-size:16px!important;right:16px!important}
 .contact-note{margin:12px 0 24px;max-width:46ch;font-size:15px;line-height:1.55}
-
-/* «Частые вопросы» после «кота в мешке»: фон плавно темнеет сверху и снизу до цвета соседних тёмных блоков (#111315), без резких краёв */
-body #faq{--faq-fade:clamp(130px,12vw,180px);padding-block:calc(var(--faq-fade) + 24px);background:linear-gradient(180deg,rgba(17,19,21,1) 0,rgba(17,19,21,.9) calc(var(--faq-fade) * .15),rgba(17,19,21,.65) calc(var(--faq-fade) * .35),rgba(17,19,21,.35) calc(var(--faq-fade) * .6),rgba(17,19,21,.12) calc(var(--faq-fade) * .82),rgba(17,19,21,0) var(--faq-fade)),linear-gradient(0deg,rgba(17,19,21,1) 0,rgba(17,19,21,.9) calc(var(--faq-fade) * .15),rgba(17,19,21,.65) calc(var(--faq-fade) * .35),rgba(17,19,21,.35) calc(var(--faq-fade) * .6),rgba(17,19,21,.12) calc(var(--faq-fade) * .82),rgba(17,19,21,0) var(--faq-fade)),#f5f5f4}
+.addr-link{color:inherit;text-decoration:underline;text-decoration-color:#1c69d4;text-underline-offset:4px;text-decoration-thickness:1.5px;transition:color .2s}
+.addr-link:hover{color:#1c69d4}
