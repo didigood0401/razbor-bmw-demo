@@ -167,4 +167,5 @@ body .pay-logos img{display:block;width:100%;max-width:180px;height:auto;object-
 
 body #dirs>#catalog .catalog-subtitle,body #dirs>#catalog .overline{color:#a7d2fc}
 body #dirs>#catalog .catalog-subtitle a:hover{color:#fff}
-
+/* Мобильная адаптация таблиц: все колонки (в т.ч. цены) помещаются в экран без горизонтальной прокрутки */
+@media(max-width:700px){.source-table table{font-size:12px;line-height:1.4}.source-table td,.source-table th{padding:7px 5px;min-width:0;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}.source-table table:not(:has(td:nth-child(5))) td:nth-child(n+2){min-width:5.8em}.source-table table:has(td:nth-child(5)){font-size:11.5px}.source-table table:has(td:nth-child(5)) td,.source-table table:has(td:nth-child(5)) th{padding:6px 4px}}
