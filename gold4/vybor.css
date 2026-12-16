@@ -156,3 +156,8 @@ body[data-page="vybor"]{background:var(--vb-paper)}
  .vb-opt-num{font-size:52px}
  .vb-pill{margin:10px 0 0;transform:none}
 }
+/* ===== Главная: стык «Шесть шагов до гарантии» -> «Не покупайте кота в мешке» =====
+   Блоки заходят друг на друга, фон второго плавно проявляется поверх затухающего фона первого.
+   Высота обоих блоков не меняется, фоновые картинки не обрезаются. */
+body #steps.video-process+.inspection{--ins-lap:210px;margin-top:calc(var(--ins-lap)*-1);z-index:1;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 var(--ins-lap));mask-image:linear-gradient(180deg,transparent 0,#000 var(--ins-lap))}
+@media(max-width:700px){body #steps.video-process+.inspection{--ins-lap:160px}}
