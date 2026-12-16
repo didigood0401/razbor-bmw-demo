@@ -158,28 +158,32 @@ body[data-page="vybor"]{background:var(--vb-paper)}
 }
 
 /* ===== Главная: стыки «Шесть шагов» -> «Не покупайте кота в мешке» -> «Частые вопросы» =====
-   Без наложения картинок и без белой полосы: «Шесть шагов» растворяется в общий
-   серо-голубой тон #dbe2e7, с него же начинается блок с поршнями; низ блока с поршнями
-   плавно (кривая smoothstep) только в пустом отступе под кнопками уходит в фон «Частых вопросов». */
+   Картинки не накладываются. «Шесть шагов» уходит в общий серо-голубой тон #dbe2e7, с него же
+   начинается блок с поршнями; низ блока с поршнями уходит в фон «Частых вопросов» (#f5f5f4).
+   Все затухания по кривой smootherstep (мягкое начало и конец, без заметного края);
+   нижнее затухание только в отступе под кнопками, на карточки дымка не ложится. */
+body #steps.video-process{--fs:90px}
 body #steps.video-process::after{background:
- linear-gradient(180deg,rgba(219,226,231,0) calc(100% - 80px),rgba(219,226,231,0.061) calc(100% - 80px * 0.85),rgba(219,226,231,0.216) calc(100% - 80px * 0.7),rgba(219,226,231,0.425) calc(100% - 80px * 0.55),rgba(219,226,231,0.648) calc(100% - 80px * 0.4),rgba(219,226,231,0.844) calc(100% - 80px * 0.25),rgba(219,226,231,0.972) calc(100% - 80px * 0.1),rgba(219,226,231,1) 100%),
+ linear-gradient(180deg,rgba(219,226,231,0) calc(100% - var(--fs)),rgba(219,226,231,0.009) calc(100% - var(--fs) * 0.9),rgba(219,226,231,0.058) calc(100% - var(--fs) * 0.8),rgba(219,226,231,0.163) calc(100% - var(--fs) * 0.7),rgba(219,226,231,0.317) calc(100% - var(--fs) * 0.6),rgba(219,226,231,0.5) calc(100% - var(--fs) * 0.5),rgba(219,226,231,0.683) calc(100% - var(--fs) * 0.4),rgba(219,226,231,0.837) calc(100% - var(--fs) * 0.3),rgba(219,226,231,0.942) calc(100% - var(--fs) * 0.2),rgba(219,226,231,0.991) calc(100% - var(--fs) * 0.1),rgba(219,226,231,1) 100%),
  linear-gradient(180deg,#f5f5f4 0,rgba(245,245,244,0) 150px),
  linear-gradient(180deg,rgba(238,243,248,.68),rgba(232,239,246,.58)),
  url(img/process-n47.jpg) center 65%/cover no-repeat;transform:none}
-body #steps.video-process+.inspection{background:
- linear-gradient(180deg,rgba(219,226,231,1) 0px,rgba(219,226,231,0.939) calc(96px * 0.15),rgba(219,226,231,0.784) calc(96px * 0.3),rgba(219,226,231,0.575) calc(96px * 0.45),rgba(219,226,231,0.352) calc(96px * 0.6),rgba(219,226,231,0.156) calc(96px * 0.75),rgba(219,226,231,0.028) calc(96px * 0.9),rgba(219,226,231,0) calc(96px * 1)),
- linear-gradient(180deg,rgba(245,245,244,0) calc(100% - var(--fb)),rgba(245,245,244,0.061) calc(100% - var(--fb) * 0.85),rgba(245,245,244,0.216) calc(100% - var(--fb) * 0.7),rgba(245,245,244,0.425) calc(100% - var(--fb) * 0.55),rgba(245,245,244,0.648) calc(100% - var(--fb) * 0.4),rgba(245,245,244,0.844) calc(100% - var(--fb) * 0.25),rgba(245,245,244,0.972) calc(100% - var(--fb) * 0.1),rgba(245,245,244,1) 100%),
+body #steps.video-process+.inspection{--ft:240px;--fb:320px;background:
+ linear-gradient(180deg,rgba(219,226,231,1) 0px,rgba(219,226,231,0.991) calc(var(--ft) * 0.1),rgba(219,226,231,0.942) calc(var(--ft) * 0.2),rgba(219,226,231,0.837) calc(var(--ft) * 0.3),rgba(219,226,231,0.683) calc(var(--ft) * 0.4),rgba(219,226,231,0.5) calc(var(--ft) * 0.5),rgba(219,226,231,0.317) calc(var(--ft) * 0.6),rgba(219,226,231,0.163) calc(var(--ft) * 0.7),rgba(219,226,231,0.058) calc(var(--ft) * 0.8),rgba(219,226,231,0.009) calc(var(--ft) * 0.9),rgba(219,226,231,0) calc(var(--ft) * 1)),
+ linear-gradient(180deg,rgba(245,245,244,0) calc(100% - var(--fb)),rgba(245,245,244,0.009) calc(100% - var(--fb) * 0.9),rgba(245,245,244,0.058) calc(100% - var(--fb) * 0.8),rgba(245,245,244,0.163) calc(100% - var(--fb) * 0.7),rgba(245,245,244,0.317) calc(100% - var(--fb) * 0.6),rgba(245,245,244,0.5) calc(100% - var(--fb) * 0.5),rgba(245,245,244,0.683) calc(100% - var(--fb) * 0.4),rgba(245,245,244,0.837) calc(100% - var(--fb) * 0.3),rgba(245,245,244,0.942) calc(100% - var(--fb) * 0.2),rgba(245,245,244,0.991) calc(100% - var(--fb) * 0.1),rgba(245,245,244,1) 100%),
  radial-gradient(ellipse 60% 75% at 78% 50%,rgba(28,105,212,.16),rgba(28,105,212,0) 70%),linear-gradient(90deg,rgba(238,242,246,.96) 0,rgba(232,238,244,.88) 36%,rgba(210,221,233,.42) 68%,rgba(196,209,224,.2)),
  url(r2.webp) center/cover no-repeat}
+body #steps.video-process+.inspection+#faq{padding-top:24px}
 @media(min-width:701px){
-body #steps.video-process{padding-bottom:130px}
-body #steps.video-process+.inspection{--fb:150px;padding-top:clamp(44px,4vw,56px);padding-bottom:160px}
+body #steps.video-process{padding-bottom:110px}
+body #steps.video-process+.inspection{padding-top:70px;padding-bottom:200px}
 }
 @media(max-width:700px){
-body #steps.video-process{padding-bottom:96px}
-body #steps.video-process+.inspection{--fb:100px;padding-top:36px;padding-bottom:104px;background:
- linear-gradient(180deg,rgba(219,226,231,1) 0px,rgba(219,226,231,0.939) calc(96px * 0.15),rgba(219,226,231,0.784) calc(96px * 0.3),rgba(219,226,231,0.575) calc(96px * 0.45),rgba(219,226,231,0.352) calc(96px * 0.6),rgba(219,226,231,0.156) calc(96px * 0.75),rgba(219,226,231,0.028) calc(96px * 0.9),rgba(219,226,231,0) calc(96px * 1)),
- linear-gradient(180deg,rgba(245,245,244,0) calc(100% - var(--fb)),rgba(245,245,244,0.061) calc(100% - var(--fb) * 0.85),rgba(245,245,244,0.216) calc(100% - var(--fb) * 0.7),rgba(245,245,244,0.425) calc(100% - var(--fb) * 0.55),rgba(245,245,244,0.648) calc(100% - var(--fb) * 0.4),rgba(245,245,244,0.844) calc(100% - var(--fb) * 0.25),rgba(245,245,244,0.972) calc(100% - var(--fb) * 0.1),rgba(245,245,244,1) 100%),
+body #steps.video-process{--fs:70px;padding-bottom:80px}
+body #steps.video-process+.inspection{--ft:150px;--fb:160px;padding-top:52px;padding-bottom:150px;background:
+ linear-gradient(180deg,rgba(219,226,231,1) 0px,rgba(219,226,231,0.991) calc(var(--ft) * 0.1),rgba(219,226,231,0.942) calc(var(--ft) * 0.2),rgba(219,226,231,0.837) calc(var(--ft) * 0.3),rgba(219,226,231,0.683) calc(var(--ft) * 0.4),rgba(219,226,231,0.5) calc(var(--ft) * 0.5),rgba(219,226,231,0.317) calc(var(--ft) * 0.6),rgba(219,226,231,0.163) calc(var(--ft) * 0.7),rgba(219,226,231,0.058) calc(var(--ft) * 0.8),rgba(219,226,231,0.009) calc(var(--ft) * 0.9),rgba(219,226,231,0) calc(var(--ft) * 1)),
+ linear-gradient(180deg,rgba(245,245,244,0) calc(100% - var(--fb)),rgba(245,245,244,0.009) calc(100% - var(--fb) * 0.9),rgba(245,245,244,0.058) calc(100% - var(--fb) * 0.8),rgba(245,245,244,0.163) calc(100% - var(--fb) * 0.7),rgba(245,245,244,0.317) calc(100% - var(--fb) * 0.6),rgba(245,245,244,0.5) calc(100% - var(--fb) * 0.5),rgba(245,245,244,0.683) calc(100% - var(--fb) * 0.4),rgba(245,245,244,0.837) calc(100% - var(--fb) * 0.3),rgba(245,245,244,0.942) calc(100% - var(--fb) * 0.2),rgba(245,245,244,0.991) calc(100% - var(--fb) * 0.1),rgba(245,245,244,1) 100%),
  radial-gradient(ellipse 60% 75% at 78% 50%,rgba(28,105,212,.16),rgba(28,105,212,0) 70%),linear-gradient(180deg,rgba(238,242,246,.9) 0,rgba(232,238,244,.84) 60%,rgba(214,224,234,.55)),
  url(r2.webp) center/cover no-repeat}
+body #steps.video-process+.inspection+#faq{padding-top:16px}
 }
