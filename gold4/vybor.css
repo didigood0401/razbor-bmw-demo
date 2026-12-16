@@ -157,26 +157,29 @@ body[data-page="vybor"]{background:var(--vb-paper)}
  .vb-pill{margin:10px 0 0;transform:none}
 }
 
-/* ===== Главная: стык «Шесть шагов до гарантии» -> «Не покупайте кота в мешке» =====
-   Блоки идут встык, без наложения картинок. Промежуток сокращён за счёт пустых отступов;
-   двигатель поднят внутри своего блока, чтобы целиком остаться над зоной растворения. */
-@media(min-width:701px){
-body #steps.video-process{--sf:clamp(120px,11vw,150px);padding-bottom:calc(var(--sf) - 10px)}
+/* ===== Главная: стыки «Шесть шагов» -> «Не покупайте кота в мешке» -> «Частые вопросы» =====
+   Без наложения картинок и без белой полосы: «Шесть шагов» растворяется в общий
+   серо-голубой тон #dbe2e7, с него же начинается блок с поршнями; низ блока с поршнями
+   плавно (кривая smoothstep, 280px) уходит в фон «Частых вопросов». */
 body #steps.video-process::after{background:
- linear-gradient(180deg,rgba(245,245,244,0) calc(100% - var(--sf)),rgba(245,245,244,.12) calc(100% - var(--sf) * .82),rgba(245,245,244,.35) calc(100% - var(--sf) * .6),rgba(245,245,244,.65) calc(100% - var(--sf) * .35),rgba(245,245,244,.9) calc(100% - var(--sf) * .15),#f5f5f4 100%),linear-gradient(180deg,#f5f5f4 0,rgba(245,245,244,0) 150px),
+ linear-gradient(180deg,rgba(219,226,231,0) calc(100% - 80px),rgba(219,226,231,0.061) calc(100% - 80px * 0.85),rgba(219,226,231,0.216) calc(100% - 80px * 0.7),rgba(219,226,231,0.425) calc(100% - 80px * 0.55),rgba(219,226,231,0.648) calc(100% - 80px * 0.4),rgba(219,226,231,0.844) calc(100% - 80px * 0.25),rgba(219,226,231,0.972) calc(100% - 80px * 0.1),rgba(219,226,231,1) 100%),
+ linear-gradient(180deg,#f5f5f4 0,rgba(245,245,244,0) 150px),
  linear-gradient(180deg,rgba(238,243,248,.68),rgba(232,239,246,.58)),
- url(img/process-n47.jpg) center calc(50% - 10px)/cover no-repeat}
-body #steps.video-process+.inspection{padding-top:clamp(36px,3vw,44px)}
+ url(img/process-n47.jpg) center calc(50% - 10px)/cover no-repeat;transform:none}
+body #steps.video-process+.inspection{background:
+ linear-gradient(180deg,rgba(219,226,231,1) 0px,rgba(219,226,231,0.939) calc(96px * 0.15),rgba(219,226,231,0.784) calc(96px * 0.3),rgba(219,226,231,0.575) calc(96px * 0.45),rgba(219,226,231,0.352) calc(96px * 0.6),rgba(219,226,231,0.156) calc(96px * 0.75),rgba(219,226,231,0.028) calc(96px * 0.9),rgba(219,226,231,0) calc(96px * 1)),
+ linear-gradient(180deg,rgba(245,245,244,0) calc(100% - 280px),rgba(245,245,244,0.061) calc(100% - 280px * 0.85),rgba(245,245,244,0.216) calc(100% - 280px * 0.7),rgba(245,245,244,0.425) calc(100% - 280px * 0.55),rgba(245,245,244,0.648) calc(100% - 280px * 0.4),rgba(245,245,244,0.844) calc(100% - 280px * 0.25),rgba(245,245,244,0.972) calc(100% - 280px * 0.1),rgba(245,245,244,1) 100%),
+ radial-gradient(ellipse 60% 75% at 78% 50%,rgba(28,105,212,.16),rgba(28,105,212,0) 70%),linear-gradient(90deg,rgba(238,242,246,.96) 0,rgba(232,238,244,.88) 36%,rgba(210,221,233,.42) 68%,rgba(196,209,224,.2)),
+ url(r2.webp) center/cover no-repeat}
+@media(min-width:701px){
+body #steps.video-process{padding-bottom:130px}
+body #steps.video-process+.inspection{padding-top:clamp(44px,4vw,56px);padding-bottom:clamp(90px,9vw,130px)}
 }
 @media(max-width:700px){
 body #steps.video-process{padding-bottom:96px}
-body #steps.video-process+.inspection{padding-top:36px}
-}
-
-/* Фон «Шесть шагов»: двигатель N47 (img/process-n47.jpg) на телефоне */
-@media(max-width:700px){
-body #steps.video-process::after{background:
- linear-gradient(180deg,rgba(245,245,244,0) calc(100% - var(--steps-fade)),rgba(245,245,244,.12) calc(100% - var(--steps-fade) * .82),rgba(245,245,244,.35) calc(100% - var(--steps-fade) * .6),rgba(245,245,244,.65) calc(100% - var(--steps-fade) * .35),rgba(245,245,244,.9) calc(100% - var(--steps-fade) * .15),#f5f5f4 100%),linear-gradient(180deg,#f5f5f4 0,rgba(245,245,244,0) 150px),
- linear-gradient(180deg,rgba(238,243,248,.68),rgba(232,239,246,.58)),
- url(img/process-n47.jpg) center/cover no-repeat;transform:none}
+body #steps.video-process+.inspection{padding-top:36px;padding-bottom:90px;background:
+ linear-gradient(180deg,rgba(219,226,231,1) 0px,rgba(219,226,231,0.939) calc(96px * 0.15),rgba(219,226,231,0.784) calc(96px * 0.3),rgba(219,226,231,0.575) calc(96px * 0.45),rgba(219,226,231,0.352) calc(96px * 0.6),rgba(219,226,231,0.156) calc(96px * 0.75),rgba(219,226,231,0.028) calc(96px * 0.9),rgba(219,226,231,0) calc(96px * 1)),
+ linear-gradient(180deg,rgba(245,245,244,0) calc(100% - 280px),rgba(245,245,244,0.061) calc(100% - 280px * 0.85),rgba(245,245,244,0.216) calc(100% - 280px * 0.7),rgba(245,245,244,0.425) calc(100% - 280px * 0.55),rgba(245,245,244,0.648) calc(100% - 280px * 0.4),rgba(245,245,244,0.844) calc(100% - 280px * 0.25),rgba(245,245,244,0.972) calc(100% - 280px * 0.1),rgba(245,245,244,1) 100%),
+ radial-gradient(ellipse 60% 75% at 78% 50%,rgba(28,105,212,.16),rgba(28,105,212,0) 70%),linear-gradient(180deg,rgba(238,242,246,.9) 0,rgba(232,238,244,.84) 60%,rgba(214,224,234,.55)),
+ url(r2.webp) center/cover no-repeat}
 }
