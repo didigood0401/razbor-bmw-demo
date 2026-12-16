@@ -187,3 +187,9 @@ body #steps.video-process+.inspection{--ft:150px;--fb:160px;padding-top:52px;pad
  url(r2.webp) center/cover no-repeat}
 body #steps.video-process+.inspection+#faq{padding-top:16px}
 }
+
+/* Главная: подзаголовок блока «Не покупайте кота в мешке» — ссылка на начало страницы сравнения */
+body .inspection a.ins-lead{color:inherit;text-decoration:underline;text-decoration-color:rgba(28,105,212,.35);text-decoration-thickness:1px;text-underline-offset:5px;transition:color .2s,text-decoration-color .2s}
+body .inspection a.ins-lead:hover,body .inspection a.ins-lead:focus-visible{color:#1c69d4;text-decoration-color:#1c69d4}
+body .inspection a.ins-lead .ins-lead-go{display:inline-block;margin-left:6px;color:#1c69d4;font-weight:600;transition:transform .2s}
+body .inspection a.ins-lead:hover .ins-lead-go{transform:translateX(4px)}
