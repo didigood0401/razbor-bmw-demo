@@ -165,10 +165,18 @@ body #steps.video-process{--sf:clamp(120px,11vw,150px);padding-bottom:calc(var(-
 body #steps.video-process::after{background:
  linear-gradient(180deg,rgba(245,245,244,0) calc(100% - var(--sf)),rgba(245,245,244,.12) calc(100% - var(--sf) * .82),rgba(245,245,244,.35) calc(100% - var(--sf) * .6),rgba(245,245,244,.65) calc(100% - var(--sf) * .35),rgba(245,245,244,.9) calc(100% - var(--sf) * .15),#f5f5f4 100%),linear-gradient(180deg,#f5f5f4 0,rgba(245,245,244,0) 150px),
  linear-gradient(180deg,rgba(238,243,248,.68),rgba(232,239,246,.58)),
- url(img/process-head.jpg) center calc(50% - 10px)/cover no-repeat}
+ url(img/process-n47.jpg) center calc(50% - 10px)/cover no-repeat}
 body #steps.video-process+.inspection{padding-top:clamp(36px,3vw,44px)}
 }
 @media(max-width:700px){
 body #steps.video-process{padding-bottom:96px}
 body #steps.video-process+.inspection{padding-top:36px}
+}
+
+/* Фон «Шесть шагов»: двигатель N47 (img/process-n47.jpg) на телефоне */
+@media(max-width:700px){
+body #steps.video-process::after{background:
+ linear-gradient(180deg,rgba(245,245,244,0) calc(100% - var(--steps-fade)),rgba(245,245,244,.12) calc(100% - var(--steps-fade) * .82),rgba(245,245,244,.35) calc(100% - var(--steps-fade) * .6),rgba(245,245,244,.65) calc(100% - var(--steps-fade) * .35),rgba(245,245,244,.9) calc(100% - var(--steps-fade) * .15),#f5f5f4 100%),linear-gradient(180deg,#f5f5f4 0,rgba(245,245,244,0) 150px),
+ linear-gradient(180deg,rgba(238,243,248,.68),rgba(232,239,246,.58)),
+ url(img/process-n47.jpg) center/cover no-repeat;transform:none}
 }
