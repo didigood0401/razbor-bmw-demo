@@ -193,3 +193,10 @@ body .inspection a.ins-lead{color:inherit;text-decoration:underline;text-decorat
 body .inspection a.ins-lead:hover,body .inspection a.ins-lead:focus-visible{color:#1c69d4;text-decoration-color:#1c69d4}
 body .inspection a.ins-lead .ins-lead-go{display:inline-block;margin-left:6px;color:#1c69d4;font-weight:600;transition:transform .2s}
 body .inspection a.ins-lead:hover .ins-lead-go{transform:translateX(4px)}
+
+/* Страница сравнения на узких телефонах: длинное слово в заголовке помещается в строку */
+@media(max-width:420px){
+.vb-hero h1{font-size:clamp(28px,9.6vw,40px)}
+.vb-opt h2,.vb-table-sec h2,.vb-cta h2{font-size:clamp(26px,8vw,34px)}
+.vb-cta-side,.vb-cta-side .btn{width:100%}.vb-cta-side .btn,.vb-actions .btn{padding-inline:16px}
+}
