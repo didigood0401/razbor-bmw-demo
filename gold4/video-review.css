@@ -169,3 +169,35 @@ body #dirs>#catalog .catalog-subtitle,body #dirs>#catalog .overline{color:#a7d2f
 body #dirs>#catalog .catalog-subtitle a:hover{color:#fff}
 /* Мобильная адаптация таблиц: все колонки (в т.ч. цены) помещаются в экран без горизонтальной прокрутки */
 @media(max-width:700px){.source-table table{font-size:12px;line-height:1.4}.source-table td,.source-table th{padding:7px 5px;min-width:0;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}.source-table table:not(:has(td:nth-child(5))) td:nth-child(n+2){min-width:5.8em}.source-table table:has(td:nth-child(5)){font-size:11.5px}.source-table table:has(td:nth-child(5)) td,.source-table table:has(td:nth-child(5)) th{padding:6px 4px}}
+
+/* ===== Витрина Авито: горизонтальные ленты с прокруткой и компактные карточки как на Авито ===== */
+body #products .product-row{grid-column:1/-1;display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 16px;margin:0;min-width:0;scroll-snap-type:x proximity;scrollbar-width:auto;scrollbar-color:#6f8aa5 #ffffff18;-webkit-overflow-scrolling:touch}
+body #products .product-row::-webkit-scrollbar{height:10px}
+body #products .product-row::-webkit-scrollbar-track{background:#ffffff14;border-radius:99px}
+body #products .product-row::-webkit-scrollbar-thumb{background:#6f8aa5;border-radius:99px}
+body #products .product-row::-webkit-scrollbar-thumb:hover{background:#8fb0cf}
+body #products .product-row:focus-visible{outline:2px solid #79bcff;outline-offset:2px}
+body #products .product-row .product{flex:0 0 clamp(190px,15.5vw,232px);width:clamp(190px,15.5vw,232px);display:flex;flex-direction:column;grid-template-columns:none;scroll-snap-align:start;border-radius:12px}
+body #products .product-row .product img{aspect-ratio:4/3;width:100%;height:auto;min-height:0;object-fit:cover}
+body #products .product-row .product>div{display:flex;flex-direction:column;padding:12px;gap:4px;flex:1}
+body #products .product-row .product>div>b{order:1;font-size:18px;line-height:1.2}
+body #products .product-row .product>div>h3{order:2;font-size:14px;line-height:1.3;font-weight:600!important;margin:0}
+body #products .product-row .product>div>small{order:3;font-size:10px;letter-spacing:.06em;line-height:1.3;color:#8fa6bd}
+body #products .product-row .product>div>button{order:4;margin-top:auto;min-height:36px;padding:8px 12px;font-size:13px;border-radius:8px}
+body #products .product-row .product>div>a{order:5;min-height:30px;font-size:12px;border-radius:8px}
+@media(max-width:700px){body #products .product-row .product{flex-basis:176px;width:176px}}
+
+/* ===== Кнопки выбора под героем: без стрелок ===== */
+body .eact::after{content:none!important;display:none!important}
+body .eact{padding-right:14px!important}
+
+/* ===== Основные направления: скруглённые карточки ===== */
+body .direction-card{border-radius:14px}
+body .direction-card::before{border-radius:14px 14px 0 0}
+body .direction-card .direction-go{border-radius:10px}
+body .direction-grid{gap:14px}
+
+/* ===== Подвал: «с 2014 года» ===== */
+.site-foot .footnote{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+.site-foot .footnote p{margin:0}
+.site-foot .footnote .foot-since{color:#cfd8df}

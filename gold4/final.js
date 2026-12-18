@@ -229,8 +229,8 @@ for(const b of $$('[data-step]')) b.onclick=()=>{$$('[data-step]').forEach(x=>x.
 if($('#products')){
 const initialItem = params.get('item');
 let group = 'all';
-A.all=[...A.parts.slice(0,4),...A.serv.slice(0,4),...A.parts.slice(4),...A.serv.slice(4)];
-const pageSize = 8;
+A.all=[...A.parts.slice(0,6),...A.serv.slice(0,6),...A.parts.slice(6),...A.serv.slice(6)];
+const pageSize = 12;
 let visibleProducts = initialItem ? Infinity : pageSize;
 const filter=$('#filter-engine');
 for(const code of [...new Set([...A.parts,...A.serv].map(x=>x[2]))].sort())filter.append(new Option(engineLabel(code),code));
@@ -251,7 +251,7 @@ function renderProducts() {
   toggle.setAttribute('aria-controls','products');
   // Keep the two Avito accounts visually distinct, including in 'all' mode.
   const groupedShown=group==='all'?[...shown.filter(x=>x[5]==='parts'),...shown.filter(x=>x[5]!=='parts')]:shown;
-  let lastGroup='';
+  let lastGroup='',row=null;
   for(const [name,price,code,image,id,route] of groupedShown){
     const itemGroup=route==='parts'?'parts':'serv';
     if(itemGroup!==lastGroup){
@@ -260,7 +260,7 @@ function renderProducts() {
       const label=itemGroup==='parts'?'Запчасти':'Услуги';
       const account=link('Все объявления на Авито ↗',itemGroup==='parts'?'https://www.avito.ru/user/81631be4df98262c27509e972acbbbc2/profile':'https://www.avito.ru/brands/razborbmw.msk');
       account.target='_blank';account.rel='noopener';account.setAttribute('aria-label',label+': все объявления на Авито');
-      heading.append(make('h3',label),account);target.append(heading);
+      heading.append(make('h3',label),account);target.append(heading);row=make('div','','product-row');row.tabIndex=0;row.setAttribute('role','region');row.setAttribute('aria-label',label+': лента объявлений, листайте вправо');target.append(row);
     }
     const card=make('article','','product');const img=make('img');img.src=({'diesel-timing':'r1.webp','n63-liners':'r2.webp','n55-head-repair':'r3.webp','engine-install':'r4.webp'})[id]||'img/'+image+'.webp';img.alt='';img.loading='lazy';
     card.id='offer-'+id;
@@ -271,7 +271,7 @@ function renderProducts() {
     },'');
     const avito=link('Перейти в магазин',route==='parts'?'https://www.avito.ru/user/81631be4df98262c27509e972acbbbc2/profile':'https://www.avito.ru/brands/razborbmw.msk');avito.target='_blank';avito.rel='noopener';
     avito.onclick=()=>track('avito_click',{item:id});
-    inner.append(make('small',(route==='parts'?'Разбор BMW · запчасти':'RazborBMW.msk · услуги')+' · '+engineLabel(code)),make('h3',name),make('b',price),ask);inner.append(avito);card.append(img,inner);target.append(card);
+    inner.append(make('small',(route==='parts'?'Разбор BMW · запчасти':'RazborBMW.msk · услуги')+' · '+engineLabel(code)),make('h3',name),make('b',price),ask);inner.append(avito);card.append(img,inner);(row||target).append(card);
   }
   if(!rows.length)target.append(make('p','Сообщите мастеру код двигателя и задачу – он уточнит варианты.','empty'),button('Уточнить у мастера',()=>{reset();openAssistant();intent=group==='parts'?'parts':'repair';topic=search?'Поиск: '+search:routes[intent][0];model=engineLabel(filter.value);questions();}));
 }

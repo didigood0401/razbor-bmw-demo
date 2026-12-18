@@ -2,7 +2,7 @@
 :root{--vb-ink:#10202e;--vb-text:#3d4d5b;--vb-mut:#6a7886;--vb-paper:#f5f5f4;--vb-card:#fff;--vb-line:#dde3ea;--vb-blue:#1c69d4;--vb-blue2:#2c7be8;--vb-ice:#9ed0ff;--vb-red:#e7222e;--vb-navy:#0e1822;--vb-navy2:#13212e;--vb-ok:#1f9d63;--vb-warn:#d4542c;--vb-stripe:linear-gradient(90deg,#81c4ff 0 34%,#1c69d4 34% 67%,#e7222e 67%)}
 
 /* ===== Главная: плитки в блоке «Не покупайте кота в мешке» ===== */
-body .inspection .ins-choice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 26px;max-width:1040px}
+body .inspection .ins-choice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 26px;max-width:none}
 body .inspection .ins-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:20px 20px 18px;border-radius:16px;background:#ffffffd9;border:1px solid #d6dee7;box-shadow:0 1px 2px #0a1a2e10,0 10px 28px #0a1a2e14;color:var(--vb-ink);text-decoration:none;backdrop-filter:blur(8px);transition:transform .2s var(--ease,ease),box-shadow .2s,border-color .2s}
 body .inspection .ins-card:hover,body .inspection .ins-card:focus-visible{transform:translateY(-3px);border-color:#9fc3ee;box-shadow:0 2px 4px #0a1a2e14,0 22px 44px #0a1a2e26}
 body .inspection .ins-card .ins-n{font:600 12px/1 var(--hf);letter-spacing:.16em;color:var(--vb-mut)}
@@ -173,19 +173,19 @@ body #steps.video-process+.inspection{--ft:240px;--fb:320px;background:
  linear-gradient(180deg,rgba(245,245,244,0) calc(100% - var(--fb)),rgba(245,245,244,0.009) calc(100% - var(--fb) * 0.9),rgba(245,245,244,0.058) calc(100% - var(--fb) * 0.8),rgba(245,245,244,0.163) calc(100% - var(--fb) * 0.7),rgba(245,245,244,0.317) calc(100% - var(--fb) * 0.6),rgba(245,245,244,0.5) calc(100% - var(--fb) * 0.5),rgba(245,245,244,0.683) calc(100% - var(--fb) * 0.4),rgba(245,245,244,0.837) calc(100% - var(--fb) * 0.3),rgba(245,245,244,0.942) calc(100% - var(--fb) * 0.2),rgba(245,245,244,0.991) calc(100% - var(--fb) * 0.1),rgba(245,245,244,1) 100%),
  radial-gradient(ellipse 60% 75% at 78% 50%,rgba(28,105,212,.16),rgba(28,105,212,0) 70%),linear-gradient(90deg,rgba(238,242,246,.96) 0,rgba(232,238,244,.88) 36%,rgba(210,221,233,.42) 68%,rgba(196,209,224,.2)),
  url(r2.webp) center/cover no-repeat}
-body #steps.video-process+.inspection+#faq{padding-top:24px}
+body #steps.video-process+.inspection+#faq{padding-top:0}
 @media(min-width:701px){
 body #steps.video-process{padding-bottom:110px}
-body #steps.video-process+.inspection{padding-top:70px;padding-bottom:200px}
+body #steps.video-process+.inspection{--fb:160px;padding-top:70px;padding-bottom:80px}
 }
 @media(max-width:700px){
 body #steps.video-process{--fs:70px;padding-bottom:80px}
-body #steps.video-process+.inspection{--ft:150px;--fb:160px;padding-top:52px;padding-bottom:150px;background:
+body #steps.video-process+.inspection{--ft:150px;--fb:120px;padding-top:52px;padding-bottom:80px;background:
  linear-gradient(180deg,rgba(219,226,231,1) 0px,rgba(219,226,231,0.991) calc(var(--ft) * 0.1),rgba(219,226,231,0.942) calc(var(--ft) * 0.2),rgba(219,226,231,0.837) calc(var(--ft) * 0.3),rgba(219,226,231,0.683) calc(var(--ft) * 0.4),rgba(219,226,231,0.5) calc(var(--ft) * 0.5),rgba(219,226,231,0.317) calc(var(--ft) * 0.6),rgba(219,226,231,0.163) calc(var(--ft) * 0.7),rgba(219,226,231,0.058) calc(var(--ft) * 0.8),rgba(219,226,231,0.009) calc(var(--ft) * 0.9),rgba(219,226,231,0) calc(var(--ft) * 1)),
  linear-gradient(180deg,rgba(245,245,244,0) calc(100% - var(--fb)),rgba(245,245,244,0.009) calc(100% - var(--fb) * 0.9),rgba(245,245,244,0.058) calc(100% - var(--fb) * 0.8),rgba(245,245,244,0.163) calc(100% - var(--fb) * 0.7),rgba(245,245,244,0.317) calc(100% - var(--fb) * 0.6),rgba(245,245,244,0.5) calc(100% - var(--fb) * 0.5),rgba(245,245,244,0.683) calc(100% - var(--fb) * 0.4),rgba(245,245,244,0.837) calc(100% - var(--fb) * 0.3),rgba(245,245,244,0.942) calc(100% - var(--fb) * 0.2),rgba(245,245,244,0.991) calc(100% - var(--fb) * 0.1),rgba(245,245,244,1) 100%),
  radial-gradient(ellipse 60% 75% at 78% 50%,rgba(28,105,212,.16),rgba(28,105,212,0) 70%),linear-gradient(180deg,rgba(238,242,246,.9) 0,rgba(232,238,244,.84) 60%,rgba(214,224,234,.55)),
  url(r2.webp) center/cover no-repeat}
-body #steps.video-process+.inspection+#faq{padding-top:16px}
+body #steps.video-process+.inspection+#faq{padding-top:0}
 }
 
 /* Главная: подзаголовок блока «Не покупайте кота в мешке» — ссылка на начало страницы сравнения */
@@ -199,4 +199,22 @@ body .inspection a.ins-lead:hover .ins-lead-go{transform:translateX(4px)}
 .vb-hero h1{font-size:clamp(28px,9.6vw,40px)}
 .vb-opt h2,.vb-table-sec h2,.vb-cta h2{font-size:clamp(26px,8vw,34px)}
 .vb-cta-side,.vb-cta-side .btn{width:100%}.vb-cta-side .btn,.vb-actions .btn{padding-inline:16px}
+}
+
+
+/* ===== Очень большие экраны (от 1921px): фон не растягивается, а остаётся в натуральном размере по центру, края плавно уходят в тон страницы ===== */
+@media(min-width:1921px){
+body #steps.video-process::after{background-color:#dbe2e7;background:linear-gradient(90deg,#dbe2e7 calc((100% - 1920px)/2),rgba(219,226,231,0) calc((100% - 1920px)/2 + 300px),rgba(219,226,231,0) calc(50% + 660px),#dbe2e7 calc(100% - (100% - 1920px)/2)),
+ linear-gradient(180deg,rgba(219,226,231,0) calc(100% - var(--fs)),rgba(219,226,231,0.009) calc(100% - var(--fs) * 0.9),rgba(219,226,231,0.058) calc(100% - var(--fs) * 0.8),rgba(219,226,231,0.163) calc(100% - var(--fs) * 0.7),rgba(219,226,231,0.317) calc(100% - var(--fs) * 0.6),rgba(219,226,231,0.5) calc(100% - var(--fs) * 0.5),rgba(219,226,231,0.683) calc(100% - var(--fs) * 0.4),rgba(219,226,231,0.837) calc(100% - var(--fs) * 0.3),rgba(219,226,231,0.942) calc(100% - var(--fs) * 0.2),rgba(219,226,231,0.991) calc(100% - var(--fs) * 0.1),rgba(219,226,231,1) 100%),
+ linear-gradient(180deg,#f5f5f4 0,rgba(245,245,244,0) 150px),
+ linear-gradient(180deg,rgba(238,243,248,.68),rgba(232,239,246,.58)),
+ url(img/process-n47.jpg) center 65%/1920px auto no-repeat;transform:none}
+
+}
+@media(min-width:1921px){
+body #steps.video-process+.inspection{background-color:#e3e9ee;--ft:240px;--fb:160px;background:linear-gradient(90deg,#dbe2e7 calc((100% - 1920px)/2),rgba(219,226,231,0) calc((100% - 1920px)/2 + 300px),rgba(219,226,231,0) calc(50% + 660px),#dbe2e7 calc(100% - (100% - 1920px)/2)),
+ linear-gradient(180deg,rgba(219,226,231,1) 0px,rgba(219,226,231,0.991) calc(var(--ft) * 0.1),rgba(219,226,231,0.942) calc(var(--ft) * 0.2),rgba(219,226,231,0.837) calc(var(--ft) * 0.3),rgba(219,226,231,0.683) calc(var(--ft) * 0.4),rgba(219,226,231,0.5) calc(var(--ft) * 0.5),rgba(219,226,231,0.317) calc(var(--ft) * 0.6),rgba(219,226,231,0.163) calc(var(--ft) * 0.7),rgba(219,226,231,0.058) calc(var(--ft) * 0.8),rgba(219,226,231,0.009) calc(var(--ft) * 0.9),rgba(219,226,231,0) calc(var(--ft) * 1)),
+ linear-gradient(180deg,rgba(245,245,244,0) calc(100% - var(--fb)),rgba(245,245,244,0.009) calc(100% - var(--fb) * 0.9),rgba(245,245,244,0.058) calc(100% - var(--fb) * 0.8),rgba(245,245,244,0.163) calc(100% - var(--fb) * 0.7),rgba(245,245,244,0.317) calc(100% - var(--fb) * 0.6),rgba(245,245,244,0.5) calc(100% - var(--fb) * 0.5),rgba(245,245,244,0.683) calc(100% - var(--fb) * 0.4),rgba(245,245,244,0.837) calc(100% - var(--fb) * 0.3),rgba(245,245,244,0.942) calc(100% - var(--fb) * 0.2),rgba(245,245,244,0.991) calc(100% - var(--fb) * 0.1),rgba(245,245,244,1) 100%),
+ radial-gradient(ellipse 60% 75% at 78% 50%,rgba(28,105,212,.16),rgba(28,105,212,0) 70%),linear-gradient(90deg,rgba(238,242,246,.96) 0,rgba(232,238,244,.88) 36%,rgba(210,221,233,.42) 68%,rgba(196,209,224,.2)),
+ url(r2.webp) center/1920px auto no-repeat}
 }
